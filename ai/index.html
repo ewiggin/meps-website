@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-assisted development · MEPS</title>
+    <meta
+      name="description"
+      content="How MEPS uses AI to build software faster without giving up judgement — and how we help your team adopt the same workflow: tools, guardrails and training."
+    />
+    <link rel="alternate" hreflang="es" href="/es/ia/" />
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ["DM Serif Display", "Georgia", "serif"],
+              mono: ["DM Mono", "monospace"],
+              sans: ["DM Sans", "system-ui", "sans-serif"],
+            },
+            colors: {
+              ink: "#1a1a18",
+              muted: "#6b6b65",
+              faint: "#e8e6df",
+              warm: "#f5f3ee",
+              accent: "#2d5a27",
+            },
+            letterSpacing: {
+              widest: "0.2em",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #f5f3ee;
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      hr.ruling {
+        border: none;
+        border-top: 1px solid #c8c5bc;
+      }
+
+      .infra-card {
+        transition:
+          background 0.25s ease,
+          transform 0.25s ease;
+      }
+      .infra-card:hover {
+        background: #fff;
+        transform: translateY(-2px);
+      }
+      .infra-card:hover .infra-title {
+        text-shadow: 0 0 40px currentColor;
+      }
+
+      /* Section sub-nav */
+      section[id] {
+        scroll-margin-top: 100px;
+      }
+      .subnav {
+        scrollbar-width: none;
+      }
+      .subnav::-webkit-scrollbar {
+        display: none;
+      }
+      .subnav a.active {
+        color: #2d5a27;
+        border-color: #2d5a27;
+      }
+
+      ::selection {
+        background: #2d5a27;
+        color: #f5f3ee;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-ink antialiased">
+    <!-- Nav -->
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 bg-warm/80 backdrop-blur-sm border-b border-faint"
+    >
+      <div
+        class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between"
+      >
+        <span class="font-mono text-sm tracking-widest font-light">
+          <a href="/"
+            ><span style="color: #c2410c">M</span
+            ><span style="color: #7c3aed">E</span
+            ><span style="color: #0369a1">P</span
+            ><span style="color: #2d5a27">S</span></a
+          ><span class="text-muted"> / </span
+          ><span class="text-accent">AI</span>
+        </span>
+        <a
+          href="/es/ia/"
+          hreflang="es"
+          class="font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
+          >ES</a
+        >
+      </div>
+      <div class="border-t border-faint">
+        <div
+          class="subnav max-w-5xl mx-auto px-6 flex gap-6 overflow-x-auto font-mono text-xs tracking-widest text-muted uppercase"
+        >
+          <a
+            href="#impact"
+            class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
+            >Impact</a
+          >
+          <a
+            href="#stance"
+            class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
+            >Our stance</a
+          >
+          <a
+            href="#how"
+            class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
+            >How we work</a
+          >
+          <a
+            href="#case"
+            class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
+            >Real case</a
+          >
+          <a
+            href="#team"
+            class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
+            >For your team</a
+          >
+          <a
+            href="#start"
+            class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
+            >Start</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- DRAFT: copy below is a first proposal, pending review -->
+
+    <!-- Hero -->
+    <section class="min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+      <div class="max-w-5xl mx-auto w-full">
+        <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-end">
+          <div>
+            <p
+              class="font-mono text-xs tracking-widest text-muted mb-8 fade-in"
+            >
+              / SERVICE · AI-ASSISTED DEVELOPMENT
+            </p>
+            <h1
+              class="font-serif text-5xl md:text-7xl leading-none fade-in"
+              style="transition-delay: 0.1s"
+            >
+              Superpowers, with <span class="text-accent">judgement</span
+              ><span class="text-muted">.</span>
+            </h1>
+          </div>
+          <div class="fade-in" style="transition-delay: 0.2s">
+            <p
+              class="text-base md:text-lg text-muted font-light leading-relaxed"
+            >
+              AI lets a small team build what used to take a large one. We use
+              it every day as a tool — not as a goal — and we help
+              organisations bring that same way of working into their own
+              teams.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="/#contact"
+                data-goatcounter-click="ai-contact-hero"
+                class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
+                >TALK TO US →</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ruling max-w-5xl mx-auto px-6" />
+
+    <!-- Impact -->
+    <section id="impact" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+        <div class="fade-in">
+          <p class="font-mono text-xs tracking-widest text-muted mb-8">
+            / IMPACT
+          </p>
+          <h2 class="font-serif text-3xl md:text-4xl leading-snug">
+            What AI changes in building software.
+          </h2>
+        </div>
+        <div
+          class="fade-in space-y-6 text-muted font-light leading-relaxed"
+          style="transition-delay: 0.15s"
+        >
+          <p>
+            Writing code is no longer the bottleneck. Boilerplate, migrations,
+            tests and first drafts that used to take days can now take hours.
+            That time goes back into what matters: understanding the problem,
+            trying more ideas and polishing the result.
+          </p>
+          <p>
+            For an organisation, that means projects that were too expensive
+            last year may be within reach today — and that teams who learn to
+            work this way get more done with the people they already have.
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="max-w-5xl mx-auto mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-faint border border-faint"
+      >
+        <div
+          class="infra-card bg-warm p-8 fade-in"
+          style="border-top: 2px solid #c2410c"
+        >
+          <p
+            class="font-serif text-2xl mb-4 infra-title"
+            style="color: #c2410c"
+          >
+            Faster
+          </p>
+          <p class="text-sm text-muted font-light leading-relaxed">
+            Working prototypes in days, so decisions are made on something real,
+            not on a slide.
+          </p>
+        </div>
+        <div
+          class="infra-card bg-warm p-8 fade-in"
+          style="transition-delay: 0.1s; border-top: 2px solid #7c3aed"
+        >
+          <p
+            class="font-serif text-2xl mb-4 infra-title"
+            style="color: #7c3aed"
+          >
+            Broader
+          </p>
+          <p class="text-sm text-muted font-light leading-relaxed">
+            Exploring three approaches costs what one used to. Better options
+            reach the table.
+          </p>
+        </div>
+        <div
+          class="infra-card bg-warm p-8 fade-in"
+          style="transition-delay: 0.2s; border-top: 2px solid #0369a1"
+        >
+          <p
+            class="font-serif text-2xl mb-4 infra-title"
+            style="color: #0369a1"
+          >
+            Lighter
+          </p>
+          <p class="text-sm text-muted font-light leading-relaxed">
+            Less time on repetitive work, more on design, quality and the
+            details users notice.
+          </p>
+        </div>
+        <div
+          class="infra-card bg-warm p-8 fade-in"
+          style="transition-delay: 0.3s; border-top: 2px solid #2d5a27"
+        >
+          <p
+            class="font-serif text-2xl mb-4 infra-title"
+            style="color: #2d5a27"
+          >
+            Within reach
+          </p>
+          <p class="text-sm text-muted font-light leading-relaxed">
+            Tools that once needed a big budget become viable for small teams
+            and non-profits.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ruling max-w-5xl mx-auto px-6" />
+
+    <!-- Stance -->
+    <section id="stance" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+        <div class="fade-in">
+          <p class="font-mono text-xs tracking-widest text-muted mb-8">
+            / OUR STANCE
+          </p>
+          <h2 class="font-serif text-3xl md:text-4xl leading-snug">
+            A tool, not a goal.
+          </h2>
+        </div>
+        <div
+          class="fade-in space-y-6 text-muted font-light leading-relaxed"
+          style="transition-delay: 0.15s"
+        >
+          <p>
+            AI doesn't know your organisation, your users or the consequences
+            of getting something wrong. It can produce code that looks right
+            and isn't. So we don't use it everywhere, and we never let it
+            decide on its own.
+          </p>
+          <p>
+            Every change that ships is read, tested and owned by an engineer.
+            Your data stays where it should, and if a simpler solution without
+            AI does the job better, that's the one we pick.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ruling max-w-5xl mx-auto px-6" />
+
+    <!-- How we work -->
+    <section id="how" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
+          <div class="fade-in">
+            <p class="font-mono text-xs tracking-widest text-muted mb-8">
+              / HOW WE WORK
+            </p>
+            <h2 class="font-serif text-3xl md:text-4xl leading-snug">
+              People decide. AI accelerates.
+            </h2>
+          </div>
+          <p
+            class="fade-in text-muted font-light leading-relaxed"
+            style="transition-delay: 0.15s"
+          >
+            Our process is the same as always — AI simply shortens the steps
+            where it helps most, and stays out of the ones that need human
+            judgement.
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-px bg-faint border border-faint"
+        >
+          <div
+            class="infra-card bg-warm p-8 fade-in"
+            style="border-top: 2px solid #c2410c"
+          >
+            <p class="font-mono text-xs text-muted mb-6">01 · PEOPLE</p>
+            <p
+              class="font-serif text-2xl mb-4 infra-title"
+              style="color: #c2410c"
+            >
+              Understand
+            </p>
+            <p class="text-sm text-muted font-light leading-relaxed">
+              We talk to your team and define the real problem. No model can
+              do this part for us.
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-8 fade-in"
+            style="transition-delay: 0.1s; border-top: 2px solid #7c3aed"
+          >
+            <p class="font-mono text-xs text-muted mb-6">02 · AI-ASSISTED</p>
+            <p
+              class="font-serif text-2xl mb-4 infra-title"
+              style="color: #7c3aed"
+            >
+              Prototype
+            </p>
+            <p class="text-sm text-muted font-light leading-relaxed">
+              We turn ideas into working prototypes quickly, so you can try
+              them and give feedback early.
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-8 fade-in"
+            style="transition-delay: 0.2s; border-top: 2px solid #0369a1"
+          >
+            <p class="font-mono text-xs text-muted mb-6">03 · PEOPLE</p>
+            <p
+              class="font-serif text-2xl mb-4 infra-title"
+              style="color: #0369a1"
+            >
+              Review
+            </p>
+            <p class="text-sm text-muted font-light leading-relaxed">
+              Code review, tests and security checks. Nothing reaches
+              production without an engineer signing it off.
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-8 fade-in"
+            style="transition-delay: 0.3s; border-top: 2px solid #2d5a27"
+          >
+            <p class="font-mono text-xs text-muted mb-6">04 · BOTH</p>
+            <p
+              class="font-serif text-2xl mb-4 infra-title"
+              style="color: #2d5a27"
+            >
+              Ship
+            </p>
+            <p class="text-sm text-muted font-light leading-relaxed">
+              We deploy, monitor and keep improving — with AI helping to move
+              fast on each new version.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ruling max-w-5xl mx-auto px-6" />
+
+    <!-- Case -->
+    <section id="case" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
+          <div class="fade-in">
+            <p class="font-mono text-xs tracking-widest text-muted mb-8">
+              / REAL CASE · MEPS
+            </p>
+            <h2 class="font-serif text-3xl md:text-4xl leading-snug">
+              One developer, one board, one AI agent.
+            </h2>
+          </div>
+          <div
+            class="fade-in space-y-6 text-muted font-light leading-relaxed"
+            style="transition-delay: 0.15s"
+          >
+            <p>
+              This is how we work at MEPS. One of our developers organises an application's work on a board with seven columns. Every 30 minutes, an AI agent checks the board: when a task lands in NOW, it picks it up and implements it.
+            </p>
+            <p>
+              Tasks are written in enough detail that questions are rare. When one comes up, the agent asks on the task itself with numbered options, the developer replies with a number, and the work carries on.
+            </p>
+            <p>
+              The developer isn't watching while the agent works — they only step in when a notification needs them. That frees them to run several tasks and projects in parallel.
+            </p>
+          </div>
+        </div>
+
+        <!-- Board: who acts in each column -->
+        <div
+          class="grid grid-cols-2 md:grid-cols-7 gap-px bg-faint border border-faint"
+        >
+          <div
+            class="infra-card bg-warm p-5 fade-in"
+            style="border-top: 2px solid #c8c5bc"
+          >
+            <p class="font-mono text-xs tracking-widest mb-1">LATER</p>
+            <p class="font-mono text-[10px] tracking-widest text-muted mb-4">
+              PERSON
+            </p>
+            <p class="text-xs text-muted font-light leading-relaxed">
+              Ideas and requests, not yet prioritised.
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-5 fade-in"
+            style="transition-delay: 0.05s; border-top: 2px solid #7c3aed"
+          >
+            <p class="font-mono text-xs tracking-widest mb-1">NEXT</p>
+            <p class="font-mono text-[10px] tracking-widest text-muted mb-4" style="color: #7c3aed">
+              PERSON + AI
+            </p>
+            <p class="text-xs text-muted font-light leading-relaxed">
+              Chosen by the person. The AI rewrites it with every detail the implementing agent needs.
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-5 fade-in"
+            style="transition-delay: 0.10s; border-top: 2px solid #c8c5bc"
+          >
+            <p class="font-mono text-xs tracking-widest mb-1">NOW</p>
+            <p class="font-mono text-[10px] tracking-widest text-muted mb-4">
+              PERSON
+            </p>
+            <p class="text-xs text-muted font-light leading-relaxed">
+              The developer decides it's time.
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-5 fade-in"
+            style="transition-delay: 0.15s; border-top: 2px solid #7c3aed"
+          >
+            <p class="font-mono text-xs tracking-widest mb-1">DOING</p>
+            <p class="font-mono text-[10px] tracking-widest text-muted mb-4" style="color: #7c3aed">
+              AI
+            </p>
+            <p class="text-xs text-muted font-light leading-relaxed">
+              The agent implements it and asks if in doubt.
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-5 fade-in"
+            style="transition-delay: 0.20s; border-top: 2px solid #c8c5bc"
+          >
+            <p class="font-mono text-xs tracking-widest mb-1">REVIEW</p>
+            <p class="font-mono text-[10px] tracking-widest text-muted mb-4">
+              PERSON
+            </p>
+            <p class="text-xs text-muted font-light leading-relaxed">
+              Code review. A second AI can do a first pass.
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-5 fade-in"
+            style="transition-delay: 0.25s; border-top: 2px solid #c8c5bc"
+          >
+            <p class="font-mono text-xs tracking-widest mb-1">TEST</p>
+            <p class="font-mono text-[10px] tracking-widest text-muted mb-4">
+              PERSON
+            </p>
+            <p class="text-xs text-muted font-light leading-relaxed">
+              Manual testing of the real behaviour.
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-5 fade-in"
+            style="transition-delay: 0.30s; border-top: 2px solid #c8c5bc"
+          >
+            <p class="font-mono text-xs tracking-widest mb-1">DONE</p>
+            <p class="font-mono text-[10px] tracking-widest text-muted mb-4">
+              PERSON
+            </p>
+            <p class="text-xs text-muted font-light leading-relaxed">
+              The developer ships it to production.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-16 items-start mt-16">
+          <!-- Question on the task, answered with a number -->
+          <figure
+            class="fade-in bg-white border border-faint shadow-xl font-mono text-xs leading-relaxed"
+            aria-label="A task comment where the AI agent asks a question with three numbered options and the developer answers 2"
+          >
+            <div
+              class="flex items-center justify-between px-4 py-2.5 border-b border-faint"
+            >
+              <span>#142 · Export orders to CSV</span>
+              <span class="text-muted">DOING</span>
+            </div>
+            <div class="p-4 border-b border-faint">
+              <p class="mb-2" style="color: #7c3aed">AI agent</p>
+              <p class="text-muted">
+                Before I continue: should archived orders be included?<br />1. Yes, all of them<br />2. Only the last 12 months<br />3. No, active orders only
+              </p>
+            </div>
+            <div class="p-4">
+              <p class="mb-2 text-ink">Developer</p>
+              <p class="text-ink text-base">2</p>
+            </div>
+          </figure>
+
+          <div class="fade-in space-y-8" style="transition-delay: 0.15s">
+            <div class="pb-8 border-b border-faint grid grid-cols-2 gap-8">
+              <div>
+                <p class="font-serif text-6xl leading-none text-accent">~5</p>
+                <p class="font-mono text-xs tracking-widest text-muted mt-3">
+                  TASKS A DAY · ONE DEVELOPER
+                </p>
+              </div>
+              <div>
+                <p class="font-serif text-6xl leading-none text-accent">~6x</p>
+                <p class="font-mono text-xs tracking-widest text-muted mt-3">
+                  FASTER · THREE DAYS OF WORK IN AN AFTERNOON
+                </p>
+              </div>
+            </div>
+            <div>
+              <p class="font-serif text-xl mb-2 text-accent">Specify well, ask little</p>
+              <p class="text-sm text-muted font-light leading-relaxed">
+                AI helps rewrite each task with every detail it needs. A clear task is implemented without back-and-forth.
+              </p>
+            </div>
+            <div>
+              <p class="font-serif text-xl mb-2 text-accent">Answers in seconds</p>
+              <p class="text-sm text-muted font-light leading-relaxed">
+                A number is enough to unblock the work — from a phone, between meetings.
+              </p>
+            </div>
+            <div>
+              <p class="font-serif text-xl mb-2 text-accent">Several projects at once</p>
+              <p class="text-sm text-muted font-light leading-relaxed">
+                The agent works on its own, so the developer isn't tied to it during development and can keep several projects moving in parallel.
+              </p>
+            </div>
+            <div>
+              <p class="font-serif text-xl mb-2 text-accent">Decisions stay human</p>
+              <p class="text-sm text-muted font-light leading-relaxed">
+                Priorities, strategy, technical choices, review and releases remain with the developer. The agent carries out the rest.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ruling max-w-5xl mx-auto px-6" />
+
+    <!-- For your team -->
+    <section id="team" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
+          <div class="fade-in">
+            <p class="font-mono text-xs tracking-widest text-muted mb-8">
+              / FOR YOUR TEAM
+            </p>
+            <h2 class="font-serif text-3xl md:text-4xl leading-snug">
+              Bring the workflow in-house.
+            </h2>
+          </div>
+          <div
+            class="fade-in space-y-6 text-muted font-light leading-relaxed"
+            style="transition-delay: 0.15s"
+          >
+            <p>
+              Many teams already use AI, each person in their own way. We help turn that into a shared, safe workflow that fits how your organisation already works.
+            </p>
+            <p>
+              It happens in two phases: an intensive workshop to get started, and ongoing support while the new way of working becomes routine.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-px bg-faint border border-faint"
+        >
+          <div class="infra-card bg-warm p-8 fade-in flex flex-col">
+            <p class="font-mono text-xs text-muted mb-6">01 · BEFORE</p>
+            <p class="font-serif text-2xl mb-4 infra-title text-accent">
+              Assessment
+            </p>
+            <p class="text-sm text-muted font-light leading-relaxed">
+              We look at how your team builds software today and agree where AI would help — and where it wouldn't.
+            </p>
+            <p
+              class="mt-auto pt-6 font-mono text-xs tracking-widest text-ink"
+            >
+              €480 · FIXED PRICE
+            </p>
+            <p class="mt-2 min-h-[30px] font-mono text-[10px] tracking-widest text-muted">
+              INTERVIEWS + WRITTEN CONCLUSIONS
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-8 fade-in flex flex-col"
+            style="transition-delay: 0.1s"
+          >
+            <p class="font-mono text-xs text-muted mb-6">02 · WORKSHOP</p>
+            <p class="font-serif text-2xl mb-4 infra-title text-accent">
+              Workshop
+            </p>
+            <p class="text-sm text-muted font-light leading-relaxed">
+              An intensive workshop on your own code, its length tailored to each project: choosing and setting up tools, review and testing practices, and hands-on work on real tasks.
+            </p>
+            <p
+              class="mt-auto pt-6 font-mono text-xs tracking-widest text-ink"
+            >
+              FROM €900 / DAY
+            </p>
+            <p class="mt-2 min-h-[30px] font-mono text-[10px] tracking-widest text-muted">
+              UP TO 5 PEOPLE · +€120 PER EXTRA PERSON AND DAY
+            </p>
+          </div>
+          <div
+            class="infra-card bg-warm p-8 fade-in flex flex-col"
+            style="transition-delay: 0.2s"
+          >
+            <p class="font-mono text-xs text-muted mb-6">03 · AFTERWARDS</p>
+            <p class="font-serif text-2xl mb-4 infra-title text-accent">
+              Ongoing support
+            </p>
+            <p class="text-sm text-muted font-light leading-relaxed">
+              A bank of 12 hours a month with your team: pairing on real work, answering questions and adjusting the workflow until it runs on its own.
+            </p>
+            <p
+              class="mt-auto pt-6 font-mono text-xs tracking-widest text-ink"
+            >
+              €720 / MONTH · 12 H
+            </p>
+            <p class="mt-2 min-h-[30px] font-mono text-[10px] tracking-widest text-muted">
+              UNUSED HOURS DON'T CARRY OVER
+            </p>
+          </div>
+        </div>
+        <div
+          class="mt-4 flex flex-col md:flex-row md:justify-between gap-2 font-mono text-xs text-muted"
+        >
+          <p>Prices exclude VAT.</p>
+          <p>
+            Non-profit organisation?
+            <a
+              href="/#contact"
+              class="text-accent border-b border-accent hover:text-ink hover:border-ink transition-colors"
+              >Ask about our special prices</a
+            >.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ruling max-w-5xl mx-auto px-6" />
+
+    <!-- CTA -->
+    <section id="start" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-end">
+        <div class="fade-in">
+          <p class="font-mono text-xs tracking-widest text-muted mb-8">
+            / START
+          </p>
+          <h2 class="font-serif text-4xl md:text-5xl leading-tight">
+            Ready to see what<br />your team can do?
+          </h2>
+        </div>
+        <div class="fade-in space-y-8" style="transition-delay: 0.15s">
+          <p class="text-muted font-light leading-relaxed">
+            Whether you need software built or want your team to build faster,
+            tell us where you are and we'll suggest a first step that fits.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="/#contact"
+              data-goatcounter-click="ai-contact-cta"
+              class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
+              >TALK TO US →</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-faint py-8 px-6">
+      <div
+        class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+      >
+        <a href="/" class="font-mono text-xs text-muted tracking-widest"
+          ><span style="color: #c2410c">M</span
+          ><span style="color: #7c3aed">E</span
+          ><span style="color: #0369a1">P</span
+          ><span style="color: #2d5a27">S</span> · meps.software</a
+        >
+        <span class="font-mono text-xs text-muted"
+          >Make Everything Possible with Software.</span
+        >
+      </div>
+    </footer>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document
+        .querySelectorAll(".fade-in")
+        .forEach((el) => observer.observe(el));
+      // Sub-nav: highlight the section currently under the header
+      const subnav = document.querySelector(".subnav");
+      const navLinks = [...subnav.querySelectorAll("a")];
+      const navSections = navLinks.map((a) =>
+        document.querySelector(a.getAttribute("href")),
+      );
+      let activeLink = null;
+      const updateSubnav = () => {
+        let current = null;
+        navSections.forEach((s, i) => {
+          if (s.getBoundingClientRect().top <= 120) current = navLinks[i];
+        });
+        // Short last section: mark it once the page can't scroll further
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
+          current = navLinks[navLinks.length - 1];
+        if (current === activeLink) return;
+        activeLink?.classList.remove("active");
+        current?.classList.add("active");
+        activeLink = current;
+        if (current) {
+          subnav.scrollTo({
+            left: current.offsetLeft - (subnav.clientWidth - current.offsetWidth) / 2,
+            behavior: "smooth",
+          });
+        }
+      };
+      addEventListener("scroll", updateSubnav, { passive: true });
+      updateSubnav();
+    </script>
+    <script
+      data-goatcounter="https://meps.goatcounter.com/count"
+      async
+      src="//gc.zgo.at/count.js"
+    ></script>
+  </body>
+</html>

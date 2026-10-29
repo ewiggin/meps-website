@@ -3,14 +3,14 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://meps.software/</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-10-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/" />
   </url>
   <url>
     <loc>https://meps.software/es/</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-10-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/" />
@@ -70,6 +70,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/instantdb/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/instantdb/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/instantdb/" />
+  </url>
+  <url>
+    <loc>https://meps.software/ai/</loc>
+    <lastmod>2026-10-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/ai/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/ia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/ai/" />
+  </url>
+  <url>
+    <loc>https://meps.software/es/ia/</loc>
+    <lastmod>2026-10-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/ai/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/ia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/ai/" />
   </url>
   <url>
     <loc>https://meps.software/privacy/</loc>
