@@ -410,6 +410,8 @@
           <input type="text" name="job" placeholder="Job / Role" required class="field" />
           <input type="email" name="email" placeholder="Email" required class="field" />
           <textarea name="description" placeholder="Tell us about your project or idea" rows="4" class="field resize-y"></textarea>
+          <!-- Honeypot: hidden from people, bots fill it and Formspree drops the submission -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
           <label class="flex items-start gap-3 text-xs text-muted leading-relaxed pt-1">
             <input type="checkbox" name="consent" required class="mt-0.5 accent-ink" />
             <span>I agree that MEPS may store and use my data to get in touch with me, as described in the <a href="/en/privacy/" target="_blank" class="underline underline-offset-2 hover:text-accent">privacy policy</a>.</span>
@@ -487,7 +489,8 @@
     </script>
 
     <script>
-      const CONTACT_API_URL = "https://meps-form.bosoft.deno.net/";
+      // Formspree form endpoint: https://formspree.io/forms → your form → Integration
+      const CONTACT_ENDPOINT = "https://formspree.io/f/xjyrpvaz";
       const contactForm = document.getElementById("contact-form");
       const contactStatus = document.getElementById("contact-form-status");
 
@@ -500,10 +503,17 @@
         contactStatus.textContent = "Sending…";
 
         try {
-          const res = await fetch(CONTACT_API_URL, {
+          const res = await fetch(CONTACT_ENDPOINT, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data),
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              ...data,
+              consent: data.consent ? "yes" : "no",
+              _subject: "New message from meps.software (EN)",
+            }),
           });
           if (!res.ok) throw new Error("Request failed");
           contactForm.reset();
