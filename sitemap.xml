@@ -2,101 +2,101 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://meps.software/</loc>
+    <loc>https://meps.software/en/</loc>
     <lastmod>2026-10-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/" />
   </url>
   <url>
-    <loc>https://meps.software/es/</loc>
+    <loc>https://meps.software/</loc>
     <lastmod>2026-10-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/" />
+  </url>
+  <url>
+    <loc>https://meps.software/en/bridge-dollar/</loc>
+    <lastmod>2026-10-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/bridge-dollar/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/bridge-dollar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/bridge-dollar/" />
   </url>
   <url>
     <loc>https://meps.software/bridge-dollar/</loc>
     <lastmod>2026-10-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/bridge-dollar/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/bridge-dollar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/bridge-dollar/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/bridge-dollar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/bridge-dollar/" />
   </url>
   <url>
-    <loc>https://meps.software/es/bridge-dollar/</loc>
-    <lastmod>2026-10-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/bridge-dollar/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/bridge-dollar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/bridge-dollar/" />
+    <loc>https://meps.software/en/coverbook/</loc>
+    <lastmod>2026-10-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/coverbook/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/coverbook/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/coverbook/" />
   </url>
   <url>
     <loc>https://meps.software/coverbook/</loc>
     <lastmod>2026-10-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/coverbook/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/coverbook/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/coverbook/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/coverbook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/coverbook/" />
   </url>
   <url>
-    <loc>https://meps.software/es/coverbook/</loc>
-    <lastmod>2026-10-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/coverbook/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/coverbook/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/coverbook/" />
+    <loc>https://meps.software/en/sshh/</loc>
+    <lastmod>2026-10-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/sshh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/sshh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/sshh/" />
   </url>
   <url>
     <loc>https://meps.software/sshh/</loc>
     <lastmod>2026-10-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/sshh/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/sshh/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/sshh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/sshh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/sshh/" />
   </url>
   <url>
-    <loc>https://meps.software/es/sshh/</loc>
+    <loc>https://meps.software/en/instantdb/</loc>
     <lastmod>2026-10-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/sshh/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/sshh/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/sshh/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/instantdb/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/instantdb/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/instantdb/" />
   </url>
   <url>
     <loc>https://meps.software/instantdb/</loc>
     <lastmod>2026-10-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/instantdb/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/instantdb/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/instantdb/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/instantdb/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/instantdb/" />
   </url>
   <url>
-    <loc>https://meps.software/es/instantdb/</loc>
-    <lastmod>2026-10-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/instantdb/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/instantdb/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/instantdb/" />
-  </url>
-  <url>
-    <loc>https://meps.software/ai/</loc>
+    <loc>https://meps.software/en/ai/</loc>
     <lastmod>2026-10-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/ai/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/ia/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/ai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/ai/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/ia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/ia/" />
   </url>
   <url>
-    <loc>https://meps.software/es/ia/</loc>
+    <loc>https://meps.software/ia/</loc>
     <lastmod>2026-10-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/ai/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/ia/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/ai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/ai/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/ia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/ia/" />
   </url>
   <url>
-    <loc>https://meps.software/privacy/</loc>
+    <loc>https://meps.software/en/privacy/</loc>
     <lastmod>2026-10-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/privacy/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/privacidad/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/privacidad/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/privacidad/" />
   </url>
   <url>
-    <loc>https://meps.software/es/privacidad/</loc>
+    <loc>https://meps.software/privacidad/</loc>
     <lastmod>2026-10-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/privacy/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/es/privacidad/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/privacidad/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/privacidad/" />
   </url>
 </urlset>

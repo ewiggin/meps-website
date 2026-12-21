@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sshh · SSH connection manager for the terminal · MEPS</title>
+    <title>sshh · Gestor de conexiones SSH para la terminal · MEPS</title>
     <meta
       name="description"
-      content="Open source SSH connection manager for the terminal, written in Rust. Use it just like ssh: it saves your servers with tags and notes, and keeps several sessions open side by side."
+      content="Gestor de conexiones SSH de código abierto para la terminal, escrito en Rust. Se usa igual que ssh: guarda tus servidores con etiquetas y notas, y mantiene varias sesiones abiertas una al lado de otra."
     />
-    <link rel="alternate" hreflang="es" href="/es/sshh/" />
-    <link rel="icon" href="../favicon.ico" sizes="32x32" />
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="en" href="/en/sshh/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -184,10 +184,10 @@
           ><span class="text-accent">SSHH</span>
         </span>
         <a
-          href="/es/sshh/"
-          hreflang="es"
+          href="/en/sshh/"
+          hreflang="en"
           class="font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
-          >ES</a
+          >EN</a
         >
       </div>
       <div class="border-t border-faint">
@@ -197,32 +197,32 @@
           <a
             href="#why"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >Why</a
+            >Por qué</a
           >
           <a
             href="#wrapper"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >Like ssh</a
+            >Como ssh</a
           >
           <a
             href="#tui"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >Sessions</a
+            >Sesiones</a
           >
           <a
             href="#keys"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >Keyboard</a
+            >Teclado</a
           >
           <a
             href="#details"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >Details</a
+            >Detalles</a
           >
           <a
             href="#install"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >Install</a
+            >Instalar</a
           >
         </div>
       </div>
@@ -236,7 +236,7 @@
             <p
               class="font-mono text-xs tracking-widest text-muted mb-8 fade-in"
             >
-              / PRODUCT · OPEN SOURCE · RUST
+              / PRODUCTO · CÓDIGO ABIERTO · RUST
             </p>
             <h1
               class="font-serif text-5xl md:text-7xl leading-none fade-in"
@@ -251,15 +251,15 @@
             <p
               class="text-base md:text-lg text-muted font-light leading-relaxed"
             >
-              An SSH connection manager for the terminal. Use it just like
-              <code class="font-mono text-ink">ssh</code>: it remembers your
-              servers and keeps their sessions open side by side.
+              Un gestor de conexiones SSH para la terminal. Se usa igual que
+              <code class="font-mono text-ink">ssh</code>: recuerda tus
+              servidores y mantiene sus sesiones abiertas una al lado de otra.
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-6">
               <a
                 href="#install"
                 class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-                >INSTALL →</a
+                >INSTALAR →</a
               >
               <a
                 href="https://github.com/ewiggin/sshh"
@@ -271,7 +271,7 @@
               >
             </div>
             <p class="mt-6 font-mono text-xs text-muted">
-              Linux · MIT / Apache-2.0 · Stores no passwords
+              Linux · MIT / Apache-2.0 · No guarda contraseñas
             </p>
           </div>
         </div>
@@ -281,7 +281,7 @@
           <div
             class="term rounded-lg shadow-2xl overflow-hidden font-mono text-[11px] md:text-xs leading-relaxed"
             role="img"
-            aria-label="sshh terminal interface: connection list on the left, two ssh sessions open in columns on the right"
+            aria-label="Interfaz de sshh en la terminal: lista de conexiones a la izquierda y dos sesiones ssh abiertas en columnas a la derecha"
           >
             <div
               class="flex items-center gap-2 px-4 py-2.5 border-b"
@@ -303,36 +303,36 @@
                 <div class="tui-box">
                   <span class="tui-title"
                     ><span class="t-acc">Connections</span>
-                    <span class="t-dim">· Tags</span></span
+                    <span class="t-dim">· Etiquetas</span></span
                   >
                   <div class="t-sel -mx-1 px-1 flex gap-2">
                     <span class="t-on">●</span><span class="w-14 text-white">web</span
-                    ><span class="truncate">Web production</span>
+                    ><span class="truncate">Web producción</span>
                   </div>
                   <div class="flex gap-2 px-0">
                     <span class="t-on">●</span><span class="w-14">db1</span
-                    ><span class="truncate t-dim">Postgres primary</span>
+                    ><span class="truncate t-dim">Postgres principal</span>
                   </div>
                   <div class="flex gap-2">
                     <span class="t-dim">○</span><span class="w-14">bastion</span
-                    ><span class="truncate t-dim">Jump host</span>
+                    ><span class="truncate t-dim">Bastión</span>
                   </div>
                   <div class="flex gap-2">
                     <span class="invisible">○</span><span class="w-14">api</span
-                    ><span class="truncate t-dim">API workers</span>
+                    ><span class="truncate t-dim">Workers de la API</span>
                   </div>
                   <div class="flex gap-2">
                     <span class="invisible">○</span><span class="w-14">backup</span
-                    ><span class="truncate t-dim">Offsite backups</span>
+                    ><span class="truncate t-dim">Copias externas</span>
                   </div>
                 </div>
                 <div class="tui-box hidden sm:block">
-                  <span class="tui-title">Details</span>
-                  <p class="text-white">Web production</p>
-                  <p><span class="t-dim">target</span> deploy@10.0.0.5:2222</p>
-                  <p><span class="t-dim">jump&nbsp;&nbsp;</span> bastion</p>
-                  <p><span class="t-dim">tags&nbsp;&nbsp;</span> <span class="t-acc">#prod #web</span></p>
-                  <p class="mt-2 t-dim">notes</p>
+                  <span class="tui-title">Detalles</span>
+                  <p class="text-white">Web producción</p>
+                  <p><span class="t-dim">destino</span> deploy@10.0.0.5:2222</p>
+                  <p><span class="t-dim">salto&nbsp;</span> bastion</p>
+                  <p><span class="t-dim">tags&nbsp;&nbsp;&nbsp;</span> <span class="t-acc">#prod #web</span></p>
+                  <p class="mt-2 t-dim">notas</p>
                   <p class="truncate">sudo systemctl restart nginx</p>
                 </div>
               </div>
@@ -376,16 +376,16 @@
               class="px-4 py-2 border-t t-dim truncate"
               style="border-color: #2e2d29"
             >
-              <span class="t-acc">Space</span> open ·
-              <span class="t-acc">Alt-v</span> new column ·
-              <span class="t-acc">Alt-h/l</span> focus ·
-              <span class="t-acc">/</span> search ·
-              <span class="t-acc">?</span> help
+              <span class="t-acc">Space</span> abrir ·
+              <span class="t-acc">Alt-v</span> nueva columna ·
+              <span class="t-acc">Alt-h/l</span> foco ·
+              <span class="t-acc">/</span> buscar ·
+              <span class="t-acc">?</span> ayuda
             </div>
           </div>
           <figcaption class="mt-4 font-mono text-xs text-muted">
-            Connections on the left; each column is the system
-            <code>ssh</code> running in its own terminal.
+            Las conexiones a la izquierda; cada columna es el
+            <code>ssh</code> del sistema en su propia terminal.
           </figcaption>
         </figure>
       </div>
@@ -398,10 +398,10 @@
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
           <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / WHY
+            / POR QUÉ
           </p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug">
-            Thirty servers, one config file and a terminal tab for each.
+            Treinta servidores, un fichero de configuración y una pestaña para cada uno.
           </h2>
         </div>
 
@@ -410,20 +410,20 @@
           style="transition-delay: 0.15s"
         >
           <p>
-            Which IP was staging? Which port does the backup box use, and does
-            it go through the bastion? The answers end up spread across your
-            shell history, a <code class="font-mono text-ink">~/.ssh/config</code>
-            with no notes and a dozen open tabs.
+            ¿Qué IP tenía staging? ¿Qué puerto usa el servidor de copias, y
+            pasa por el bastión? Las respuestas acaban repartidas entre el
+            historial de la shell, un <code class="font-mono text-ink">~/.ssh/config</code>
+            sin notas y una docena de pestañas abiertas.
           </p>
           <p>
-            sshh keeps your connections in a list you can search, with a name,
-            tags and notes for each one, and opens their sessions next to each
-            other in a single window. It doesn't reimplement SSH: it always runs
-            your system <code class="font-mono text-ink">ssh</code>, so your
-            config, agent, <code class="font-mono text-ink">ProxyJump</code>,
+            sshh guarda tus conexiones en una lista en la que puedes buscar,
+            con nombre, etiquetas y notas para cada una, y abre sus sesiones una
+            junto a otra en una sola ventana. No reimplementa SSH: siempre
+            ejecuta el <code class="font-mono text-ink">ssh</code> del sistema,
+            así que tu configuración, tu agente, <code class="font-mono text-ink">ProxyJump</code>,
             <code class="font-mono text-ink">ControlMaster</code>,
-            <code class="font-mono text-ink">known_hosts</code> and FIDO keys
-            keep working as they do today.
+            <code class="font-mono text-ink">known_hosts</code> y las llaves
+            FIDO siguen funcionando como hoy.
           </p>
         </div>
       </div>
@@ -437,17 +437,17 @@
         <div class="grid md:grid-cols-2 gap-16 items-center mb-16">
           <div class="fade-in">
             <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / JUST LIKE SSH
+              / IGUAL QUE SSH
             </p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug mb-6">
-              Type ssh like always. Add an h.
+              Escribe ssh como siempre. Añade una h.
             </h2>
             <p class="text-muted font-light leading-relaxed">
-              <code class="font-mono text-ink">sshh</code> takes exactly the same
-              arguments as <code class="font-mono text-ink">ssh</code>. The first
-              time you connect somewhere new, a short form offers to save it,
-              prefilled with what ssh itself would use. From then on, the alias
-              is enough.
+              <code class="font-mono text-ink">sshh</code> acepta exactamente los
+              mismos argumentos que <code class="font-mono text-ink">ssh</code>.
+              La primera vez que te conectas a un sitio nuevo, un pequeño
+              formulario te ofrece guardarlo, ya relleno con lo que usaría el
+              propio ssh. A partir de ahí, basta con el alias.
             </p>
           </div>
 
@@ -459,21 +459,21 @@
               <span class="t-dim">$</span> sshh -p 2222 deploy@web.example.com
             </p>
             <div class="tui-box focus mt-5">
-              <span class="tui-title">New connection</span>
-              <div class="grid grid-cols-[5rem_1fr] gap-y-1">
+              <span class="tui-title">Nueva conexión</span>
+              <div class="grid grid-cols-[6rem_1fr] gap-y-1">
                 <span class="t-dim">Alias</span><span class="text-white">web</span>
                 <span class="t-dim">Host</span><span>web.example.com</span>
-                <span class="t-dim">User</span><span>deploy</span>
-                <span class="t-dim">Port</span><span>2222</span>
-                <span class="t-dim">Tags</span
+                <span class="t-dim">Usuario</span><span>deploy</span>
+                <span class="t-dim">Puerto</span><span>2222</span>
+                <span class="t-dim">Etiquetas</span
                 ><span class="t-acc">prod, web<span class="cursor">▏</span></span>
               </div>
               <p class="mt-4 t-dim">
-                <span class="t-acc">Enter</span> save and connect ·
-                <span class="t-acc">Esc</span> just connect
+                <span class="t-acc">Enter</span> guardar y conectar ·
+                <span class="t-acc">Esc</span> solo conectar
               </p>
             </div>
-            <p class="mt-5 t-dim"># next time</p>
+            <p class="mt-5 t-dim"># la próxima vez</p>
             <p><span class="t-dim">$</span> sshh web</p>
             <p><span class="t-dim">$</span> sshh web uptime</p>
             <p><span class="t-dim">$</span> sshh -L 8080:localhost:80 web</p>
@@ -490,12 +490,12 @@
               class="font-serif text-2xl mb-4 infra-title"
               style="color: #7c3aed"
             >
-              Your flags win
+              Tus opciones mandan
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              With a saved alias, sshh only fills in host, user, port, key or
-              jump host when you didn't pass them yourself. Anything it doesn't
-              understand goes to ssh unchanged.
+              Con un alias guardado, sshh solo rellena host, usuario, puerto,
+              llave o salto si no los has indicado tú. Lo que no entiende pasa
+              a ssh sin tocarlo.
             </p>
           </div>
 
@@ -508,12 +508,12 @@
               class="font-serif text-2xl mb-4 infra-title"
               style="color: #0369a1"
             >
-              Never in the way
+              Nunca estorba
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              If something of its own fails, sshh warns and runs ssh with your
-              original arguments. The form only appears in interactive
-              terminals, so scripts are untouched.
+              Si algo suyo falla, sshh avisa y ejecuta ssh con tus argumentos
+              originales. El formulario solo aparece en terminales
+              interactivas, así que los scripts no se enteran.
             </p>
           </div>
 
@@ -526,13 +526,13 @@
               class="font-serif text-2xl mb-4 infra-title"
               style="color: #2d5a27"
             >
-              Safe as an alias
+              Seguro como alias
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Add <code class="font-mono text-ink">alias ssh=sshh</code> to your
-              shell and keep typing what you always typed. With
+              Añade <code class="font-mono text-ink">alias ssh=sshh</code> a tu
+              shell y sigue escribiendo lo de siempre. Con
               <code class="font-mono text-ink">sshh ssh-config sync</code>, scp,
-              rsync and git know your aliases too.
+              rsync y git también conocen tus alias.
             </p>
           </div>
         </div>
@@ -547,55 +547,57 @@
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
             <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / SESSIONS
+              / SESIONES
             </p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
-              Your servers on the left. Their shells side by side.
+              Tus servidores a la izquierda. Sus shells, una al lado de otra.
             </h2>
           </div>
           <p
             class="fade-in text-muted font-light leading-relaxed"
             style="transition-delay: 0.15s"
           >
-            Run <code class="font-mono text-ink">sshh</code> with no arguments
-            and you get a lazygit-style layout: the connection list with its
-            details, and as many terminal columns as fit on screen — each one a
-            live session you can switch between without closing it.
+            Ejecuta <code class="font-mono text-ink">sshh</code> sin argumentos
+            y tendrás una interfaz al estilo de lazygit: la lista de conexiones
+            con sus detalles y tantas columnas de terminal como quepan en
+            pantalla, cada una una sesión viva entre las que saltas sin
+            cerrarlas.
           </p>
         </div>
 
         <ol class="grid md:grid-cols-4 gap-12 md:gap-8">
           <li class="fade-in">
-            <p class="font-mono text-xs text-accent mb-4">FIND</p>
-            <p class="font-serif text-2xl mb-3">Fuzzy search</p>
+            <p class="font-mono text-xs text-accent mb-4">BUSCAR</p>
+            <p class="font-serif text-2xl mb-3">Búsqueda difusa</p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Over alias, name, user, host, description and tags. Filter with
-              <code class="font-mono text-ink">#prod</code> or combine
+              Por alias, nombre, usuario, host, descripción y etiquetas. Filtra
+              con <code class="font-mono text-ink">#prod</code> o combina
               <code class="font-mono text-ink">#prod #db</code>.
             </p>
           </li>
           <li class="fade-in" style="transition-delay: 0.1s">
-            <p class="font-mono text-xs text-accent mb-4">SPLIT</p>
-            <p class="font-serif text-2xl mb-3">Columns &amp; panes</p>
+            <p class="font-mono text-xs text-accent mb-4">DIVIDIR</p>
+            <p class="font-serif text-2xl mb-3">Columnas y paneles</p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Up to nine columns, and panes stacked inside them like tmux
-              splits. Rearrange them, or take one full screen.
+              Hasta nueve columnas, y paneles apilados dentro como en tmux.
+              Reordénalos o pon uno a pantalla completa.
             </p>
           </li>
           <li class="fade-in" style="transition-delay: 0.2s">
-            <p class="font-mono text-xs text-accent mb-4">REAL SSH</p>
-            <p class="font-serif text-2xl mb-3">A real terminal</p>
+            <p class="font-mono text-xs text-accent mb-4">SSH DE VERDAD</p>
+            <p class="font-serif text-2xl mb-3">Una terminal real</p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Each session is ssh in its own pseudo terminal: passwords, host
-              key prompts, vim, htop, the mouse and 5000 lines of history.
+              Cada sesión es ssh en su propia pseudoterminal: contraseñas,
+              avisos de host key, vim, htop, el ratón y 5000 líneas de
+              historial.
             </p>
           </li>
           <li class="fade-in" style="transition-delay: 0.3s">
-            <p class="font-mono text-xs text-accent mb-4">FILES</p>
-            <p class="font-serif text-2xl mb-3">sftp next door</p>
+            <p class="font-mono text-xs text-accent mb-4">FICHEROS</p>
+            <p class="font-serif text-2xl mb-3">sftp al lado</p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Press <kbd>s</kbd> to open sftp for the same server in the next
-              column, while its ssh session keeps running.
+              Pulsa <kbd>s</kbd> para abrir sftp del mismo servidor en la
+              columna de al lado, mientras su sesión ssh sigue abierta.
             </p>
           </li>
         </ol>
@@ -609,15 +611,16 @@
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
           <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / KEYBOARD
+            / TECLADO
           </p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug mb-6">
-            Shortcuts your fingers already know.
+            Atajos que tus dedos ya conocen.
           </h2>
           <p class="text-muted font-light leading-relaxed">
-            They follow vim, less, lazygit and fzf. While a session has focus,
-            every key goes to it — only the <kbd>Alt</kbd> shortcuts stay with
-            sshh. And everything also works with the mouse.
+            Siguen las convenciones de vim, less, lazygit y fzf. Cuando una
+            sesión tiene el foco, todas las teclas van a ella — solo los atajos
+            con <kbd>Alt</kbd> se quedan en sshh. Y todo funciona también con
+            el ratón.
           </p>
         </div>
 
@@ -627,25 +630,25 @@
         >
           <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
             <dt><kbd>j</kbd> <kbd>k</kbd></dt>
-            <dd class="text-muted font-light">move through the list</dd>
+            <dd class="text-muted font-light">moverse por la lista</dd>
             <dt><kbd>/</kbd></dt>
-            <dd class="text-muted font-light">search</dd>
+            <dd class="text-muted font-light">buscar</dd>
             <dt><kbd>Space</kbd></dt>
-            <dd class="text-muted font-light">open the session in the active pane</dd>
+            <dd class="text-muted font-light">abrir la sesión en el panel activo</dd>
             <dt><kbd>Alt-v</kbd></dt>
-            <dd class="text-muted font-light">open it in a new column</dd>
+            <dd class="text-muted font-light">abrirla en una columna nueva</dd>
             <dt><kbd>Alt-h</kbd> <kbd>Alt-l</kbd></dt>
-            <dd class="text-muted font-light">move focus between columns</dd>
+            <dd class="text-muted font-light">mover el foco entre columnas</dd>
             <dt><kbd>Alt-f</kbd></dt>
-            <dd class="text-muted font-light">full screen pane</dd>
+            <dd class="text-muted font-light">panel a pantalla completa</dd>
             <dt><kbd>Alt-s</kbd></dt>
-            <dd class="text-muted font-light">browse, search and copy the history</dd>
+            <dd class="text-muted font-light">recorrer, buscar y copiar el historial</dd>
             <dt><kbd>yy</kbd></dt>
-            <dd class="text-muted font-light">copy the equivalent ssh command</dd>
+            <dd class="text-muted font-light">copiar el comando ssh equivalente</dd>
             <dt><kbd>c</kbd></dt>
-            <dd class="text-muted font-light">install your public key (ssh-copy-id)</dd>
+            <dd class="text-muted font-light">instalar tu clave pública (ssh-copy-id)</dd>
             <dt><kbd>?</kbd></dt>
-            <dd class="text-muted font-light">all the shortcuts</dd>
+            <dd class="text-muted font-light">todos los atajos</dd>
           </dl>
         </div>
       </div>
@@ -657,18 +660,18 @@
     <section id="details" class="py-24 px-6">
       <div class="max-w-5xl mx-auto">
         <p class="font-mono text-xs tracking-widest text-muted mb-16 fade-in">
-          / DETAILS
+          / DETALLES
         </p>
         <div
           class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-px bg-faint border border-faint"
         >
           <div class="infra-card bg-warm p-8 fade-in">
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
-              No secrets
+              Sin secretos
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              sshh never stores passwords. Keep using your keys and your agent
-              as usual.
+              sshh nunca guarda contraseñas. Sigue usando tus llaves y tu
+              agente como siempre.
             </p>
           </div>
           <div
@@ -676,13 +679,13 @@
             style="transition-delay: 0.1s"
           >
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
-              Imports your config
+              Importa tu config
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
               <code class="font-mono text-ink">sshh import-ssh-config</code>
-              turns your <code class="font-mono text-ink">Host</code> blocks
-              into connections, following <code class="font-mono text-ink">Include</code>s.
-              Try it with <code class="font-mono text-ink">--dry-run</code>.
+              convierte tus bloques <code class="font-mono text-ink">Host</code>
+              en conexiones, siguiendo los <code class="font-mono text-ink">Include</code>.
+              Pruébalo con <code class="font-mono text-ink">--dry-run</code>.
             </p>
           </div>
           <div
@@ -690,14 +693,14 @@
             style="transition-delay: 0.2s"
           >
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
-              Scriptable
+              Para scripts
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
               <code class="font-mono text-ink">ls</code>,
               <code class="font-mono text-ink">add</code>,
               <code class="font-mono text-ink">rm</code>,
-              <code class="font-mono text-ink">history</code> and JSON
-              export / import to share connections with your team.
+              <code class="font-mono text-ink">history</code> y exportar /
+              importar en JSON para compartir conexiones con tu equipo.
             </p>
           </div>
           <div
@@ -705,11 +708,11 @@
             style="transition-delay: 0.3s"
           >
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
-              Your theme
+              Tu tema
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              It only uses your terminal's 16-color palette, so it looks like
-              the rest of your setup.
+              Solo usa la paleta de 16 colores de tu terminal, así que encaja
+              con el resto de tu entorno.
             </p>
           </div>
         </div>
@@ -723,10 +726,10 @@
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-end">
         <div class="fade-in">
           <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / INSTALL
+            / INSTALAR
           </p>
           <h2 class="font-serif text-4xl md:text-5xl leading-tight">
-            One line.<br />No sudo.
+            Una línea.<br />Sin sudo.
           </h2>
         </div>
         <div class="fade-in space-y-8" style="transition-delay: 0.15s">
@@ -744,19 +747,20 @@
               class="shrink-0 tracking-widest t-acc border px-3 py-2 hover:bg-accent hover:text-warm transition-colors"
               style="border-color: #45443f"
             >
-              COPY
+              COPIAR
             </button>
           </div>
           <p class="text-muted font-light leading-relaxed">
-            On Linux x86_64 and aarch64 it downloads the static binary, checks
-            its SHA-256 and installs it with its man page in
-            <code class="font-mono text-ink">~/.local/bin</code>. On other
-            systems it builds from source. Run it again to update. sshh is
-            built by MEPS — if you need something similar for your team,
+            En Linux x86_64 y aarch64 descarga el binario estático, comprueba
+            su SHA-256 y lo instala con su página man en
+            <code class="font-mono text-ink">~/.local/bin</code>. En otros
+            sistemas lo compila desde el código. Vuelve a ejecutarlo para
+            actualizar. sshh lo hace MEPS — si necesitas algo parecido para tu
+            equipo,
             <a
               href="/#contact"
               class="text-ink border-b border-ink hover:text-accent hover:border-accent transition-colors"
-              >get in touch</a
+              >escríbenos</a
             >.
           </p>
           <a
@@ -765,7 +769,7 @@
             target="_blank"
             rel="noopener"
             class="inline-block font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-            >VIEW ON GITHUB ↗</a
+            >VER EN GITHUB ↗</a
           >
         </div>
       </div>
@@ -783,7 +787,7 @@
           ><span style="color: #2d5a27">S</span> · meps.software</a
         >
         <span class="font-mono text-xs text-muted"
-          >sshh is open source under MIT or Apache-2.0.</span
+          >sshh es código abierto bajo MIT o Apache-2.0.</span
         >
       </div>
     </footer>
@@ -840,12 +844,12 @@
           await navigator.clipboard.writeText(
             document.getElementById("install-cmd").textContent,
           );
-          copyBtn.textContent = "COPIED";
+          copyBtn.textContent = "COPIADO";
           window.goatcounter?.count({ path: "sshh-install-copy", title: "sshh install command copied", event: true });
         } catch {
-          copyBtn.textContent = "SELECT IT";
+          copyBtn.textContent = "SELECCIÓNALO";
         }
-        setTimeout(() => (copyBtn.textContent = "COPY"), 2000);
+        setTimeout(() => (copyBtn.textContent = "COPIAR"), 2000);
       });
     </script>
     <script

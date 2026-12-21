@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>instantDB · Database and REST API from a spreadsheet · MEPS</title>
+    <title>instantDB · Base de datos y API REST desde una hoja de cálculo · MEPS</title>
     <meta
       name="description"
-      content="Self-hosted tool for companies: upload a CSV or Excel file and get a database with a complete REST API in seconds — filters, joins, webhooks, forms and charts included."
+      content="Herramienta autoalojada para empresas: sube un CSV o un Excel y obtén una base de datos con una API REST completa en segundos, con filtros, joins, webhooks, formularios y gráficos incluidos."
     />
-    <link rel="alternate" hreflang="es" href="/es/instantdb/" />
-    <link rel="icon" href="../favicon.ico" sizes="32x32" />
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="en" href="/en/instantdb/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -168,10 +168,10 @@
           ><span class="text-accent">INSTANTDB</span>
         </span>
         <a
-          href="/es/instantdb/"
-          hreflang="es"
+          href="/en/instantdb/"
+          hreflang="en"
           class="font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
-          >ES</a
+          >EN</a
         >
       </div>
       <div class="border-t border-faint">
@@ -181,12 +181,12 @@
           <a
             href="#why"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >Why</a
+            >Por qué</a
           >
           <a
             href="#how"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >How it works</a
+            >Cómo funciona</a
           >
           <a
             href="#api"
@@ -196,17 +196,17 @@
           <a
             href="#features"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >Features</a
+            >Funciones</a
           >
           <a
             href="#details"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >Details</a
+            >Detalles</a
           >
           <a
             href="#start"
             class="shrink-0 py-3 border-b border-transparent hover:text-accent transition-colors"
-            >Start</a
+            >Empezar</a
           >
         </div>
       </div>
@@ -220,7 +220,7 @@
             <p
               class="font-mono text-xs tracking-widest text-muted mb-8 fade-in"
             >
-              / PRODUCT · SELF-HOSTED · FOR TEAMS
+              / PRODUCTO · AUTOALOJADO · PARA EQUIPOS
             </p>
             <h1
               class="font-serif text-5xl md:text-7xl leading-none fade-in"
@@ -235,20 +235,22 @@
             <p
               class="text-base md:text-lg text-muted font-light leading-relaxed"
             >
-              Upload a CSV or Excel file and get a database with a complete
-              REST API over it in seconds. No schema to design, no backend to
-              write, no waiting on the dev team.
+              Sube un CSV o un Excel y obtén en segundos una base de datos con
+              una API REST completa. Sin diseñar esquemas, sin programar un
+              backend y sin esperar al equipo de desarrollo.
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="/#contact"
                 data-goatcounter-click="instantdb-contact-hero"
                 class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-                >TALK TO US →</a
+                >HABLEMOS →</a
               >
-             <a href="https://instantdb-demo.meps.software" data-goatcounter-click="instantdb-demo-hero" target="_blank" rel="noopener" class="font-mono text-xs tracking-widest text-accent border border-accent px-5 py-3 hover:bg-accent hover:text-warm transition-colors">LIVE DEMO ↗</a>            </div>
+             <a href="https://instantdb-demo.meps.software" data-goatcounter-click="instantdb-demo-hero" target="_blank" rel="noopener" class="font-mono text-xs tracking-widest text-accent border border-accent px-5 py-3 hover:bg-accent hover:text-warm transition-colors">VER DEMO ↗</a>            </div>
+             
+            </div>
             <p class="mt-6 font-mono text-xs text-muted">
-              Runs on your servers · SQLite or PostgreSQL · OpenAPI included
+              En tus servidores · SQLite o PostgreSQL · OpenAPI incluido
             </p>
           </div>
         </div>
@@ -261,36 +263,36 @@
             <div
               class="bg-white border border-faint shadow-xl overflow-hidden"
               role="img"
-              aria-label="A spreadsheet called customers.xlsx with columns name, city and plan"
+              aria-label="Una hoja de cálculo llamada clientes.xlsx con las columnas nombre, ciudad y plan"
             >
               <div
                 class="flex items-center justify-between px-4 py-2.5 border-b border-faint font-mono text-xs"
               >
-                <span>customers.xlsx</span>
-                <span class="text-muted">1,284 rows</span>
+                <span>clientes.xlsx</span>
+                <span class="text-muted">1.284 filas</span>
               </div>
               <div class="overflow-x-auto">
                 <table class="sheet w-full font-mono text-[11px] md:text-xs text-left">
                   <thead>
                     <tr>
                       <th class="w-8"></th>
-                      <th>name</th>
-                      <th>city</th>
+                      <th>nombre</th>
+                      <th>ciudad</th>
                       <th>plan</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <th>1</th>
-                      <td>Northwind Ltd</td>
+                      <td>Northwind S.L.</td>
                       <td>Madrid</td>
                       <td>pro</td>
                     </tr>
                     <tr>
                       <th>2</th>
-                      <td>Acme Foods</td>
-                      <td>Lisbon</td>
-                      <td>basic</td>
+                      <td>Conservas Acme</td>
+                      <td>Lisboa</td>
+                      <td>básico</td>
                     </tr>
                     <tr>
                       <th>3</th>
@@ -300,7 +302,7 @@
                     </tr>
                     <tr>
                       <th>4</th>
-                      <td>Blue Harbour</td>
+                      <td>Puerto Azul</td>
                       <td>Porto</td>
                       <td>pro</td>
                     </tr>
@@ -319,14 +321,14 @@
               class="font-mono text-xs tracking-widest text-accent text-center"
               aria-hidden="true"
             >
-              <span class="hidden md:inline">UPLOAD →</span
-              ><span class="md:hidden">↓ UPLOAD</span>
+              <span class="hidden md:inline">SUBIR →</span
+              ><span class="md:hidden">↓ SUBIR</span>
             </p>
 
             <div
               class="term rounded-lg shadow-2xl overflow-hidden font-mono text-[11px] md:text-xs leading-relaxed"
               role="img"
-              aria-label="A terminal querying GET /data/customers?city=Madrid and receiving the matching rows as JSON"
+              aria-label="Una terminal que consulta GET /data/clientes?ciudad=Madrid y recibe las filas que coinciden en JSON"
             >
               <div
                 class="flex items-center gap-2 px-4 py-2.5 border-b"
@@ -337,11 +339,11 @@
                 <span class="w-2.5 h-2.5 rounded-full" style="background: #45443f"></span>
                 <span class="ml-3 t-dim">~ curl</span>
               </div>
-              <div class="p-4 md:p-5 overflow-x-auto whitespace-pre"><p><span class="t-dim">$</span> curl api.example.com/data/customers<span class="t-acc">?city=Madrid</span></p><p class="t-line" style="transition-delay: 0.8s">{</p><p class="t-line" style="transition-delay: 0.9s">  <span class="t-key">"total"</span>: 312, <span class="t-key">"page"</span>: 1, <span class="t-key">"limit"</span>: 20,</p><p class="t-line" style="transition-delay: 1s">  <span class="t-key">"data"</span>: [</p><p class="t-line" style="transition-delay: 1.2s">    { <span class="t-key">"name"</span>: <span class="t-str">"Northwind Ltd"</span>, <span class="t-key">"plan"</span>: <span class="t-str">"pro"</span> },</p><p class="t-line" style="transition-delay: 1.4s">    { <span class="t-key">"name"</span>: <span class="t-str">"Hoja Verde"</span>, <span class="t-key">"plan"</span>: <span class="t-str">"pro"</span> },</p><p class="t-line" style="transition-delay: 1.6s">    <span class="t-dim">…</span></p><p class="t-line" style="transition-delay: 1.7s">  ]</p><p class="t-line" style="transition-delay: 1.8s">}</p><p class="t-line" style="transition-delay: 2.1s"><span class="t-dim">$</span> <span class="cursor">█</span></p></div>
+              <div class="p-4 md:p-5 overflow-x-auto whitespace-pre"><p><span class="t-dim">$</span> curl api.example.com/data/clientes<span class="t-acc">?ciudad=Madrid</span></p><p class="t-line" style="transition-delay: 0.8s">{</p><p class="t-line" style="transition-delay: 0.9s">  <span class="t-key">"total"</span>: 312, <span class="t-key">"page"</span>: 1, <span class="t-key">"limit"</span>: 20,</p><p class="t-line" style="transition-delay: 1s">  <span class="t-key">"data"</span>: [</p><p class="t-line" style="transition-delay: 1.2s">    { <span class="t-key">"nombre"</span>: <span class="t-str">"Northwind S.L."</span>, <span class="t-key">"plan"</span>: <span class="t-str">"pro"</span> },</p><p class="t-line" style="transition-delay: 1.4s">    { <span class="t-key">"nombre"</span>: <span class="t-str">"Hoja Verde"</span>, <span class="t-key">"plan"</span>: <span class="t-str">"pro"</span> },</p><p class="t-line" style="transition-delay: 1.6s">    <span class="t-dim">…</span></p><p class="t-line" style="transition-delay: 1.7s">  ]</p><p class="t-line" style="transition-delay: 1.8s">}</p><p class="t-line" style="transition-delay: 2.1s"><span class="t-dim">$</span> <span class="cursor">█</span></p></div>
             </div>
           </div>
           <figcaption class="mt-4 font-mono text-xs text-muted">
-            Every file becomes a table, and every table gets its own endpoints.
+            Cada archivo se convierte en una tabla, y cada tabla tiene sus propios endpoints.
           </figcaption>
         </figure>
       </div>
@@ -354,10 +356,10 @@
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
           <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / WHY
+            / POR QUÉ
           </p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug">
-            Your data lives in spreadsheets. Your apps need an API.
+            Tus datos viven en hojas de cálculo. Tus aplicaciones necesitan una API.
           </h2>
         </div>
 
@@ -366,17 +368,18 @@
           style="transition-delay: 0.15s"
         >
           <p>
-            The price list, the customer register, the stock count, last
-            year's sales. Every company has data in Excel that a website, an
-            internal tool or an integration needs to read — and turning it
-            into a proper backend usually means a database, a schema, an API
-            and weeks in the development queue.
+            La lista de precios, el registro de clientes, el inventario, las
+            ventas del año pasado. Toda empresa tiene datos en Excel que una
+            web, una herramienta interna o una integración necesitan leer, y
+            convertirlos en un backend de verdad suele suponer una base de
+            datos, un esquema, una API y semanas en la cola de desarrollo.
           </p>
           <p>
-            instantDB skips all of that. Drop in the file and you get a table
-            with its columns detected, endpoints to read, filter, insert,
-            update and delete rows, and interactive documentation for whoever
-            has to use it. When the data changes, upload it again.
+            instantDB se salta todo eso. Arrastra el archivo y obtienes una
+            tabla con sus columnas detectadas, endpoints para leer, filtrar,
+            insertar, actualizar y borrar filas, y documentación interactiva
+            para quien tenga que usarla. Cuando cambien los datos, vuelve a
+            subirlo.
           </p>
         </div>
       </div>
@@ -390,19 +393,20 @@
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
             <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / HOW IT WORKS
+              / CÓMO FUNCIONA
             </p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
-              From file to endpoint in three steps.
+              Del archivo al endpoint en tres pasos.
             </h2>
           </div>
           <p
             class="fade-in text-muted font-light leading-relaxed"
             style="transition-delay: 0.15s"
           >
-            Everything happens in a web interface: no command line, no SQL.
-            Developers get a standard REST API and an OpenAPI spec; everyone
-            else gets a table they can browse.
+            Todo ocurre en una interfaz web: sin línea de comandos y sin SQL.
+            Los desarrolladores tienen una API REST estándar y una
+            especificación OpenAPI; el resto del equipo, una tabla que puede
+            consultar.
           </p>
         </div>
 
@@ -416,12 +420,12 @@
               class="font-serif text-2xl mb-4 infra-title"
               style="color: #b45309"
             >
-              Upload
+              Sube
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Drag a CSV or Excel file onto the page. Pick one sheet or import
-              every sheet as its own dataset. Custom CSV separators are
-              supported.
+              Arrastra un CSV o un Excel a la página. Elige una hoja o importa
+              cada hoja como un dataset independiente. Admite CSV con cualquier
+              separador.
             </p>
           </div>
 
@@ -434,12 +438,12 @@
               class="font-serif text-2xl mb-4 infra-title"
               style="color: #0369a1"
             >
-              Get a table
+              Obtén una tabla
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Columns are detected and named automatically, and every row gets
-              an id. You receive an ownership code that protects the dataset
-              against changes.
+              Las columnas se detectan y se nombran solas, y cada fila recibe
+              un id. Recibes un código de propiedad que protege el dataset
+              frente a cambios.
             </p>
           </div>
 
@@ -452,11 +456,12 @@
               class="font-serif text-2xl mb-4 infra-title"
               style="color: #2d5a27"
             >
-              Use the API
+              Usa la API
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              The endpoints are live straight away, documented in Swagger UI.
-              Connect your website, app, spreadsheet or automation tool.
+              Los endpoints funcionan al instante y están documentados en
+              Swagger UI. Conecta tu web, tu app, tu hoja de cálculo o tu
+              herramienta de automatización.
             </p>
           </div>
         </div>
@@ -473,18 +478,19 @@
             / API
           </p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug mb-6">
-            A real REST API, not an export.
+            Una API REST de verdad, no una exportación.
           </h2>
           <p class="text-muted font-light leading-relaxed mb-8">
-            Read and search freely; writing needs the dataset's ownership code,
-            so a public read endpoint never becomes a public write endpoint.
-            Rate limiting is on by default.
+            Leer y buscar es libre; escribir exige el código de propiedad del
+            dataset, así que un endpoint público de lectura nunca se convierte
+            en uno público de escritura. El límite de peticiones viene activado
+            por defecto.
           </p>
           <dl
             class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm font-mono"
           >
             <dt class="text-accent">GET</dt>
-            <dd class="text-muted">/data/:dataset?column=value&amp;page=2</dd>
+            <dd class="text-muted">/data/:dataset?columna=valor&amp;page=2</dd>
             <dt class="text-accent">GET</dt>
             <dd class="text-muted">/data/:dataset/:id</dd>
             <dt class="text-accent">POST</dt>
@@ -503,7 +509,7 @@
         <div
           class="fade-in term rounded-lg p-5 md:p-6 font-mono text-xs leading-relaxed shadow-xl overflow-x-auto whitespace-pre"
           style="transition-delay: 0.15s"
-        ><p class="t-dim"># add a customer</p><p><span class="t-dim">$</span> curl -X POST api.example.com/data/customers \</p><p>    -H <span class="t-str">"Content-Type: application/json"</span> \</p><p>    -d <span class="t-str">'{</span></p><p class="t-str">      "ownershipCode": "550e8400-…",</p><p class="t-str">      "data": { "name": "Río Claro",</p><p class="t-str">                "city": "Seville", "plan": "pro" }</p><p class="t-str">    }'</p><p class="mt-4 t-dim"># every webhook for this dataset receives</p><p>{ <span class="t-key">"event"</span>: <span class="t-str">"row.insert"</span>, <span class="t-key">"dataset"</span>: <span class="t-str">"customers"</span>, … }</p><p class="mt-4 t-dim"># the whole spec, for code generators</p><p><span class="t-dim">$</span> curl api.example.com/api-json</p></div>
+        ><p class="t-dim"># añadir un cliente</p><p><span class="t-dim">$</span> curl -X POST api.example.com/data/clientes \</p><p>    -H <span class="t-str">"Content-Type: application/json"</span> \</p><p>    -d <span class="t-str">'{</span></p><p class="t-str">      "ownershipCode": "550e8400-…",</p><p class="t-str">      "data": { "nombre": "Río Claro",</p><p class="t-str">                "ciudad": "Sevilla", "plan": "pro" }</p><p class="t-str">    }'</p><p class="mt-4 t-dim"># cada webhook de este dataset recibe</p><p>{ <span class="t-key">"event"</span>: <span class="t-str">"row.insert"</span>, <span class="t-key">"dataset"</span>: <span class="t-str">"clientes"</span>, … }</p><p class="mt-4 t-dim"># la especificación completa, para generadores de código</p><p><span class="t-dim">$</span> curl api.example.com/api-json</p></div>
       </div>
     </section>
 
@@ -515,56 +521,56 @@
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
             <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / FEATURES
+              / FUNCIONES
             </p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
-              More than CRUD.
+              Más que un CRUD.
             </h2>
           </div>
           <p
             class="fade-in text-muted font-light leading-relaxed"
             style="transition-delay: 0.15s"
           >
-            Once the data is in, instantDB gives you the pieces that usually
-            take another sprint each: combining tables, reacting to changes,
-            collecting new rows and seeing the numbers.
+            Con los datos dentro, instantDB te da las piezas que normalmente
+            cuestan un sprint cada una: combinar tablas, reaccionar a cambios,
+            recoger filas nuevas y ver los números.
           </p>
         </div>
 
         <ol class="grid sm:grid-cols-2 md:grid-cols-4 gap-12 md:gap-8">
           <li class="fade-in">
             <p class="font-mono text-xs text-accent mb-4">JOINS</p>
-            <p class="font-serif text-2xl mb-3">Combine datasets</p>
+            <p class="font-serif text-2xl mb-3">Combina datasets</p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              A visual builder to join several tables by their columns, group
-              and order the result, and save it as a named configuration to
-              open again later.
+              Un editor visual para unir varias tablas por sus columnas,
+              agrupar y ordenar el resultado, y guardarlo con un nombre para
+              abrirlo otra vez cuando quieras.
             </p>
           </li>
           <li class="fade-in" style="transition-delay: 0.1s">
             <p class="font-mono text-xs text-accent mb-4">WEBHOOKS</p>
-            <p class="font-serif text-2xl mb-3">React to changes</p>
+            <p class="font-serif text-2xl mb-3">Reacciona a cambios</p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Notify your systems when rows are inserted, updated or deleted,
-              or when a dataset is uploaded. Delivery logs and test sends
-              included.
+              Avisa a tus sistemas cuando se insertan, actualizan o borran
+              filas, o cuando se sube un dataset. Con registro de entregas y
+              envíos de prueba.
             </p>
           </li>
           <li class="fade-in" style="transition-delay: 0.2s">
-            <p class="font-mono text-xs text-accent mb-4">FORMS</p>
-            <p class="font-serif text-2xl mb-3">Collect rows</p>
+            <p class="font-mono text-xs text-accent mb-4">FORMULARIOS</p>
+            <p class="font-serif text-2xl mb-3">Recoge filas</p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Build a form for any dataset, choose which fields to show, and
-              share it. Every submission becomes a new row — public or
-              private.
+              Crea un formulario para cualquier dataset, elige qué campos
+              mostrar y compártelo. Cada envío es una fila nueva, ya sea
+              público o privado.
             </p>
           </li>
           <li class="fade-in" style="transition-delay: 0.3s">
-            <p class="font-mono text-xs text-accent mb-4">CHARTS</p>
-            <p class="font-serif text-2xl mb-3">See the numbers</p>
+            <p class="font-mono text-xs text-accent mb-4">GRÁFICOS</p>
+            <p class="font-serif text-2xl mb-3">Ve los números</p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Chart any dataset or join result, and get column statistics
-              without exporting anything back to Excel.
+              Grafica cualquier dataset o resultado de un join, y consulta
+              estadísticas por columna sin volver a exportar nada a Excel.
             </p>
           </li>
         </ol>
@@ -577,18 +583,18 @@
     <section id="details" class="py-24 px-6">
       <div class="max-w-5xl mx-auto">
         <p class="font-mono text-xs tracking-widest text-muted mb-16 fade-in">
-          / DETAILS
+          / DETALLES
         </p>
         <div
           class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-px bg-faint border border-faint"
         >
           <div class="infra-card bg-warm p-8 fade-in">
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
-              Your servers
+              Tus servidores
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              instantDB is installed on your infrastructure. Your data never
-              passes through a third-party cloud.
+              instantDB se instala en tu infraestructura. Tus datos nunca pasan
+              por la nube de un tercero.
             </p>
           </div>
           <div
@@ -596,11 +602,11 @@
             style="transition-delay: 0.1s"
           >
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
-              SQLite or Postgres
+              SQLite o Postgres
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              A single SQLite file to start small, or point it at your
-              PostgreSQL when the data grows.
+              Un único archivo SQLite para empezar, o conéctalo a tu
+              PostgreSQL cuando crezcan los datos.
             </p>
           </div>
           <div
@@ -608,11 +614,11 @@
             style="transition-delay: 0.2s"
           >
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
-              Documented
+              Documentada
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Swagger UI and an OpenAPI spec, ready to generate a typed client
-              in the language your team uses.
+              Swagger UI y una especificación OpenAPI, listas para generar un
+              cliente tipado en el lenguaje que use tu equipo.
             </p>
           </div>
           <div
@@ -620,11 +626,12 @@
             style="transition-delay: 0.3s"
           >
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
-              Protected writes
+              Escritura protegida
             </p>
             <p class="text-sm text-muted font-light leading-relaxed">
-              Changes to rows, webhooks and forms require the dataset's
-              ownership code, and every endpoint is rate limited.
+              Los cambios en filas, webhooks y formularios exigen el código de
+              propiedad del dataset, y todos los endpoints limitan las
+              peticiones.
             </p>
           </div>
         </div>
@@ -638,28 +645,28 @@
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-end">
         <div class="fade-in">
           <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / START
+            / EMPEZAR
           </p>
           <h2 class="font-serif text-4xl md:text-5xl leading-tight">
-            Your spreadsheet,<br />an API by lunch.
+            Tu hoja de cálculo,<br />una API antes de comer.
           </h2>
         </div>
         <div class="fade-in space-y-8" style="transition-delay: 0.15s">
           <p class="text-muted font-light leading-relaxed">
-            instantDB is licensed to run on your own infrastructure. It's built
-            and maintained by MEPS — tell us what data you need to open up and
-            we'll set it up with you. A public demo is on its way.
+            instantDB se licencia para funcionar en tu propia infraestructura.
+            Lo desarrolla y mantiene MEPS: cuéntanos qué datos necesitas abrir
+            y lo ponemos en marcha contigo. Muy pronto habrá una demo pública.
           </p>
           <div class="flex flex-wrap gap-4">
             <a
               href="/#contact"
               data-goatcounter-click="instantdb-contact-cta"
               class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-              >TALK TO US →</a
+              >HABLEMOS →</a
             >
             <span
               class="font-mono text-xs tracking-widest text-muted border border-faint px-5 py-3 cursor-default"
-              >DEMO · SOON</span
+              >DEMO · PRONTO</span
             >
           </div>
         </div>
@@ -678,7 +685,7 @@
           ><span style="color: #2d5a27">S</span> · meps.software</a
         >
         <span class="font-mono text-xs text-muted"
-          >Excel is a trademark of Microsoft Corporation.</span
+          >Excel es una marca registrada de Microsoft Corporation.</span
         >
       </div>
     </footer>
