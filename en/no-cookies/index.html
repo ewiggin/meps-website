@@ -7,11 +7,8 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
     <script>
       tailwind.config = {
         theme: {
@@ -118,10 +115,10 @@
               no cookies and only keeps aggregate figures (page viewed, referrer,
               country and browser type). Its author explains why it
               <a href="https://www.goatcounter.com/help/gdpr" class="prose-link" target="_blank" rel="noopener">probably doesn't require a consent notice</a>.</li>
-              <li><strong class="font-medium">Google Fonts</strong> and
-              <strong class="font-medium">Tailwind</strong>, from which your browser
-              downloads the typefaces and styles. As with any download, those servers
-              receive your IP address, but they set no cookies.</li>
+              <li><strong class="font-medium">Tailwind</strong>, whose server your browser
+              downloads the styles from. As with any download, that server receives your
+              IP address, but it sets no cookies. The typefaces, on the other hand, are
+              served from our own domain.</li>
               <li><strong class="font-medium">Formspree</strong>, only if you send us the
               contact form. We explain it in the
               <a href="/en/privacy/" class="prose-link">privacy policy</a>.</li>
