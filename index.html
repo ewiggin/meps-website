@@ -421,6 +421,13 @@
             <p id="contact-form-status" class="text-sm text-muted" aria-live="polite"></p>
           </div>
         </form>
+        <div id="contact-success" class="p-8 bg-white border border-faint rounded-lg" role="status" hidden>
+          <span class="pixel-mark ok-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <p class="eyebrow mt-8 mb-4">Mensaje enviado</p>
+          <h3 class="text-2xl font-medium tracking-tight outline-none" tabindex="-1">¡Gracias por escribirnos!</h3>
+          <p class="mt-4 text-muted leading-relaxed">Hemos recibido tu mensaje y lo leeremos con atención. Te responderemos lo antes posible en <strong id="contact-success-email" class="font-medium text-ink"></strong>.</p>
+          <button type="button" id="contact-again" class="btn btn-ghost mt-8">Enviar otro mensaje</button>
+        </div>
       </div>
     </section>
 
@@ -493,6 +500,7 @@
       const CONTACT_ENDPOINT = "https://formspree.io/f/xjyrpvaz";
       const contactForm = document.getElementById("contact-form");
       const contactStatus = document.getElementById("contact-form-status");
+      const contactSuccess = document.getElementById("contact-success");
 
       contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -516,15 +524,25 @@
             }),
           });
           if (!res.ok) throw new Error("Request failed");
+          document.getElementById("contact-success-email").textContent = data.email;
           contactForm.reset();
           window.goatcounter?.count({ path: "contact-form-sent", title: "Contact form sent", event: true });
-          contactStatus.textContent = "Gracias — nos pondremos en contacto.";
+          contactStatus.textContent = "";
+          contactForm.hidden = true;
+          contactSuccess.hidden = false;
+          contactSuccess.querySelector("h3").focus();
         } catch {
           contactStatus.textContent =
             "Algo salió mal. Inténtalo de nuevo o escríbenos directamente.";
         } finally {
           submitButton.disabled = false;
         }
+      });
+
+      document.getElementById("contact-again").addEventListener("click", () => {
+        contactSuccess.hidden = true;
+        contactForm.hidden = false;
+        contactForm.querySelector("input[name=name]").focus();
       });
     </script>
 

@@ -1057,3 +1057,43 @@ h3.font-serif {
     animation: none !important;
   }
 }
+
+/* ── Contact form: confirmation panel ─────────────────────────────────── */
+#contact-success:not([hidden]) {
+  animation: ok-in 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.ok-mark {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(2, 1.25rem);
+  grid-template-rows: repeat(2, 1.25rem);
+}
+.ok-mark i {
+  animation: ok-pop 0.45s cubic-bezier(0.5, 0, 0.3, 1.6) both;
+}
+.ok-mark i:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.ok-mark i:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.ok-mark i:nth-child(4) {
+  animation-delay: 0.24s;
+}
+@keyframes ok-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes ok-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact-success:not([hidden]),
+  .ok-mark i {
+    animation: none;
+  }
+}
