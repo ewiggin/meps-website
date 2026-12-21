@@ -36,6 +36,96 @@
     }
   });
 
+  // Falling pixel stacks in the hero gutters: every few seconds the bottom
+  // piece of one column drops out, the rest fall one cell and a new piece
+  // drops in from above.
+  const COLORS = ["#ffaf01", "#ff8204", "#fa500f", "#e51300"];
+  const CELL = 60;
+  function buildField(field) {
+    field.innerHTML = "";
+    clearInterval(field._timer);
+    const frame = Math.min(1152, innerWidth);
+    const gutter = (innerWidth - frame) / 2;
+    const perSide = Math.min(2, Math.floor(gutter / CELL));
+    if (perSide < 1) return;
+    const h = field.clientHeight;
+    const floor = h * 0.78; // bottom of the stacks
+    const columns = [];
+    for (const side of ["left", "right"]) {
+      for (let c = 0; c < perSide; c++) {
+        const x = side === "left" ? c * CELL : innerWidth - (c + 1) * CELL;
+        columns.push({ x, pieces: [], max: 2 + Math.floor(Math.random() * 3) });
+      }
+    }
+    const place = (col, el, row) => {
+      el.style.transform = `translate3d(${col.x}px, ${floor - (row + 1) * CELL}px, 0)`;
+    };
+    const makePiece = (col, row, fromAbove) => {
+      const el = document.createElement("i");
+      const color = pick(COLORS);
+      el.className = "pc" + (Math.random() < 0.2 ? " diamond" : "");
+      el.style.cssText = `width:${CELL}px;height:${CELL}px;background:${color};--c:${color}`;
+      if (fromAbove) {
+        place(col, el, row + 6);
+        el.style.opacity = "0";
+        field.appendChild(el);
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            el.style.opacity = "1";
+            place(col, el, row);
+          }),
+        );
+      } else {
+        place(col, el, row);
+        field.appendChild(el);
+      }
+      return el;
+    };
+    columns.forEach((col) => {
+      // Columns closest to the content stay shorter
+      const n = Math.max(1, col.max - (Math.random() < 0.4 ? 1 : 0));
+      for (let r = 0; r < n; r++) col.pieces.push(makePiece(col, r, false));
+    });
+    if (reduceMotion) return;
+    field._timer = setInterval(() => {
+      const col = pick(columns);
+      const out = col.pieces.shift();
+      if (out) {
+        out.style.opacity = "0";
+        const t = out.style.transform.match(/,\s*([-\d.]+)px/);
+        out.style.transform = `translate3d(${col.x}px, ${(t ? +t[1] : floor) + CELL}px, 0)`;
+        setTimeout(() => out.remove(), 800);
+      }
+      col.pieces.forEach((el, r) => place(col, el, r));
+      if (col.pieces.length < col.max) {
+        setTimeout(() => col.pieces.push(makePiece(col, col.pieces.length, true)), 500);
+      }
+    }, 1500);
+  }
+  const fields = document.querySelectorAll(".px-field");
+  fields.forEach(buildField);
+  let resizeT;
+  addEventListener("resize", () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => fields.forEach(buildField), 250);
+  });
+
+  // Dots travelling down the frame rules
+  if (!reduceMotion) {
+    const halfFrame = "min(36rem, 50%)";
+    [
+      { left: `calc(50% - ${halfFrame} - 2px)`, delay: "0s" },
+      { left: `calc(50% + ${halfFrame} - 3px)`, delay: "-7s" },
+    ].forEach(({ left, delay }) => {
+      const d = document.createElement("i");
+      d.className = "frame-dot";
+      d.setAttribute("aria-hidden", "true");
+      d.style.left = left;
+      d.style.animationDelay = delay;
+      document.body.appendChild(d);
+    });
+  }
+
   // Side menu: highlight the row currently in view
   document.querySelectorAll(".side-menu").forEach((menu) => {
     const links = [...menu.querySelectorAll('a[href^="#"]')];

@@ -111,7 +111,8 @@ h3.font-serif {
 
 /* ── Buttons ───────────────────────────────────────────────────────────── */
 .btn {
-  display: inline-flex;
+  /* !important: Tailwind's CDN styles load later and would win on display */
+  display: inline-flex !important;
   align-items: center;
   gap: 0.5rem;
   height: 2.5rem;
@@ -413,18 +414,6 @@ h3.font-serif {
   margin: 0 auto;
 }
 
-/* Hero pixel decorations */
-.px-deco {
-  position: absolute;
-  pointer-events: none;
-}
-.px-deco i {
-  position: absolute;
-  display: block;
-}
-.px-diamond {
-  transform: rotate(45deg);
-}
 
 /* Pill link under the hero title */
 .pill {
@@ -497,9 +486,6 @@ h3.font-serif {
 }
 .side-menu a.active {
   color: var(--ink);
-}
-.side-menu a.active::after {
-  content: "→";
 }
 
 /* Pixel panels: filled by site.js with tiles of the panel's tone */
@@ -653,4 +639,421 @@ h3.font-serif {
 /* Current section in the main nav */
 .nav-links a.active {
   box-shadow: inset 0 -2px 0 var(--orange);
+}
+
+/* ── Motion ────────────────────────────────────────────────────────────── */
+
+/* Falling pixel stacks in the hero gutters (built by site.js) */
+.px-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.px-field .pc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition:
+    transform 0.7s cubic-bezier(0.7, 0, 0.3, 1),
+    opacity 0.5s ease;
+  will-change: transform;
+}
+.px-field .pc.diamond::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.px-field .pc.diamond {
+  background: transparent !important;
+}
+.px-field .pc.diamond::before {
+  background: var(--c);
+}
+
+/* Dots travelling down the frame rules */
+.frame-dot {
+  position: fixed;
+  top: -8px;
+  width: 5px;
+  height: 5px;
+  background: var(--ink);
+  pointer-events: none;
+  z-index: 0;
+  animation: frame-dot 14s linear infinite;
+}
+@keyframes frame-dot {
+  to {
+    transform: translateY(calc(100vh + 16px));
+  }
+}
+
+/* Continuous strip (marquee) */
+.marquee {
+  overflow: hidden;
+  display: block !important;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pixel mark flicker (title full stop, logo on hover) */
+@keyframes px-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+.hero-dot .pixel-mark i {
+  animation: px-flicker 2.4s steps(2, jump-none) infinite;
+}
+.hero-dot .pixel-mark i:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.hero-dot .pixel-mark i:nth-child(3) {
+  animation-delay: 1.8s;
+}
+.hero-dot .pixel-mark i:nth-child(4) {
+  animation-delay: 1.2s;
+}
+.nav-logo:hover .pixel-mark i {
+  animation: px-flicker 0.6s steps(2, jump-none) 2;
+}
+.nav-logo:hover .pixel-mark i:nth-child(2),
+.nav-logo:hover .pixel-mark i:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+/* Mock cards float gently over the pixel panels */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(4px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.pixel-panel .mock {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Footer: light sweeping across the stripes, letters waving */
+.stripes i {
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: stripe-sweep 7s ease-in-out infinite;
+}
+.stripes i:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.stripes i:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.stripes i:nth-child(4) {
+  animation-delay: 0.75s;
+}
+@keyframes stripe-sweep {
+  0% {
+    background-position: 150% 0;
+  }
+  60%,
+  100% {
+    background-position: -100% 0;
+  }
+}
+.footer-word .pw-l {
+  animation: float 3.2s ease-in-out infinite;
+}
+.footer-word .pw-l:nth-child(2) {
+  animation-delay: -0.8s;
+}
+.footer-word .pw-l:nth-child(3) {
+  animation-delay: -1.6s;
+}
+.footer-word .pw-l:nth-child(4) {
+  animation-delay: -2.4s;
+}
+
+/* Side menu arrow slides in */
+.side-menu a::after {
+  content: "→";
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.side-menu a.active::after {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-dot,
+  .px-field {
+    display: none;
+  }
+  .marquee-track,
+  .hero-dot .pixel-mark i,
+  .nav-logo:hover .pixel-mark i,
+  .pixel-panel .mock,
+  .stripes i,
+  .footer-word .pw-l {
+    animation: none !important;
+  }
+}
+
+/* ── Geometric figures in the gutters (landing) ───────────────────────── */
+.geo {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  z-index: 0;
+}
+@media (min-width: 1280px) {
+  .geo {
+    display: block;
+  }
+}
+/* centred in the left / right gutter, outside the frame */
+.geo-left {
+  left: calc((100% - var(--frame)) / 4);
+  transform: translateX(-50%);
+}
+.geo-right {
+  right: calc((100% - var(--frame)) / 4);
+  transform: translateX(50%);
+}
+.geo i {
+  display: block;
+  background: var(--c, var(--orange));
+}
+
+/* Diamond turning a quarter at a time */
+.g-diamond i {
+  width: 2.25rem;
+  height: 2.25rem;
+  animation: g-turn 8s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+@keyframes g-turn {
+  0%,
+  18% {
+    transform: rotate(45deg);
+  }
+  25%,
+  43% {
+    transform: rotate(135deg);
+  }
+  50%,
+  68% {
+    transform: rotate(225deg);
+  }
+  75%,
+  93% {
+    transform: rotate(315deg);
+  }
+  100% {
+    transform: rotate(405deg);
+  }
+}
+
+/* Pixel plus that pops */
+.g-plus i {
+  width: 12px;
+  height: 12px;
+  margin: 12px;
+  box-shadow:
+    0 -12px var(--c),
+    -12px 0 var(--c),
+    12px 0 var(--c),
+    0 12px var(--c);
+  animation: g-pop 3s cubic-bezier(0.5, 0, 0.3, 1.6) infinite;
+}
+@keyframes g-pop {
+  0%,
+  70%,
+  100% {
+    transform: scale(1);
+  }
+  80% {
+    transform: scale(1.35) rotate(90deg);
+  }
+}
+
+/* L-shaped piece rotating in steps */
+.g-l i {
+  width: 16px;
+  height: 16px;
+  margin: 16px;
+  box-shadow:
+    0 -16px var(--c),
+    0 16px var(--c),
+    16px 16px var(--c);
+  animation: g-rot 6s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+@keyframes g-rot {
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+  25%,
+  45% {
+    transform: rotate(90deg);
+  }
+  50%,
+  70% {
+    transform: rotate(180deg);
+  }
+  75%,
+  95% {
+    transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Bars sliding like the footer stripes */
+.g-bars {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .g-bars {
+    display: grid;
+    gap: 5px;
+  }
+}
+.g-bars i {
+  width: 3.25rem;
+  height: 0.7rem;
+  animation: g-slide 3.6s ease-in-out infinite alternate;
+}
+.g-bars i:nth-child(1) {
+  --c: var(--yellow);
+}
+.g-bars i:nth-child(2) {
+  --c: var(--tangerine);
+  animation-delay: -0.9s;
+}
+.g-bars i:nth-child(3) {
+  --c: var(--orange);
+  animation-delay: -1.8s;
+}
+.g-bars i:nth-child(4) {
+  --c: var(--red);
+  animation-delay: -2.7s;
+}
+@keyframes g-slide {
+  from {
+    transform: translateX(-12px);
+  }
+  to {
+    transform: translateX(12px);
+  }
+}
+
+/* Square that hops */
+.g-hop i {
+  width: 1.75rem;
+  height: 1.75rem;
+  transform-origin: 50% 100%;
+  animation: g-hop 2.8s ease-in-out infinite;
+}
+@keyframes g-hop {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  62% {
+    transform: translateY(0) scale(1.12, 0.88);
+  }
+  75% {
+    transform: translateY(-22px) scale(0.94, 1.06);
+  }
+  88% {
+    transform: translateY(0) scale(1.1, 0.9);
+  }
+}
+
+/* Dot with an expanding pulse */
+.g-pulse i {
+  position: relative;
+  width: 10px;
+  height: 10px;
+}
+.g-pulse i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0 solid var(--c);
+  animation: g-ring 2.4s ease-out infinite;
+}
+@keyframes g-ring {
+  0% {
+    inset: 0;
+    opacity: 1;
+    border-width: 2px;
+  }
+  100% {
+    inset: -22px;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* 2x2 mark that flickers square by square */
+.g-mark .pixel-mark {
+  grid-template-columns: repeat(2, 1rem);
+  grid-template-rows: repeat(2, 1rem);
+}
+.g-mark .pixel-mark i {
+  animation: px-flicker 2.4s steps(2, jump-none) infinite;
+}
+.g-mark .pixel-mark i:nth-child(2) {
+  animation-delay: 1.2s;
+}
+.g-mark .pixel-mark i:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.g-mark .pixel-mark i:nth-child(4) {
+  animation-delay: 1.8s;
+}
+
+/* Title mark used as the full stop */
+.hero-dot .pixel-mark {
+  grid-template-columns: repeat(2, 0.12em);
+  grid-template-rows: repeat(2, 0.12em);
+  margin-left: 0.06em;
+  vertical-align: baseline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geo i,
+  .geo i::after,
+  .g-mark .pixel-mark i {
+    animation: none !important;
+  }
 }

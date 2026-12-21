@@ -47,12 +47,9 @@
         opacity: 1;
         transform: translateY(0);
       }
-      .hero-mark .pixel-mark {
-        grid-template-columns: repeat(2, 0.32em);
-        grid-template-rows: repeat(2, 0.32em);
-        vertical-align: 0.02em;
-      }
-      .logo-strip > * {
+      .logo-strip .cell {
+        width: 14.4rem;
+        flex-shrink: 0;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -65,9 +62,6 @@
         font-weight: 600;
         letter-spacing: -0.04em;
         transition: background 0.2s ease;
-      }
-      .logo-strip > *:last-child {
-        border-right: 0;
       }
       .deeper-icon {
         width: 6px;
@@ -114,21 +108,10 @@
 
     <!-- Hero -->
     <section class="relative min-h-screen flex flex-col pt-12">
-      <div class="px-deco inset-0 hidden xl:block" aria-hidden="true">
-        <i class="px-diamond" style="right: 2.25rem; top: 26%; width: 5.25rem; height: 5.25rem; background: var(--orange)"></i>
-        <i style="right: 0; top: 46%; width: 7.5rem; height: 7rem; background: var(--yellow)"></i>
-        <i style="right: 0; top: calc(46% + 7rem); width: 6.5rem; height: 7rem; background: var(--tangerine)"></i>
-        <i class="px-diamond" style="right: 9.5rem; top: calc(46% + 10.5rem); width: 1.9rem; height: 1.9rem; background: var(--red)"></i>
-        <i style="right: 10.5rem; top: 14%; width: 0.9rem; height: 0.9rem; background: var(--yellow)"></i>
-        <i style="right: 10.5rem; top: calc(14% + 0.9rem); width: 0.9rem; height: 0.9rem; background: var(--red)"></i>
-        <i style="left: 0; top: 52%; width: 4.5rem; height: 6rem; background: var(--yellow)"></i>
-        <i style="left: 0; top: calc(52% + 6rem); width: 7.5rem; height: 6rem; background: var(--tangerine)"></i>
-        <i style="left: 4.5rem; top: calc(52% + 3rem); width: 3rem; height: 3rem; background: var(--orange)"></i>
-        <i class="px-diamond" style="left: 3rem; top: 30%; width: 1.5rem; height: 1.5rem; background: var(--red)"></i>
-      </div>
+      <div class="px-field hidden xl:block" aria-hidden="true"></div>
       <div class="frame w-full flex-1 flex flex-col items-center justify-center text-center px-6 py-24">
         <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl fade-in">
-          Hazlo Todo <span class="hero-mark"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span> Posible<br />con Software.
+          Hazlo Todo Posible<br />con Software<span class="hero-dot"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
         </h1>
         <p class="max-w-xl mt-10 text-base md:text-lg text-muted leading-relaxed fade-in" style="transition-delay: 0.15s">
           Desarrollamos software para organizaciones y ayudamos a otras empresas a desarrollar el suyo: aplicaciones web, software de escritorio y herramientas internas, construidas por nosotros o por tu propio equipo con nuestro acompañamiento.
@@ -138,18 +121,27 @@
         </a>
       </div>
       <div class="frame w-full">
-        <div class="logo-strip">
-          <div>Roller<small>Escritorio</small></div>
-          <a href="/bridge-dollar/">Bridge Dollar<small>Pagos</small></a>
-          <a href="/coverbook/">Coverbook<small>App web</small></a>
-          <a href="/sshh/">sshh<small>Terminal</small></a>
-          <a href="/instantdb/">instantDB<small>API</small></a>
+        <div class="logo-strip marquee">
+          <div class="marquee-track">
+            <div class="cell">Roller<small>Escritorio</small></div>
+            <a href="/bridge-dollar/" class="cell">Bridge Dollar<small>Pagos</small></a>
+            <a href="/coverbook/" class="cell">Coverbook<small>App web</small></a>
+            <a href="/sshh/" class="cell">sshh<small>Terminal</small></a>
+            <a href="/instantdb/" class="cell">instantDB<small>API</small></a>
+            <div class="cell" aria-hidden="true" tabindex="-1">Roller<small>Escritorio</small></div>
+            <a href="/bridge-dollar/" class="cell" aria-hidden="true" tabindex="-1">Bridge Dollar<small>Pagos</small></a>
+            <a href="/coverbook/" class="cell" aria-hidden="true" tabindex="-1">Coverbook<small>App web</small></a>
+            <a href="/sshh/" class="cell" aria-hidden="true" tabindex="-1">sshh<small>Terminal</small></a>
+            <a href="/instantdb/" class="cell" aria-hidden="true" tabindex="-1">instantDB<small>API</small></a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Approach: two ways of working -->
     <section class="pt-28">
+      <span class="geo geo-right g-diamond" style="top: 14%; --c: var(--orange)" aria-hidden="true"><i></i></span>
+      <span class="geo geo-left g-pulse" style="top: 58%; --c: var(--red)" aria-hidden="true"><i></i></span>
       <div class="max-w-3xl mx-auto text-center px-6 fade-in">
         <p class="eyebrow mb-8">Enfoque</p>
         <h2 class="font-serif">Desarrollamos tu software. O te ayudamos a desarrollarlo.</h2>
@@ -177,6 +169,9 @@
 
     <!-- Services -->
     <section class="pt-24">
+      <span class="geo geo-left g-l" style="top: 8%; --c: var(--tangerine)" aria-hidden="true"><i></i></span>
+      <span class="geo geo-right g-bars" style="top: 38%; --c: var(--orange)" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="geo geo-left g-hop" style="top: 72%; --c: var(--yellow)" aria-hidden="true"><i></i></span>
       <div class="max-w-3xl mx-auto text-center px-6 fade-in">
         <p class="eyebrow mb-8">Qué hacemos</p>
         <h2 class="font-serif">Del problema real al software que funciona cada día.</h2>
@@ -285,6 +280,8 @@
 
     <!-- Mentoring programme -->
     <section id="mentoria" class="pt-24" style="background: var(--bg-2); scroll-margin-top: 3rem">
+      <span class="geo geo-right g-plus" style="top: 12%; --c: var(--red)" aria-hidden="true"><i></i></span>
+      <span class="geo geo-left g-mark" style="top: 46%; --c: var(--orange)" aria-hidden="true"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
       <div class="frame px-6 lg:px-10 grid md:grid-cols-2 gap-12 lg:gap-16 items-center pb-20">
         <div class="fade-in space-y-6">
           <p class="eyebrow">Nuevo · Programa de mentoría</p>
@@ -346,6 +343,8 @@
 
     <!-- Projects -->
     <section id="projects" class="pt-24" style="scroll-margin-top: 3rem">
+      <span class="geo geo-right g-l" style="top: 18%; --c: var(--yellow)" aria-hidden="true"><i></i></span>
+      <span class="geo geo-left g-diamond" style="top: 64%; --c: var(--red)" aria-hidden="true"><i></i></span>
       <div class="max-w-3xl mx-auto text-center px-6 fade-in">
         <p class="eyebrow mb-8">Proyectos</p>
         <h2 class="font-serif">Lo que hemos construido hasta ahora.</h2>
@@ -366,6 +365,8 @@
 
     <!-- Go deeper -->
     <section class="band-dark">
+      <span class="geo geo-right g-plus" style="top: 22%; --c: var(--orange)" aria-hidden="true"><i></i></span>
+      <span class="geo geo-left g-pulse" style="top: 60%; --c: var(--yellow)" aria-hidden="true"><i></i></span>
       <div class="frame">
         <h2 class="font-serif px-6 lg:px-8 pt-20 pb-12">Profundiza.</h2>
         <div class="band-cols">
@@ -396,6 +397,8 @@
 
     <!-- Contact -->
     <section id="contact" class="py-24 px-6" style="scroll-margin-top: 3rem">
+      <span class="geo geo-left g-hop" style="top: 26%; --c: var(--red)" aria-hidden="true"><i></i></span>
+      <span class="geo geo-right g-diamond" style="top: 58%; --c: var(--yellow)" aria-hidden="true"><i></i></span>
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
           <p class="eyebrow mb-8">Contacto</p>
@@ -458,7 +461,7 @@
           <span>© 2026 MEPS</span>
           <span>meps.software</span>
         </div>
-        <svg class="footer-word" viewBox="0 0 200 50" fill="#151524" shape-rendering="crispEdges" role="img" aria-label="MEPS"><rect x="0" y="0" width="10" height="10"/><rect x="40" y="0" width="10" height="10"/><rect x="0" y="10" width="10" height="10"/><rect x="10" y="10" width="10" height="10"/><rect x="30" y="10" width="10" height="10"/><rect x="40" y="10" width="10" height="10"/><rect x="0" y="20" width="10" height="10"/><rect x="20" y="20" width="10" height="10"/><rect x="40" y="20" width="10" height="10"/><rect x="0" y="30" width="10" height="10"/><rect x="40" y="30" width="10" height="10"/><rect x="0" y="40" width="10" height="10"/><rect x="40" y="40" width="10" height="10"/><rect x="60" y="0" width="10" height="10"/><rect x="70" y="0" width="10" height="10"/><rect x="80" y="0" width="10" height="10"/><rect x="90" y="0" width="10" height="10"/><rect x="60" y="10" width="10" height="10"/><rect x="60" y="20" width="10" height="10"/><rect x="70" y="20" width="10" height="10"/><rect x="80" y="20" width="10" height="10"/><rect x="60" y="30" width="10" height="10"/><rect x="60" y="40" width="10" height="10"/><rect x="70" y="40" width="10" height="10"/><rect x="80" y="40" width="10" height="10"/><rect x="90" y="40" width="10" height="10"/><rect x="110" y="0" width="10" height="10"/><rect x="120" y="0" width="10" height="10"/><rect x="130" y="0" width="10" height="10"/><rect x="110" y="10" width="10" height="10"/><rect x="140" y="10" width="10" height="10"/><rect x="110" y="20" width="10" height="10"/><rect x="120" y="20" width="10" height="10"/><rect x="130" y="20" width="10" height="10"/><rect x="110" y="30" width="10" height="10"/><rect x="110" y="40" width="10" height="10"/><rect x="170" y="0" width="10" height="10"/><rect x="180" y="0" width="10" height="10"/><rect x="190" y="0" width="10" height="10"/><rect x="160" y="10" width="10" height="10"/><rect x="170" y="20" width="10" height="10"/><rect x="180" y="20" width="10" height="10"/><rect x="190" y="30" width="10" height="10"/><rect x="160" y="40" width="10" height="10"/><rect x="170" y="40" width="10" height="10"/><rect x="180" y="40" width="10" height="10"/></svg>
+        <svg class="footer-word" viewBox="0 -6 200 56" fill="#151524" shape-rendering="crispEdges" role="img" aria-label="MEPS"><g class="pw-l"><rect x="0" y="0" width="10" height="10"/><rect x="40" y="0" width="10" height="10"/><rect x="0" y="10" width="10" height="10"/><rect x="10" y="10" width="10" height="10"/><rect x="30" y="10" width="10" height="10"/><rect x="40" y="10" width="10" height="10"/><rect x="0" y="20" width="10" height="10"/><rect x="20" y="20" width="10" height="10"/><rect x="40" y="20" width="10" height="10"/><rect x="0" y="30" width="10" height="10"/><rect x="40" y="30" width="10" height="10"/><rect x="0" y="40" width="10" height="10"/><rect x="40" y="40" width="10" height="10"/></g><g class="pw-l"><rect x="60" y="0" width="10" height="10"/><rect x="70" y="0" width="10" height="10"/><rect x="80" y="0" width="10" height="10"/><rect x="90" y="0" width="10" height="10"/><rect x="60" y="10" width="10" height="10"/><rect x="60" y="20" width="10" height="10"/><rect x="70" y="20" width="10" height="10"/><rect x="80" y="20" width="10" height="10"/><rect x="60" y="30" width="10" height="10"/><rect x="60" y="40" width="10" height="10"/><rect x="70" y="40" width="10" height="10"/><rect x="80" y="40" width="10" height="10"/><rect x="90" y="40" width="10" height="10"/></g><g class="pw-l"><rect x="110" y="0" width="10" height="10"/><rect x="120" y="0" width="10" height="10"/><rect x="130" y="0" width="10" height="10"/><rect x="110" y="10" width="10" height="10"/><rect x="140" y="10" width="10" height="10"/><rect x="110" y="20" width="10" height="10"/><rect x="120" y="20" width="10" height="10"/><rect x="130" y="20" width="10" height="10"/><rect x="110" y="30" width="10" height="10"/><rect x="110" y="40" width="10" height="10"/></g><g class="pw-l"><rect x="170" y="0" width="10" height="10"/><rect x="180" y="0" width="10" height="10"/><rect x="190" y="0" width="10" height="10"/><rect x="160" y="10" width="10" height="10"/><rect x="170" y="20" width="10" height="10"/><rect x="180" y="20" width="10" height="10"/><rect x="190" y="30" width="10" height="10"/><rect x="160" y="40" width="10" height="10"/><rect x="170" y="40" width="10" height="10"/><rect x="180" y="40" width="10" height="10"/></g></svg>
         <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </footer>
