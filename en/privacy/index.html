@@ -9,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -17,16 +17,16 @@
         theme: {
           extend: {
             fontFamily: {
-              serif: ["DM Serif Display", "Georgia", "serif"],
+              serif: ["Inter", "system-ui", "sans-serif"],
               mono: ["DM Mono", "monospace"],
-              sans: ["DM Sans", "system-ui", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
             },
             colors: {
-              ink: "#1a1a18",
-              muted: "#6b6b65",
-              faint: "#e8e6df",
-              warm: "#f5f3ee",
-              accent: "#2d5a27",
+              ink: "#151524",
+              muted: "#6f6f84",
+              faint: "#e4e3de",
+              warm: "#fbfbf8",
+              accent: "#e51300",
             },
             letterSpacing: {
               widest: "0.2em",
@@ -36,51 +36,35 @@
       };
     </script>
     <style>
-      body {
-        background: #f5f3ee;
-      }
-      hr.ruling {
-        border: none;
-        border-top: 1px solid #c8c5bc;
-      }
-      ::selection {
-        background: #2d5a27;
-        color: #f5f3ee;
-      }
     </style>
+      <link rel="stylesheet" href="/site.css" />
   </head>
   <body class="font-sans text-ink antialiased">
     <!-- Nav -->
     <nav
-      class="fixed top-0 left-0 right-0 z-50 bg-warm/80 backdrop-blur-sm border-b border-faint"
+      class="site-nav fixed top-0 left-0 right-0 z-50"
     >
-      <div
-        class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between"
-      >
-        <a href="/en/" class="font-mono text-sm tracking-widest font-light"
-          ><span style="color: #c2410c">M</span
-          ><span style="color: #7c3aed">E</span
-          ><span style="color: #0369a1">P</span
-          ><span style="color: #2d5a27">S</span></a
-        >
-        <a
-          href="/privacidad/"
-          hreflang="es"
-          class="font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
-          >ES</a
-        >
+      <div class="nav-bar">
+        <a href="/en/" class="nav-logo"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+        <div class="nav-links">
+          <a href="/en/#projects">Projects</a>
+          <a href="/en/ai/">AI</a>
+          <a href="/en/it-department/">IT department</a>
+        </div>
+        <div class="nav-right">
+          <a href="/privacidad/" hreflang="es" class="nav-cell">ES</a>
+          <a href="/en/#contact" class="nav-cta">Let's talk</a>
+        </div>
       </div>
     </nav>
 
     <main class="max-w-3xl mx-auto px-6 pt-32 pb-24">
-      <p class="font-mono text-xs tracking-widest text-muted mb-8">
-        / PRIVACY POLICY
-      </p>
+      <p class="eyebrow mb-8">Privacy policy</p>
       <h1 class="font-serif text-4xl md:text-5xl leading-tight mb-12">
         How we handle<br />your data
       </h1>
 
-      <div class="space-y-10 text-ink font-light leading-relaxed">
+      <div class="space-y-10 text-ink leading-relaxed">
         <section>
           <h2 class="font-mono text-sm tracking-widest text-muted mb-3">
             WHO WE ARE
@@ -180,5 +164,6 @@
       async
       src="//gc.zgo.at/count.js"
     ></script>
+      <script src="/site.js"></script>
   </body>
 </html>

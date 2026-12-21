@@ -14,7 +14,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -22,15 +22,15 @@
         theme: {
           extend: {
             fontFamily: {
-              serif: ["DM Serif Display", "Georgia", "serif"],
+              serif: ["Inter", "system-ui", "sans-serif"],
               mono: ["DM Mono", "monospace"],
-              sans: ["DM Sans", "system-ui", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
             },
             colors: {
-              ink: "#1a1a18",
-              muted: "#6b6b65",
-              faint: "#e8e6df",
-              warm: "#f5f3ee",
+              ink: "#151524",
+              muted: "#6f6f84",
+              faint: "#e4e3de",
+              warm: "#fbfbf8",
               accent: "#047857",
             },
             letterSpacing: {
@@ -41,12 +41,6 @@
       };
     </script>
     <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background: #f5f3ee;
-      }
 
       .fade-in {
         opacity: 0;
@@ -60,24 +54,6 @@
         transform: translateY(0);
       }
 
-      hr.ruling {
-        border: none;
-        border-top: 1px solid #c8c5bc;
-      }
-
-      .infra-card {
-        transition:
-          background 0.25s ease,
-          transform 0.25s ease;
-      }
-      .infra-card:hover {
-        background: #fff;
-        transform: translateY(-2px);
-      }
-      .infra-card:hover .infra-title {
-        text-shadow: 0 0 40px currentColor;
-      }
-
       /* Section sub-nav */
       section[id] {
         scroll-margin-top: 100px;
@@ -87,15 +63,6 @@
       }
       .subnav::-webkit-scrollbar {
         display: none;
-      }
-      .subnav a.active {
-        color: #047857;
-        border-color: #047857;
-      }
-
-      ::selection {
-        background: #047857;
-        color: #f5f3ee;
       }
 
       /* Hub diagram: connections draw in, then payments start flowing */
@@ -138,30 +105,25 @@
         }
       }
     </style>
+      <link rel="stylesheet" href="/site.css" />
   </head>
   <body class="font-sans text-ink antialiased">
     <!-- Nav -->
     <nav
-      class="fixed top-0 left-0 right-0 z-50 bg-warm/80 backdrop-blur-sm border-b border-faint"
+      class="site-nav fixed top-0 left-0 right-0 z-50"
     >
-      <div
-        class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between"
-      >
-        <span class="font-mono text-sm tracking-widest font-light">
-          <a href="/en/"
-            ><span style="color: #c2410c">M</span
-            ><span style="color: #7c3aed">E</span
-            ><span style="color: #0369a1">P</span
-            ><span style="color: #2d5a27">S</span></a
-          ><span class="text-muted"> / </span
-          ><span class="text-accent">BRIDGE DOLLAR</span>
-        </span>
-        <a
-          href="/bridge-dollar/"
-          hreflang="es"
-          class="font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
-          >ES</a
-        >
+      <div class="nav-bar">
+        <a href="/en/" class="nav-logo"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+        <span class="nav-crumb">Bridge Dollar</span>
+        <div class="nav-links">
+          <a href="/en/#projects">Projects</a>
+          <a href="/en/ai/">AI</a>
+          <a href="/en/it-department/">IT department</a>
+        </div>
+        <div class="nav-right">
+          <a href="/bridge-dollar/" hreflang="es" class="nav-cell">ES</a>
+          <a href="/en/#contact" class="nav-cta">Let's talk</a>
+        </div>
       </div>
       <div class="border-t border-faint">
         <div
@@ -217,14 +179,24 @@
     </nav>
 
     <!-- Hero -->
-    <section class="min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+    <section class="relative min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+      <div class="px-deco inset-0 hidden xl:block" aria-hidden="true">
+        <i class="px-diamond" style="right: 2.25rem; top: 26%; width: 5.25rem; height: 5.25rem; background: var(--orange)"></i>
+        <i style="right: 0; top: 46%; width: 7.5rem; height: 7rem; background: var(--yellow)"></i>
+        <i style="right: 0; top: calc(46% + 7rem); width: 6.5rem; height: 7rem; background: var(--tangerine)"></i>
+        <i class="px-diamond" style="right: 9.5rem; top: calc(46% + 10.5rem); width: 1.9rem; height: 1.9rem; background: var(--red)"></i>
+        <i style="right: 10.5rem; top: 14%; width: 0.9rem; height: 0.9rem; background: var(--yellow)"></i>
+        <i style="right: 10.5rem; top: calc(14% + 0.9rem); width: 0.9rem; height: 0.9rem; background: var(--red)"></i>
+        <i style="left: 0; top: 52%; width: 4.5rem; height: 6rem; background: var(--yellow)"></i>
+        <i style="left: 0; top: calc(52% + 6rem); width: 7.5rem; height: 6rem; background: var(--tangerine)"></i>
+        <i style="left: 4.5rem; top: calc(52% + 3rem); width: 3rem; height: 3rem; background: var(--orange)"></i>
+        <i class="px-diamond" style="left: 3rem; top: 30%; width: 1.5rem; height: 1.5rem; background: var(--red)"></i>
+      </div>
       <div
         class="max-w-5xl mx-auto w-full grid lg:grid-cols-5 gap-12 lg:gap-16 items-center"
       >
         <div class="lg:col-span-2">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8 fade-in">
-            / PRODUCT · SELF-HOSTED PAYMENT HUB
-          </p>
+          <p class="eyebrow mb-8 fade-in">Product · Self-hosted payment hub</p>
           <h1
             class="font-serif text-5xl md:text-7xl leading-none mb-8 fade-in"
             style="transition-delay: 0.1s"
@@ -233,7 +205,7 @@
             ><span class="text-muted">.</span>
           </h1>
           <p
-            class="text-base md:text-lg text-muted font-light leading-relaxed fade-in"
+            class="text-base md:text-lg text-muted leading-relaxed fade-in"
             style="transition-delay: 0.2s"
           >
             All of a company's payments, from every business and store,
@@ -245,17 +217,15 @@
           >
             <a
               href="/en/#contact"
-              class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-              >TALK TO US →</a
-            >
+              class="btn btn-primary"
+              >Talk to us</a>
             <a
               href="https://demo.meps.software"
               data-goatcounter-click="demo-hero"
               target="_blank"
               rel="noopener"
-              class="font-mono text-xs tracking-widest text-accent border border-accent px-5 py-3 hover:bg-accent hover:text-warm transition-colors"
-              >LIVE DEMO ↗</a
-            >
+              class="btn btn-primary btn-external"
+              >Live demo ↗</a>
             <a
               href="#flow"
               class="inline-flex items-center gap-3 font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
@@ -306,7 +276,7 @@
               font-family="DM Mono, monospace"
               font-size="10"
               letter-spacing="2"
-              fill="#6b6b65"
+              fill="#6f6f84"
               text-anchor="middle"
             >
               <text x="90" y="16">STORES</text>
@@ -315,7 +285,7 @@
             </g>
 
             <!-- Wires -->
-            <g fill="none" stroke="#c8c5bc" stroke-width="1.25">
+            <g fill="none" stroke="#c9c9c4" stroke-width="1.25">
               <use class="wire" href="#s1" />
               <use class="wire" href="#s2" />
               <use class="wire" href="#s3" />
@@ -374,7 +344,7 @@
             </g>
 
             <!-- Stores -->
-            <g font-family="DM Mono, monospace" font-size="12" fill="#1a1a18">
+            <g font-family="DM Mono, monospace" font-size="12" fill="#151524">
               <g>
                 <rect
                   x="10"
@@ -382,9 +352,9 @@
                   width="160"
                   height="40"
                   fill="#fff"
-                  stroke="#e8e6df"
+                  stroke="#e4e3de"
                 />
-                <rect x="10" y="40" width="3" height="40" fill="#c2410c" />
+                <rect x="10" y="40" width="3" height="40" fill="#a77201" />
                 <text x="26" y="65">Web · Brand A</text>
               </g>
               <g>
@@ -394,9 +364,9 @@
                   width="160"
                   height="40"
                   fill="#fff"
-                  stroke="#e8e6df"
+                  stroke="#e4e3de"
                 />
-                <rect x="10" y="96" width="3" height="40" fill="#c2410c" />
+                <rect x="10" y="96" width="3" height="40" fill="#a77201" />
                 <text x="26" y="121">Shop · Madrid</text>
               </g>
               <g>
@@ -406,9 +376,9 @@
                   width="160"
                   height="40"
                   fill="#fff"
-                  stroke="#e8e6df"
+                  stroke="#e4e3de"
                 />
-                <rect x="10" y="152" width="3" height="40" fill="#c2410c" />
+                <rect x="10" y="152" width="3" height="40" fill="#a77201" />
                 <text x="26" y="177">Shop · Valencia</text>
               </g>
               <g>
@@ -418,9 +388,9 @@
                   width="160"
                   height="40"
                   fill="#fff"
-                  stroke="#e8e6df"
+                  stroke="#e4e3de"
                 />
-                <rect x="10" y="208" width="3" height="40" fill="#0369a1" />
+                <rect x="10" y="208" width="3" height="40" fill="#fa500f" />
                 <text x="26" y="233">Web · Brand B</text>
               </g>
               <g>
@@ -430,9 +400,9 @@
                   width="160"
                   height="40"
                   fill="#fff"
-                  stroke="#e8e6df"
+                  stroke="#e4e3de"
                 />
-                <rect x="10" y="264" width="3" height="40" fill="#7c3aed" />
+                <rect x="10" y="264" width="3" height="40" fill="#db6903" />
                 <text x="26" y="289">App · Brand C</text>
               </g>
             </g>
@@ -443,9 +413,9 @@
               x="330"
               y="180"
               text-anchor="middle"
-              font-family="DM Serif Display, Georgia, serif"
+              font-family="Inter, system-ui, sans-serif"
               font-size="22"
-              fill="#f5f3ee"
+              fill="#fbfbf8"
             >
               Bridge Dollar
             </text>
@@ -456,21 +426,21 @@
               font-family="DM Mono, monospace"
               font-size="9"
               letter-spacing="1.5"
-              fill="#f5f3ee"
+              fill="#fbfbf8"
               opacity="0.75"
             >
               ONE API · ONE LEDGER
             </text>
 
             <!-- Providers -->
-            <g font-family="DM Mono, monospace" font-size="12" fill="#1a1a18">
+            <g font-family="DM Mono, monospace" font-size="12" fill="#151524">
               <rect
                 x="490"
                 y="50"
                 width="160"
                 height="40"
-                fill="#f5f3ee"
-                stroke="#c8c5bc"
+                fill="#fbfbf8"
+                stroke="#c9c9c4"
               />
               <text x="506" y="75">Stripe</text>
               <rect
@@ -478,8 +448,8 @@
                 y="118"
                 width="160"
                 height="40"
-                fill="#f5f3ee"
-                stroke="#c8c5bc"
+                fill="#fbfbf8"
+                stroke="#c9c9c4"
               />
               <text x="506" y="143">PayPal</text>
               <rect
@@ -487,8 +457,8 @@
                 y="186"
                 width="160"
                 height="40"
-                fill="#f5f3ee"
-                stroke="#c8c5bc"
+                fill="#fbfbf8"
+                stroke="#c9c9c4"
               />
               <text x="506" y="211">Mercado Pago</text>
               <rect
@@ -496,8 +466,8 @@
                 y="254"
                 width="160"
                 height="40"
-                fill="#f5f3ee"
-                stroke="#c8c5bc"
+                fill="#fbfbf8"
+                stroke="#c9c9c4"
               />
               <text x="506" y="279">Redsys · Bizum</text>
             </g>
@@ -509,35 +479,35 @@
               width="280"
               height="126"
               fill="#fff"
-              stroke="#e8e6df"
+              stroke="#e4e3de"
             />
-            <g font-family="DM Mono, monospace" font-size="10" fill="#6b6b65">
+            <g font-family="DM Mono, monospace" font-size="10" fill="#6f6f84">
               <text x="204" y="332" letter-spacing="2">ALL SALES · LIVE</text>
               <circle cx="452" cy="328" r="3.5" fill="#047857" />
             </g>
-            <line x1="204" y1="342" x2="456" y2="342" stroke="#e8e6df" />
-            <g font-family="DM Mono, monospace" font-size="11" fill="#1a1a18">
+            <line x1="204" y1="342" x2="456" y2="342" stroke="#e4e3de" />
+            <g font-family="DM Mono, monospace" font-size="11" fill="#151524">
               <g class="sale-row" style="transition-delay: 1.8s">
                 <text x="204" y="362">Shop · Madrid</text>
-                <text x="330" y="362" fill="#6b6b65">Bizum</text>
+                <text x="330" y="362" fill="#6f6f84">Bizum</text>
                 <text x="440" y="362" text-anchor="end">€42.00</text>
                 <circle cx="452" cy="358" r="3" fill="#047857" />
               </g>
               <g class="sale-row" style="transition-delay: 2.1s">
                 <text x="204" y="384">Web · Brand B</text>
-                <text x="330" y="384" fill="#6b6b65">Stripe</text>
+                <text x="330" y="384" fill="#6f6f84">Stripe</text>
                 <text x="440" y="384" text-anchor="end">€129.90</text>
                 <circle cx="452" cy="380" r="3" fill="#047857" />
               </g>
               <g class="sale-row" style="transition-delay: 2.4s">
                 <text x="204" y="406">App · Brand C</text>
-                <text x="330" y="406" fill="#6b6b65">PayPal</text>
+                <text x="330" y="406" fill="#6f6f84">PayPal</text>
                 <text x="440" y="406" text-anchor="end">€18.50</text>
                 <circle cx="452" cy="402" r="3" fill="#ca8a04" />
               </g>
               <g class="sale-row" style="transition-delay: 2.7s">
                 <text x="204" y="428">Web · Brand A</text>
-                <text x="330" y="428" fill="#6b6b65">Redsys</text>
+                <text x="330" y="428" fill="#6f6f84">Redsys</text>
                 <text x="440" y="428" text-anchor="end">€310.00</text>
                 <circle cx="452" cy="424" r="3" fill="#047857" />
               </g>
@@ -573,14 +543,14 @@
     <section id="why" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">/ WHY</p>
+          <p class="eyebrow mb-8">Why</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug">
             Many stores, many gateways, no single view of what you sell.
           </h2>
         </div>
 
         <div
-          class="fade-in space-y-6 text-muted font-light leading-relaxed"
+          class="fade-in space-y-6 text-muted leading-relaxed"
           style="transition-delay: 0.15s"
         >
           <p>
@@ -610,15 +580,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / WHO IT'S FOR
-            </p>
+            <p class="eyebrow mb-8">Who it's for</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               For anyone taking payments from many places at once.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             Bridge Dollar fits when payments come in from several stores,
@@ -640,7 +608,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Several brands, one view of sales
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed mb-8">
+            <p class="text-sm text-muted leading-relaxed mb-8">
               A group with three brands, several web shops and a dozen
               locations. Each store takes payments its own way, and closing the
               month means downloading reports from five different dashboards.
@@ -650,7 +618,7 @@
             >
               WITH BRIDGE DOLLAR
             </p>
-            <ul class="space-y-3 text-sm text-muted font-light leading-relaxed">
+            <ul class="space-y-3 text-sm text-muted leading-relaxed">
               <li class="flex gap-3">
                 <span class="font-mono text-accent">✓</span
                 ><span
@@ -684,7 +652,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               One payment integration for all your clients
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed mb-8">
+            <p class="text-sm text-muted leading-relaxed mb-8">
               A studio that builds and maintains shops for several clients
               redoes payments on every project: another provider, other
               webhooks, other edge cases to debug.
@@ -694,7 +662,7 @@
             >
               WITH BRIDGE DOLLAR
             </p>
-            <ul class="space-y-3 text-sm text-muted font-light leading-relaxed">
+            <ul class="space-y-3 text-sm text-muted leading-relaxed">
               <li class="flex gap-3">
                 <span class="font-mono text-accent">✓</span
                 ><span
@@ -728,7 +696,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Each market, with its local payment method
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed mb-8">
+            <p class="text-sm text-muted leading-relaxed mb-8">
               A company selling in Spain and Latin America needs Redsys and
               Bizum for some customers and Mercado Pago for others, and ends up
               maintaining two separate payment stacks.
@@ -738,7 +706,7 @@
             >
               WITH BRIDGE DOLLAR
             </p>
-            <ul class="space-y-3 text-sm text-muted font-light leading-relaxed">
+            <ul class="space-y-3 text-sm text-muted leading-relaxed">
               <li class="flex gap-3">
                 <span class="font-mono text-accent">✓</span
                 ><span
@@ -766,13 +734,13 @@
         </div>
 
         <div
-          class="mt-12 grid md:grid-cols-4 gap-6 md:gap-12 border border-dashed border-[#c8c5bc] p-6 md:p-8 fade-in"
+          class="mt-12 grid md:grid-cols-4 gap-6 md:gap-12 border border-dashed border-[#c9c9c4] p-6 md:p-8 fade-in"
         >
           <p class="font-mono text-xs tracking-widest text-muted">
             YOU MIGHT NOT NEED IT IF…
           </p>
           <ul
-            class="md:col-span-3 grid sm:grid-cols-3 gap-6 text-sm text-muted font-light leading-relaxed"
+            class="md:col-span-3 grid sm:grid-cols-3 gap-6 text-sm text-muted leading-relaxed"
           >
             <li class="flex gap-3">
               <span class="font-mono text-muted">×</span
@@ -810,9 +778,7 @@
     <!-- What you get -->
     <section id="features" class="py-24 px-6">
       <div class="max-w-5xl mx-auto">
-        <p class="font-mono text-xs tracking-widest text-muted mb-16 fade-in">
-          / WHAT YOU GET
-        </p>
+        <p class="eyebrow mb-16 fade-in">What you get</p>
         <div
           class="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-faint border border-faint"
         >
@@ -824,7 +790,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               One integration
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Every store makes the same simple API call, whichever provider
               ends up charging the customer.
             </p>
@@ -837,7 +803,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Shared gateways
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Several stores can share the same gateway. No need to request a
               new merchant account for every location.
             </p>
@@ -850,7 +816,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Every sale, one view
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Sales from every business and store in a single dashboard, in real
               time.
             </p>
@@ -863,7 +829,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Self-hosted
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               A single compiled binary, under licence, on your own
               infrastructure. Your data and payment credentials never leave it.
             </p>
@@ -879,15 +845,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / HOW A PAYMENT FLOWS
-            </p>
+            <p class="eyebrow mb-8">How a payment flows</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               Store → Bridge Dollar → provider → Bridge Dollar → store.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             The store never talks to the provider. Bridge Dollar creates the
@@ -915,7 +879,7 @@
                   markerHeight="7"
                   orient="auto-start-reverse"
                 >
-                  <path d="M0 0 L10 5 L0 10 z" fill="#1a1a18" />
+                  <path d="M0 0 L10 5 L0 10 z" fill="#151524" />
                 </marker>
                 <marker
                   id="arr-a"
@@ -942,45 +906,45 @@
                   width="110"
                   height="34"
                   fill="#fff"
-                  stroke="#e8e6df"
+                  stroke="#e4e3de"
                 />
-                <text x="75" y="32" fill="#1a1a18">Customer</text>
+                <text x="75" y="32" fill="#151524">Customer</text>
                 <rect
                   x="180"
                   y="10"
                   width="110"
                   height="34"
                   fill="#fff"
-                  stroke="#e8e6df"
+                  stroke="#e4e3de"
                 />
-                <text x="235" y="32" fill="#1a1a18">Store</text>
+                <text x="235" y="32" fill="#151524">Store</text>
                 <rect x="340" y="10" width="120" height="34" fill="#047857" />
-                <text x="400" y="32" fill="#f5f3ee">Bridge Dollar</text>
+                <text x="400" y="32" fill="#fbfbf8">Bridge Dollar</text>
                 <rect
                   x="510"
                   y="10"
                   width="110"
                   height="34"
                   fill="#fff"
-                  stroke="#e8e6df"
+                  stroke="#e4e3de"
                 />
-                <text x="565" y="32" fill="#1a1a18">Provider</text>
+                <text x="565" y="32" fill="#151524">Provider</text>
               </g>
               <g stroke-dasharray="3 4" stroke-width="1">
-                <line x1="75" y1="44" x2="75" y2="420" stroke="#c8c5bc" />
-                <line x1="235" y1="44" x2="235" y2="420" stroke="#c8c5bc" />
+                <line x1="75" y1="44" x2="75" y2="420" stroke="#c9c9c4" />
+                <line x1="235" y1="44" x2="235" y2="420" stroke="#c9c9c4" />
                 <line x1="400" y1="44" x2="400" y2="420" stroke="#047857" />
-                <line x1="565" y1="44" x2="565" y2="420" stroke="#c8c5bc" />
+                <line x1="565" y1="44" x2="565" y2="420" stroke="#c9c9c4" />
               </g>
 
-              <g font-family="DM Mono, monospace" font-size="11" fill="#1a1a18">
+              <g font-family="DM Mono, monospace" font-size="11" fill="#151524">
                 <!-- 1 -->
                 <line
                   x1="235"
                   y1="86"
                   x2="398"
                   y2="86"
-                  stroke="#1a1a18"
+                  stroke="#151524"
                   marker-end="url(#arr)"
                 />
                 <text x="245" y="78">1 create checkout</text>
@@ -989,11 +953,11 @@
                   y1="112"
                   x2="237"
                   y2="112"
-                  stroke="#1a1a18"
+                  stroke="#151524"
                   stroke-dasharray="4 3"
                   marker-end="url(#arr)"
                 />
-                <text x="390" y="128" text-anchor="end" fill="#6b6b65">
+                <text x="390" y="128" text-anchor="end" fill="#6f6f84">
                   checkout URL · sale pending
                 </text>
 
@@ -1003,7 +967,7 @@
                   y1="160"
                   x2="563"
                   y2="160"
-                  stroke="#1a1a18"
+                  stroke="#151524"
                   marker-end="url(#arr)"
                 />
                 <text x="85" y="152">2 pays on the provider's page</text>
@@ -1014,7 +978,7 @@
                   y1="200"
                   x2="402"
                   y2="200"
-                  stroke="#1a1a18"
+                  stroke="#151524"
                   marker-end="url(#arr)"
                 />
                 <text x="555" y="192" text-anchor="end">
@@ -1038,7 +1002,7 @@
                   stroke-dasharray="4 3"
                   marker-end="url(#arr-a)"
                 />
-                <text x="555" y="272" text-anchor="end" fill="#6b6b65">
+                <text x="555" y="272" text-anchor="end" fill="#6f6f84">
                   confirmed
                 </text>
 
@@ -1048,7 +1012,7 @@
                   y1="306"
                   x2="402"
                   y2="306"
-                  stroke="#1a1a18"
+                  stroke="#151524"
                   marker-end="url(#arr)"
                 />
                 <text x="555" y="298" text-anchor="end">4 signed webhook</text>
@@ -1073,7 +1037,7 @@
                   y1="392"
                   x2="77"
                   y2="392"
-                  stroke="#1a1a18"
+                  stroke="#151524"
                   marker-end="url(#arr)"
                 />
                 <text x="390" y="384" text-anchor="end">
@@ -1087,8 +1051,8 @@
                 y="430"
                 width="260"
                 height="30"
-                fill="#f5f3ee"
-                stroke="#c8c5bc"
+                fill="#fbfbf8"
+                stroke="#c9c9c4"
                 stroke-dasharray="3 3"
               />
               <text
@@ -1097,7 +1061,7 @@
                 text-anchor="middle"
                 font-family="DM Mono, monospace"
                 font-size="10"
-                fill="#6b6b65"
+                fill="#6f6f84"
               >
                 sweeper closes stale checkouts · 25 h
               </text>
@@ -1107,7 +1071,7 @@
           <ol class="lg:col-span-2 space-y-6">
             <li class="fade-in flex gap-4">
               <span class="font-mono text-xs text-accent pt-1">01</span>
-              <p class="text-sm text-muted font-light leading-relaxed">
+              <p class="text-sm text-muted leading-relaxed">
                 <span class="text-ink font-normal"
                   >The store asks for a checkout</span
                 >
@@ -1117,7 +1081,7 @@
             </li>
             <li class="fade-in flex gap-4" style="transition-delay: 0.05s">
               <span class="font-mono text-xs text-accent pt-1">02</span>
-              <p class="text-sm text-muted font-light leading-relaxed">
+              <p class="text-sm text-muted leading-relaxed">
                 <span class="text-ink font-normal">The customer pays</span> on
                 the provider's own page — Stripe, PayPal, Mercado Pago or
                 Redsys/Bizum.
@@ -1125,7 +1089,7 @@
             </li>
             <li class="fade-in flex gap-4" style="transition-delay: 0.1s">
               <span class="font-mono text-xs text-accent pt-1">03</span>
-              <p class="text-sm text-muted font-light leading-relaxed">
+              <p class="text-sm text-muted leading-relaxed">
                 <span class="text-ink font-normal"
                   >The redirect is never trusted.</span
                 >
@@ -1135,7 +1099,7 @@
             </li>
             <li class="fade-in flex gap-4" style="transition-delay: 0.15s">
               <span class="font-mono text-xs text-accent pt-1">04</span>
-              <p class="text-sm text-muted font-light leading-relaxed">
+              <p class="text-sm text-muted leading-relaxed">
                 <span class="text-ink font-normal"
                   >The provider's signed webhook</span
                 >
@@ -1144,7 +1108,7 @@
             </li>
             <li class="fade-in flex gap-4" style="transition-delay: 0.2s">
               <span class="font-mono text-xs text-accent pt-1">05</span>
-              <p class="text-sm text-muted font-light leading-relaxed">
+              <p class="text-sm text-muted leading-relaxed">
                 <span class="text-ink font-normal"
                   >The store gets exactly one</span
                 >
@@ -1155,7 +1119,7 @@
             </li>
             <li class="fade-in flex gap-4" style="transition-delay: 0.25s">
               <span class="font-mono text-xs text-accent pt-1">06</span>
-              <p class="text-sm text-muted font-light leading-relaxed">
+              <p class="text-sm text-muted leading-relaxed">
                 <span class="text-ink font-normal"
                   >The customer lands back</span
                 >
@@ -1176,15 +1140,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / PROVIDERS
-            </p>
+            <p class="eyebrow mb-8">Providers</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               Four providers and Bizum, integrated by hand.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             Every provider is integrated directly against its REST API — no
@@ -1207,23 +1169,23 @@
             >
               Stripe
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Checkout Sessions, with Stripe's signed webhooks verified on
               arrival.
             </p>
           </div>
           <div
             class="infra-card bg-warm p-8 fade-in flex flex-col"
-            style="transition-delay: 0.1s; border-top: 2px solid #0369a1"
+            style="transition-delay: 0.1s; border-top: 2px solid #fa500f"
           >
             <p class="font-mono text-xs text-muted mb-6">02</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #0369a1"
+              style="color: #fa500f"
             >
               PayPal
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Orders v2. The payment is captured server-side, even if the
               customer closes the tab.
             </p>
@@ -1239,22 +1201,22 @@
             >
               Mercado Pago
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Checkout Pro, for stores selling across Latin America.
             </p>
           </div>
           <div
             class="infra-card bg-warm p-8 fade-in flex flex-col"
-            style="transition-delay: 0.3s; border-top: 2px solid #c2410c"
+            style="transition-delay: 0.3s; border-top: 2px solid #a77201"
           >
             <p class="font-mono text-xs text-muted mb-6">04</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #c2410c"
+              style="color: #a77201"
             >
               Redsys · Bizum
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               The Spanish banks' virtual card terminal, Bizum included. Its 3DES
               + HMAC-SHA256 signature is implemented from scratch and validated
               against Redsys' real test environment.
@@ -1270,18 +1232,16 @@
     <section id="sales" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / SALES EXPLORER
-          </p>
+          <p class="eyebrow mb-8">Sales explorer</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug mb-6">
             The whole group's sales, one filter away.
           </h2>
-          <p class="text-muted font-light leading-relaxed mb-6">
+          <p class="text-muted leading-relaxed mb-6">
             Filter by business, store, gateway, provider, status, currency,
             dates, amount or free text, and sort any column. Filters live in the
             URL, so a view can be bookmarked or shared with a colleague.
           </p>
-          <p class="text-muted font-light leading-relaxed">
+          <p class="text-muted leading-relaxed">
             Failed sales say why — customer cancelled, session expired, payment
             declined, provider error — next to the provider's own explanation.
           </p>
@@ -1339,7 +1299,7 @@
               <tr class="sale-row" style="transition-delay: 0.6s">
                 <td class="py-3">
                   Shop · Valencia
-                  <span class="block text-xs text-red-800 font-light"
+                  <span class="block text-xs text-red-800"
                     >Payment declined · card denied by issuer</span
                   >
                 </td>
@@ -1422,18 +1382,16 @@
         </div>
 
         <div class="fade-in md:order-2 order-1" style="transition-delay: 0.15s">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / TEST A GATEWAY
-          </p>
+          <p class="eyebrow mb-8">Test a gateway</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug mb-6">
             Know it works before a customer finds out it doesn't.
           </h2>
-          <p class="text-muted font-light leading-relaxed mb-6">
+          <p class="text-muted leading-relaxed mb-6">
             <span class="text-ink">Check connection</span> validates
             credentials, webhook configuration and the public URL against each
             provider, without charging anything.
           </p>
-          <p class="text-muted font-light leading-relaxed">
+          <p class="text-muted leading-relaxed">
             <span class="text-ink">Test payment</span> runs a real end-to-end
             checkout in the provider's sandbox and follows it live: status,
             history and webhook deliveries. Test sales are flagged and never
@@ -1448,9 +1406,7 @@
     <!-- Details -->
     <section id="details" class="py-24 px-6">
       <div class="max-w-5xl mx-auto">
-        <p class="font-mono text-xs tracking-widest text-muted mb-16 fade-in">
-          / DETAILS
-        </p>
+        <p class="eyebrow mb-16 fade-in">Details</p>
         <div
           class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-faint border border-faint"
         >
@@ -1458,7 +1414,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Signed webhooks
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Stores are notified with HMAC-signed webhooks, same scheme as
               Stripe, with a delivery log per sale: status code or error of
               every attempt.
@@ -1471,7 +1427,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Audit trail
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Every change to a sale records who made it — dashboard, store,
               customer, system or provider — and what changed, shown as a
               timeline.
@@ -1484,7 +1440,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Nothing is deleted
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Sales are never deleted. Stores, businesses and gateways with
               sales are archived: credentials revoked, history kept.
             </p>
@@ -1493,7 +1449,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Your model
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Company → businesses → stores → gateways → sales. It maps to how
               the group is actually organised.
             </p>
@@ -1505,7 +1461,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Help centre
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Built in, in Spanish: concepts, the payment flow, a store
               integration guide and step-by-step setup for each provider.
             </p>
@@ -1517,7 +1473,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               OpenAPI
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Swagger documentation generated from the code for the whole API,
               so integrating a store is a matter of reading one page.
             </p>
@@ -1533,15 +1489,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / PRICING
-            </p>
+            <p class="eyebrow mb-8">Pricing</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               Pay once. Run it on your servers.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             No platform fee, no basis points on every sale. You buy the licence
@@ -1575,7 +1529,7 @@
               >
             </p>
             <ul
-              class="space-y-3 text-sm text-muted font-light leading-relaxed mb-10"
+              class="space-y-3 text-sm text-muted leading-relaxed mb-10"
             >
               <li class="flex gap-3">
                 <span class="font-mono text-accent">✓</span
@@ -1607,14 +1561,13 @@
             </ul>
             <a
               href="/en/#contact"
-              class="mt-auto self-start font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-              >REQUEST A LICENCE →</a
-            >
+              class="mt-auto self-start btn btn-primary"
+              >Request a licence</a>
           </div>
 
           <div
             class="infra-card bg-warm p-8 md:p-10 fade-in flex flex-col"
-            style="transition-delay: 0.1s; border-top: 2px solid #c8c5bc"
+            style="transition-delay: 0.1s; border-top: 2px solid #c9c9c4"
           >
             <div class="flex items-center justify-between mb-6">
               <p class="font-mono text-xs tracking-widest text-muted">
@@ -1633,7 +1586,7 @@
               >
             </p>
             <ul
-              class="space-y-3 text-sm text-muted font-light leading-relaxed mb-10"
+              class="space-y-3 text-sm text-muted leading-relaxed mb-10"
             >
               <li class="flex gap-3">
                 <span class="font-mono text-muted">·</span
@@ -1650,9 +1603,8 @@
             </ul>
             <a
               href="/en/#contact"
-              class="mt-auto self-start font-mono text-xs tracking-widest text-muted border border-faint px-5 py-3 hover:text-accent hover:border-accent transition-colors"
-              >NOTIFY ME →</a
-            >
+              class="mt-auto self-start btn btn-ghost"
+              >Notify me</a>
           </div>
         </div>
 
@@ -1669,15 +1621,13 @@
     <section class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-end">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / START
-          </p>
+          <p class="eyebrow mb-8">Start</p>
           <h2 class="font-serif text-4xl md:text-5xl leading-tight">
             Every payment,<br />one place.
           </h2>
         </div>
         <div class="fade-in space-y-8" style="transition-delay: 0.15s">
-          <p class="text-muted font-light leading-relaxed">
+          <p class="text-muted leading-relaxed">
             Bridge Dollar is licensed to run on your own infrastructure. It's
             built and maintained by MEPS — tell us about your businesses and
             stores and we'll see how it fits.
@@ -1685,37 +1635,61 @@
           <div class="flex flex-wrap gap-4">
             <a
               href="/en/#contact"
-              class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-              >TALK TO US →</a
-            >
+              class="btn btn-primary"
+              >Talk to us</a>
             <a
               href="https://demo.meps.software"
               data-goatcounter-click="demo-cta"
               target="_blank"
               rel="noopener"
-              class="font-mono text-xs tracking-widest text-accent border border-accent px-5 py-3 hover:bg-accent hover:text-warm transition-colors"
-              >LIVE DEMO ↗</a
-            >
+              class="btn btn-primary btn-external"
+              >Live demo ↗</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-faint py-8 px-6">
-      <div
-        class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
-      >
-        <a href="/en/" class="font-mono text-xs text-muted tracking-widest"
-          ><span style="color: #c2410c">M</span
-          ><span style="color: #7c3aed">E</span
-          ><span style="color: #0369a1">P</span
-          ><span style="color: #2d5a27">S</span> · meps.software</a
-        >
-        <span class="font-mono text-xs text-muted"
-          >Stripe, PayPal, Mercado Pago, Redsys and Bizum are trademarks of
-          their respective owners.</span
-        >
+    <footer class="site-footer">
+      <div class="footer-cols">
+          <div class="footer-col">
+            <a href="/en/" class="flex items-center gap-2 text-lg font-semibold tracking-tight mb-4"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+            <p class="text-sm text-muted leading-relaxed max-w-xs">Make Everything Possible with Software.</p>
+            <a href="mailto:hello@meps.software" class="inline-block mt-4 text-sm hover:text-accent">hello@meps.software</a>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="/en/ai/">AI-assisted development</a></li>
+              <li><a href="/en/it-department/">IT department</a></li>
+              <li><a href="/en/#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Projects</h4>
+            <ul>
+              <li><a href="/en/bridge-dollar/">Bridge Dollar</a></li>
+              <li><a href="/en/coverbook/">Coverbook</a></li>
+              <li><a href="/en/sshh/">sshh</a></li>
+              <li><a href="/en/instantdb/">instantDB</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>MEPS</h4>
+            <ul>
+              <li><a href="/en/">Home</a></li>
+              <li><a href="/en/privacy/">Privacy</a></li>
+              <li><a href="/bridge-dollar/" hreflang="es">Español</a></li>
+            </ul>
+          </div>
+      </div>
+      <div class="footer-art">
+        <div class="footer-meta">
+          <span>© 2026 MEPS</span>
+          <span>meps.software</span>
+        </div>
+        <svg class="footer-word" viewBox="0 0 200 50" fill="#151524" shape-rendering="crispEdges" role="img" aria-label="MEPS"><rect x="0" y="0" width="10" height="10"/><rect x="40" y="0" width="10" height="10"/><rect x="0" y="10" width="10" height="10"/><rect x="10" y="10" width="10" height="10"/><rect x="30" y="10" width="10" height="10"/><rect x="40" y="10" width="10" height="10"/><rect x="0" y="20" width="10" height="10"/><rect x="20" y="20" width="10" height="10"/><rect x="40" y="20" width="10" height="10"/><rect x="0" y="30" width="10" height="10"/><rect x="40" y="30" width="10" height="10"/><rect x="0" y="40" width="10" height="10"/><rect x="40" y="40" width="10" height="10"/><rect x="60" y="0" width="10" height="10"/><rect x="70" y="0" width="10" height="10"/><rect x="80" y="0" width="10" height="10"/><rect x="90" y="0" width="10" height="10"/><rect x="60" y="10" width="10" height="10"/><rect x="60" y="20" width="10" height="10"/><rect x="70" y="20" width="10" height="10"/><rect x="80" y="20" width="10" height="10"/><rect x="60" y="30" width="10" height="10"/><rect x="60" y="40" width="10" height="10"/><rect x="70" y="40" width="10" height="10"/><rect x="80" y="40" width="10" height="10"/><rect x="90" y="40" width="10" height="10"/><rect x="110" y="0" width="10" height="10"/><rect x="120" y="0" width="10" height="10"/><rect x="130" y="0" width="10" height="10"/><rect x="110" y="10" width="10" height="10"/><rect x="140" y="10" width="10" height="10"/><rect x="110" y="20" width="10" height="10"/><rect x="120" y="20" width="10" height="10"/><rect x="130" y="20" width="10" height="10"/><rect x="110" y="30" width="10" height="10"/><rect x="110" y="40" width="10" height="10"/><rect x="170" y="0" width="10" height="10"/><rect x="180" y="0" width="10" height="10"/><rect x="190" y="0" width="10" height="10"/><rect x="160" y="10" width="10" height="10"/><rect x="170" y="20" width="10" height="10"/><rect x="180" y="20" width="10" height="10"/><rect x="190" y="30" width="10" height="10"/><rect x="160" y="40" width="10" height="10"/><rect x="170" y="40" width="10" height="10"/><rect x="180" y="40" width="10" height="10"/></svg>
+        <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </footer>
 
@@ -1772,5 +1746,6 @@
       async
       src="//gc.zgo.at/count.js"
     ></script>
+      <script src="/site.js"></script>
   </body>
 </html>

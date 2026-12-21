@@ -6,33 +6,38 @@ class ProjectCard extends HTMLElement {
     const status      = this.getAttribute('status') || 'soon';
     const label       = this.getAttribute('label') || status;
     const delay       = this.getAttribute('delay') || '0s';
-    const color       = this.getAttribute('color') || '#2d5a27';
+    const color       = this.getAttribute('color') || '#e51300';
     const href        = this.getAttribute('href');
     const icon        = this.getAttribute('icon') || name.slice(0, 2);
 
-    const isActive   = status === 'active';
-    const badgeClass = isActive ? '' : 'text-muted bg-faint';
-    const badgeStyle = isActive ? `color:${color};background:${hexToRgba(color, 0.1)}` : '';
-    const tag        = href ? 'a' : 'div';
-    const footer     = stack
-      ? `<p class="font-mono text-xs text-muted pt-4">${stack}</p>`
+    const isActive  = status === 'active';
+    // Upcoming work gets the solid red highlight card
+    const highlight = !isActive;
+    const tag       = href ? 'a' : 'div';
+
+    const iconStyle = highlight
+      ? 'color:#fff;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.35)'
+      : `color:${color};background:${hexToRgba(color, 0.1)};border:1px solid ${hexToRgba(color, 0.25)}`;
+    const badgeStyle = highlight
+      ? 'color:#fff;background:rgba(255,255,255,0.15)'
+      : 'color:#6f6f84;background:rgba(7,7,11,0.05)';
+    const footer = stack
+      ? `<p class="font-mono text-xs text-muted pt-6">${stack}</p>`
       : href
-        ? `<p class="font-mono text-xs pt-4" style="color:${color}">→</p>`
-        : isActive
-        ? ''
-        : `<p class="font-mono text-xs pt-4"><span class="cursor">_</span></p>`;
+        ? `<p class="pt-6"><span class="pc-chevron" aria-hidden="true"></span></p>`
+        : '';
 
     this.innerHTML = `
-      <${tag} ${href ? `href="${href}"` : ''} class="infra-card project-card bg-warm p-8 h-full flex flex-col ${href ? 'cursor-pointer' : 'cursor-default'} fade-in"
-           style="transition-delay:${delay};border-top:2px solid ${color};--pc:${color}">
-        <div class="flex items-center justify-between mb-6">
+      <${tag} ${href ? `href="${href}"` : ''} class="infra-card project-card ${highlight ? 'card-highlight' : ''} p-8 h-full flex flex-col ${href ? 'cursor-pointer' : 'cursor-default'} fade-in"
+           style="transition-delay:${delay}">
+        <div class="flex items-center justify-between mb-10">
           <span class="project-icon shrink-0 font-mono text-sm flex items-center justify-center"
                 aria-hidden="true"
-                style="width:40px;height:40px;border-radius:6px;color:${color};background:${hexToRgba(color, 0.1)};border:1px solid ${hexToRgba(color, 0.25)};letter-spacing:-0.02em">${icon}</span>
-          <span class="font-mono text-xs ${badgeClass} px-2 py-0.5 rounded" style="${badgeStyle}">${label}</span>
+                style="width:40px;height:40px;border-radius:6px;letter-spacing:-0.02em;${iconStyle}">${icon}</span>
+          <span class="text-xs font-medium px-2 py-1 rounded" style="${badgeStyle}">${label}</span>
         </div>
-        <p class="font-serif text-2xl mb-4 infra-title" style="color:${color}">${name}</p>
-        <p class="text-sm text-muted font-light leading-relaxed">${description}</p>
+        <p class="font-serif text-2xl mb-3 infra-title" style="color:${color}">${name}</p>
+        <p class="text-sm ${highlight ? '' : 'text-muted'} leading-relaxed" ${highlight ? 'style="color:rgba(255,255,255,0.88)"' : ''}>${description}</p>
         <div class="mt-auto">${footer}</div>
       </${tag}>
     `;

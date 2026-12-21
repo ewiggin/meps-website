@@ -14,7 +14,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -22,15 +22,15 @@
         theme: {
           extend: {
             fontFamily: {
-              serif: ["DM Serif Display", "Georgia", "serif"],
+              serif: ["Inter", "system-ui", "sans-serif"],
               mono: ["DM Mono", "monospace"],
-              sans: ["DM Sans", "system-ui", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
             },
             colors: {
-              ink: "#1a1a18",
-              muted: "#6b6b65",
-              faint: "#e8e6df",
-              warm: "#f5f3ee",
+              ink: "#151524",
+              muted: "#6f6f84",
+              faint: "#e4e3de",
+              warm: "#fbfbf8",
               accent: "#b45309",
             },
             letterSpacing: {
@@ -41,12 +41,6 @@
       };
     </script>
     <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background: #f5f3ee;
-      }
 
       .fade-in {
         opacity: 0;
@@ -60,24 +54,6 @@
         transform: translateY(0);
       }
 
-      hr.ruling {
-        border: none;
-        border-top: 1px solid #c8c5bc;
-      }
-
-      .infra-card {
-        transition:
-          background 0.25s ease,
-          transform 0.25s ease;
-      }
-      .infra-card:hover {
-        background: #fff;
-        transform: translateY(-2px);
-      }
-      .infra-card:hover .infra-title {
-        text-shadow: 0 0 40px currentColor;
-      }
-
       /* Section sub-nav */
       section[id] {
         scroll-margin-top: 100px;
@@ -88,26 +64,14 @@
       .subnav::-webkit-scrollbar {
         display: none;
       }
-      .subnav a.active {
-        color: #b45309;
-        border-color: #b45309;
-      }
-
-      ::selection {
-        background: #b45309;
-        color: #f5f3ee;
-      }
 
       /* Terminal mock-ups */
       .term {
-        background: #1a1a18;
+        background: #151524;
         color: #d6d3c9;
       }
       .t-dim {
         color: #7d7b72;
-      }
-      .t-on {
-        color: #4ade80;
       }
       .t-acc {
         color: #fbbf24;
@@ -139,40 +103,35 @@
       /* Spreadsheet mock-up */
       .sheet td,
       .sheet th {
-        border: 1px solid #e8e6df;
+        border: 1px solid #e4e3de;
         padding: 0.35rem 0.6rem;
         white-space: nowrap;
       }
       .sheet th {
-        background: #f5f3ee;
-        color: #6b6b65;
+        background: #fbfbf8;
+        color: #6f6f84;
         font-weight: 400;
       }
     </style>
+      <link rel="stylesheet" href="/site.css" />
   </head>
   <body class="font-sans text-ink antialiased">
     <!-- Nav -->
     <nav
-      class="fixed top-0 left-0 right-0 z-50 bg-warm/80 backdrop-blur-sm border-b border-faint"
+      class="site-nav fixed top-0 left-0 right-0 z-50"
     >
-      <div
-        class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between"
-      >
-        <span class="font-mono text-sm tracking-widest font-light">
-          <a href="/"
-            ><span style="color: #c2410c">M</span
-            ><span style="color: #7c3aed">E</span
-            ><span style="color: #0369a1">P</span
-            ><span style="color: #2d5a27">S</span></a
-          ><span class="text-muted"> / </span
-          ><span class="text-accent">INSTANTDB</span>
-        </span>
-        <a
-          href="/en/instantdb/"
-          hreflang="en"
-          class="font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
-          >EN</a
-        >
+      <div class="nav-bar">
+        <a href="/" class="nav-logo"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+        <span class="nav-crumb">instantDB</span>
+        <div class="nav-links">
+          <a href="/#projects">Proyectos</a>
+          <a href="/ia/">IA</a>
+          <a href="/departamento-it/">Departamento IT</a>
+        </div>
+        <div class="nav-right">
+          <a href="/en/instantdb/" hreflang="en" class="nav-cell">EN</a>
+          <a href="/#contact" class="nav-cta">Hablemos</a>
+        </div>
       </div>
       <div class="border-t border-faint">
         <div
@@ -213,15 +172,24 @@
     </nav>
 
     <!-- Hero -->
-    <section class="min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+    <section class="relative min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+      <div class="px-deco inset-0 hidden xl:block" aria-hidden="true">
+        <i class="px-diamond" style="right: 2.25rem; top: 26%; width: 5.25rem; height: 5.25rem; background: var(--orange)"></i>
+        <i style="right: 0; top: 46%; width: 7.5rem; height: 7rem; background: var(--yellow)"></i>
+        <i style="right: 0; top: calc(46% + 7rem); width: 6.5rem; height: 7rem; background: var(--tangerine)"></i>
+        <i class="px-diamond" style="right: 9.5rem; top: calc(46% + 10.5rem); width: 1.9rem; height: 1.9rem; background: var(--red)"></i>
+        <i style="right: 10.5rem; top: 14%; width: 0.9rem; height: 0.9rem; background: var(--yellow)"></i>
+        <i style="right: 10.5rem; top: calc(14% + 0.9rem); width: 0.9rem; height: 0.9rem; background: var(--red)"></i>
+        <i style="left: 0; top: 52%; width: 4.5rem; height: 6rem; background: var(--yellow)"></i>
+        <i style="left: 0; top: calc(52% + 6rem); width: 7.5rem; height: 6rem; background: var(--tangerine)"></i>
+        <i style="left: 4.5rem; top: calc(52% + 3rem); width: 3rem; height: 3rem; background: var(--orange)"></i>
+        <i class="px-diamond" style="left: 3rem; top: 30%; width: 1.5rem; height: 1.5rem; background: var(--red)"></i>
+      </div>
       <div class="max-w-5xl mx-auto w-full">
         <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-end mb-14">
           <div>
-            <p
-              class="font-mono text-xs tracking-widest text-muted mb-8 fade-in"
-            >
-              / PRODUCTO · AUTOALOJADO · PARA EQUIPOS
-            </p>
+            <p class="eyebrow mb-8 fade-in"
+            >Producto · Autoalojado · Para equipos</p>
             <h1
               class="font-serif text-5xl md:text-7xl leading-none fade-in"
               style="transition-delay: 0.1s"
@@ -233,7 +201,7 @@
           </div>
           <div class="fade-in" style="transition-delay: 0.2s">
             <p
-              class="text-base md:text-lg text-muted font-light leading-relaxed"
+              class="text-base md:text-lg text-muted leading-relaxed"
             >
               Sube un CSV o un Excel y obtén en segundos una base de datos con
               una API REST completa. Sin diseñar esquemas, sin programar un
@@ -243,10 +211,9 @@
               <a
                 href="/#contact"
                 data-goatcounter-click="instantdb-contact-hero"
-                class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-                >HABLEMOS →</a
-              >
-             <a href="https://instantdb-demo.meps.software" data-goatcounter-click="instantdb-demo-hero" target="_blank" rel="noopener" class="font-mono text-xs tracking-widest text-accent border border-accent px-5 py-3 hover:bg-accent hover:text-warm transition-colors">VER DEMO ↗</a>            </div>
+                class="btn btn-primary"
+                >Hablemos</a>
+             <a href="https://instantdb-demo.meps.software" data-goatcounter-click="instantdb-demo-hero" target="_blank" rel="noopener" class="btn btn-primary btn-external">Ver demo ↗</a>            </div>
              
             </div>
             <p class="mt-6 font-mono text-xs text-muted">
@@ -355,16 +322,14 @@
     <section id="why" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / POR QUÉ
-          </p>
+          <p class="eyebrow mb-8">Por qué</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug">
             Tus datos viven en hojas de cálculo. Tus aplicaciones necesitan una API.
           </h2>
         </div>
 
         <div
-          class="fade-in space-y-6 text-muted font-light leading-relaxed"
+          class="fade-in space-y-6 text-muted leading-relaxed"
           style="transition-delay: 0.15s"
         >
           <p>
@@ -392,15 +357,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / CÓMO FUNCIONA
-            </p>
+            <p class="eyebrow mb-8">Cómo funciona</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               Del archivo al endpoint en tres pasos.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             Todo ocurre en una interfaz web: sin línea de comandos y sin SQL.
@@ -422,7 +385,7 @@
             >
               Sube
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Arrastra un CSV o un Excel a la página. Elige una hoja o importa
               cada hoja como un dataset independiente. Admite CSV con cualquier
               separador.
@@ -431,16 +394,16 @@
 
           <div
             class="infra-card bg-warm p-8 fade-in flex flex-col"
-            style="transition-delay: 0.1s; border-top: 2px solid #0369a1"
+            style="transition-delay: 0.1s; border-top: 2px solid #fa500f"
           >
             <p class="font-mono text-xs text-muted mb-6">02</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #0369a1"
+              style="color: #fa500f"
             >
               Obtén una tabla
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Las columnas se detectan y se nombran solas, y cada fila recibe
               un id. Recibes un código de propiedad que protege el dataset
               frente a cambios.
@@ -449,16 +412,16 @@
 
           <div
             class="infra-card bg-warm p-8 fade-in flex flex-col"
-            style="transition-delay: 0.2s; border-top: 2px solid #2d5a27"
+            style="transition-delay: 0.2s; border-top: 2px solid #e51300"
           >
             <p class="font-mono text-xs text-muted mb-6">03</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #2d5a27"
+              style="color: #e51300"
             >
               Usa la API
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Los endpoints funcionan al instante y están documentados en
               Swagger UI. Conecta tu web, tu app, tu hoja de cálculo o tu
               herramienta de automatización.
@@ -474,13 +437,11 @@
     <section id="api" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / API
-          </p>
+          <p class="eyebrow mb-8">API</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug mb-6">
             Una API REST de verdad, no una exportación.
           </h2>
-          <p class="text-muted font-light leading-relaxed mb-8">
+          <p class="text-muted leading-relaxed mb-8">
             Leer y buscar es libre; escribir exige el código de propiedad del
             dataset, así que un endpoint público de lectura nunca se convierte
             en uno público de escritura. El límite de peticiones viene activado
@@ -520,15 +481,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / FUNCIONES
-            </p>
+            <p class="eyebrow mb-8">Funciones</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               Más que un CRUD.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             Con los datos dentro, instantDB te da las piezas que normalmente
@@ -541,7 +500,7 @@
           <li class="fade-in">
             <p class="font-mono text-xs text-accent mb-4">JOINS</p>
             <p class="font-serif text-2xl mb-3">Combina datasets</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Un editor visual para unir varias tablas por sus columnas,
               agrupar y ordenar el resultado, y guardarlo con un nombre para
               abrirlo otra vez cuando quieras.
@@ -550,7 +509,7 @@
           <li class="fade-in" style="transition-delay: 0.1s">
             <p class="font-mono text-xs text-accent mb-4">WEBHOOKS</p>
             <p class="font-serif text-2xl mb-3">Reacciona a cambios</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Avisa a tus sistemas cuando se insertan, actualizan o borran
               filas, o cuando se sube un dataset. Con registro de entregas y
               envíos de prueba.
@@ -559,7 +518,7 @@
           <li class="fade-in" style="transition-delay: 0.2s">
             <p class="font-mono text-xs text-accent mb-4">FORMULARIOS</p>
             <p class="font-serif text-2xl mb-3">Recoge filas</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Crea un formulario para cualquier dataset, elige qué campos
               mostrar y compártelo. Cada envío es una fila nueva, ya sea
               público o privado.
@@ -568,7 +527,7 @@
           <li class="fade-in" style="transition-delay: 0.3s">
             <p class="font-mono text-xs text-accent mb-4">GRÁFICOS</p>
             <p class="font-serif text-2xl mb-3">Ve los números</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Grafica cualquier dataset o resultado de un join, y consulta
               estadísticas por columna sin volver a exportar nada a Excel.
             </p>
@@ -582,9 +541,7 @@
     <!-- Details -->
     <section id="details" class="py-24 px-6">
       <div class="max-w-5xl mx-auto">
-        <p class="font-mono text-xs tracking-widest text-muted mb-16 fade-in">
-          / DETALLES
-        </p>
+        <p class="eyebrow mb-16 fade-in">Detalles</p>
         <div
           class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-px bg-faint border border-faint"
         >
@@ -592,7 +549,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Tus servidores
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               instantDB se instala en tu infraestructura. Tus datos nunca pasan
               por la nube de un tercero.
             </p>
@@ -604,7 +561,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               SQLite o Postgres
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Un único archivo SQLite para empezar, o conéctalo a tu
               PostgreSQL cuando crezcan los datos.
             </p>
@@ -616,7 +573,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Documentada
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Swagger UI y una especificación OpenAPI, listas para generar un
               cliente tipado en el lenguaje que use tu equipo.
             </p>
@@ -628,7 +585,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Escritura protegida
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Los cambios en filas, webhooks y formularios exigen el código de
               propiedad del dataset, y todos los endpoints limitan las
               peticiones.
@@ -644,15 +601,13 @@
     <section id="start" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-end">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / EMPEZAR
-          </p>
+          <p class="eyebrow mb-8">Empezar</p>
           <h2 class="font-serif text-4xl md:text-5xl leading-tight">
             Tu hoja de cálculo,<br />una API antes de comer.
           </h2>
         </div>
         <div class="fade-in space-y-8" style="transition-delay: 0.15s">
-          <p class="text-muted font-light leading-relaxed">
+          <p class="text-muted leading-relaxed">
             instantDB se licencia para funcionar en tu propia infraestructura.
             Lo desarrolla y mantiene MEPS: cuéntanos qué datos necesitas abrir
             y lo ponemos en marcha contigo. Muy pronto habrá una demo pública.
@@ -661,32 +616,57 @@
             <a
               href="/#contact"
               data-goatcounter-click="instantdb-contact-cta"
-              class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-              >HABLEMOS →</a
-            >
+              class="btn btn-primary"
+              >Hablemos</a>
             <span
-              class="font-mono text-xs tracking-widest text-muted border border-faint px-5 py-3 cursor-default"
-              >DEMO · PRONTO</span
-            >
+              class="btn btn-ghost btn-external"
+              >Demo · Pronto</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-faint py-8 px-6">
-      <div
-        class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
-      >
-        <a href="/" class="font-mono text-xs text-muted tracking-widest"
-          ><span style="color: #c2410c">M</span
-          ><span style="color: #7c3aed">E</span
-          ><span style="color: #0369a1">P</span
-          ><span style="color: #2d5a27">S</span> · meps.software</a
-        >
-        <span class="font-mono text-xs text-muted"
-          >Excel es una marca registrada de Microsoft Corporation.</span
-        >
+    <footer class="site-footer">
+      <div class="footer-cols">
+          <div class="footer-col">
+            <a href="/" class="flex items-center gap-2 text-lg font-semibold tracking-tight mb-4"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+            <p class="text-sm text-muted leading-relaxed max-w-xs">Hazlo Todo Posible con Software.</p>
+            <a href="mailto:hello@meps.software" class="inline-block mt-4 text-sm hover:text-accent">hello@meps.software</a>
+          </div>
+          <div class="footer-col">
+            <h4>Servicios</h4>
+            <ul>
+              <li><a href="/ia/">Desarrollo con IA</a></li>
+              <li><a href="/departamento-it/">Departamento IT</a></li>
+              <li><a href="/#contact">Contacto</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Proyectos</h4>
+            <ul>
+              <li><a href="/bridge-dollar/">Bridge Dollar</a></li>
+              <li><a href="/coverbook/">Coverbook</a></li>
+              <li><a href="/sshh/">sshh</a></li>
+              <li><a href="/instantdb/">instantDB</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>MEPS</h4>
+            <ul>
+              <li><a href="/">Inicio</a></li>
+              <li><a href="/privacidad/">Privacidad</a></li>
+              <li><a href="/en/instantdb/" hreflang="en">English</a></li>
+            </ul>
+          </div>
+      </div>
+      <div class="footer-art">
+        <div class="footer-meta">
+          <span>© 2026 MEPS</span>
+          <span>meps.software</span>
+        </div>
+        <svg class="footer-word" viewBox="0 0 200 50" fill="#151524" shape-rendering="crispEdges" role="img" aria-label="MEPS"><rect x="0" y="0" width="10" height="10"/><rect x="40" y="0" width="10" height="10"/><rect x="0" y="10" width="10" height="10"/><rect x="10" y="10" width="10" height="10"/><rect x="30" y="10" width="10" height="10"/><rect x="40" y="10" width="10" height="10"/><rect x="0" y="20" width="10" height="10"/><rect x="20" y="20" width="10" height="10"/><rect x="40" y="20" width="10" height="10"/><rect x="0" y="30" width="10" height="10"/><rect x="40" y="30" width="10" height="10"/><rect x="0" y="40" width="10" height="10"/><rect x="40" y="40" width="10" height="10"/><rect x="60" y="0" width="10" height="10"/><rect x="70" y="0" width="10" height="10"/><rect x="80" y="0" width="10" height="10"/><rect x="90" y="0" width="10" height="10"/><rect x="60" y="10" width="10" height="10"/><rect x="60" y="20" width="10" height="10"/><rect x="70" y="20" width="10" height="10"/><rect x="80" y="20" width="10" height="10"/><rect x="60" y="30" width="10" height="10"/><rect x="60" y="40" width="10" height="10"/><rect x="70" y="40" width="10" height="10"/><rect x="80" y="40" width="10" height="10"/><rect x="90" y="40" width="10" height="10"/><rect x="110" y="0" width="10" height="10"/><rect x="120" y="0" width="10" height="10"/><rect x="130" y="0" width="10" height="10"/><rect x="110" y="10" width="10" height="10"/><rect x="140" y="10" width="10" height="10"/><rect x="110" y="20" width="10" height="10"/><rect x="120" y="20" width="10" height="10"/><rect x="130" y="20" width="10" height="10"/><rect x="110" y="30" width="10" height="10"/><rect x="110" y="40" width="10" height="10"/><rect x="170" y="0" width="10" height="10"/><rect x="180" y="0" width="10" height="10"/><rect x="190" y="0" width="10" height="10"/><rect x="160" y="10" width="10" height="10"/><rect x="170" y="20" width="10" height="10"/><rect x="180" y="20" width="10" height="10"/><rect x="190" y="30" width="10" height="10"/><rect x="160" y="40" width="10" height="10"/><rect x="170" y="40" width="10" height="10"/><rect x="180" y="40" width="10" height="10"/></svg>
+        <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </footer>
 
@@ -740,5 +720,6 @@
       async
       src="//gc.zgo.at/count.js"
     ></script>
+      <script src="/site.js"></script>
   </body>
 </html>

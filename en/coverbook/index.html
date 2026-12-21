@@ -14,7 +14,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -22,16 +22,16 @@
         theme: {
           extend: {
             fontFamily: {
-              serif: ["DM Serif Display", "Georgia", "serif"],
+              serif: ["Inter", "system-ui", "sans-serif"],
               mono: ["DM Mono", "monospace"],
-              sans: ["DM Sans", "system-ui", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
             },
             colors: {
-              ink: "#1a1a18",
-              muted: "#6b6b65",
-              faint: "#e8e6df",
-              warm: "#f5f3ee",
-              accent: "#0369a1",
+              ink: "#151524",
+              muted: "#6f6f84",
+              faint: "#e4e3de",
+              warm: "#fbfbf8",
+              accent: "#fa500f",
             },
             letterSpacing: {
               widest: "0.2em",
@@ -41,12 +41,6 @@
       };
     </script>
     <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background: #f5f3ee;
-      }
 
       .fade-in {
         opacity: 0;
@@ -60,24 +54,6 @@
         transform: translateY(0);
       }
 
-      hr.ruling {
-        border: none;
-        border-top: 1px solid #c8c5bc;
-      }
-
-      .infra-card {
-        transition:
-          background 0.25s ease,
-          transform 0.25s ease;
-      }
-      .infra-card:hover {
-        background: #fff;
-        transform: translateY(-2px);
-      }
-      .infra-card:hover .infra-title {
-        text-shadow: 0 0 40px currentColor;
-      }
-
       /* Section sub-nav */
       section[id] {
         scroll-margin-top: 100px;
@@ -87,15 +63,6 @@
       }
       .subnav::-webkit-scrollbar {
         display: none;
-      }
-      .subnav a.active {
-        color: #0369a1;
-        border-color: #0369a1;
-      }
-
-      ::selection {
-        background: #0369a1;
-        color: #f5f3ee;
       }
 
       /* Cover diagram: guides draw in once visible */
@@ -138,30 +105,25 @@
         transform: translateX(0);
       }
     </style>
+      <link rel="stylesheet" href="/site.css" />
   </head>
   <body class="font-sans text-ink antialiased">
     <!-- Nav -->
     <nav
-      class="fixed top-0 left-0 right-0 z-50 bg-warm/80 backdrop-blur-sm border-b border-faint"
+      class="site-nav fixed top-0 left-0 right-0 z-50"
     >
-      <div
-        class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between"
-      >
-        <span class="font-mono text-sm tracking-widest font-light">
-          <a href="/en/"
-            ><span style="color: #c2410c">M</span
-            ><span style="color: #7c3aed">E</span
-            ><span style="color: #0369a1">P</span
-            ><span style="color: #2d5a27">S</span></a
-          ><span class="text-muted"> / </span
-          ><span class="text-accent">COVERBOOK</span>
-        </span>
-        <a
-          href="/coverbook/"
-          hreflang="es"
-          class="font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
-          >ES</a
-        >
+      <div class="nav-bar">
+        <a href="/en/" class="nav-logo"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+        <span class="nav-crumb">Coverbook</span>
+        <div class="nav-links">
+          <a href="/en/#projects">Projects</a>
+          <a href="/en/ai/">AI</a>
+          <a href="/en/it-department/">IT department</a>
+        </div>
+        <div class="nav-right">
+          <a href="/coverbook/" hreflang="es" class="nav-cell">ES</a>
+          <a href="/en/#contact" class="nav-cta">Let's talk</a>
+        </div>
       </div>
       <div class="border-t border-faint">
         <div
@@ -202,16 +164,25 @@
     </nav>
 
     <!-- Hero -->
-    <section class="min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+    <section class="relative min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+      <div class="px-deco inset-0 hidden xl:block" aria-hidden="true">
+        <i class="px-diamond" style="right: 2.25rem; top: 26%; width: 5.25rem; height: 5.25rem; background: var(--orange)"></i>
+        <i style="right: 0; top: 46%; width: 7.5rem; height: 7rem; background: var(--yellow)"></i>
+        <i style="right: 0; top: calc(46% + 7rem); width: 6.5rem; height: 7rem; background: var(--tangerine)"></i>
+        <i class="px-diamond" style="right: 9.5rem; top: calc(46% + 10.5rem); width: 1.9rem; height: 1.9rem; background: var(--red)"></i>
+        <i style="right: 10.5rem; top: 14%; width: 0.9rem; height: 0.9rem; background: var(--yellow)"></i>
+        <i style="right: 10.5rem; top: calc(14% + 0.9rem); width: 0.9rem; height: 0.9rem; background: var(--red)"></i>
+        <i style="left: 0; top: 52%; width: 4.5rem; height: 6rem; background: var(--yellow)"></i>
+        <i style="left: 0; top: calc(52% + 6rem); width: 7.5rem; height: 6rem; background: var(--tangerine)"></i>
+        <i style="left: 4.5rem; top: calc(52% + 3rem); width: 3rem; height: 3rem; background: var(--orange)"></i>
+        <i class="px-diamond" style="left: 3rem; top: 30%; width: 1.5rem; height: 1.5rem; background: var(--red)"></i>
+      </div>
       <div
         class="max-w-5xl mx-auto w-full grid lg:grid-cols-5 gap-12 lg:gap-16 items-center"
       >
         <div class="lg:col-span-2">
-          <p
-            class="font-mono text-xs tracking-widest text-muted mb-8 fade-in"
-          >
-            / PRODUCT · FREE WEB APP
-          </p>
+          <p class="eyebrow mb-8 fade-in"
+          >Product · Free web app</p>
           <h1
             class="font-serif text-5xl md:text-7xl leading-none mb-8 fade-in"
             style="transition-delay: 0.1s"
@@ -221,7 +192,7 @@
             >
           </h1>
           <p
-            class="text-base md:text-lg text-muted font-light leading-relaxed fade-in"
+            class="text-base md:text-lg text-muted leading-relaxed fade-in"
             style="transition-delay: 0.2s"
           >
             Print-ready book covers for Amazon KDP and IngramSpark: exact spine,
@@ -233,9 +204,8 @@
           >
             <a
               href="https://coverbook.meps.software/editor"
-              class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-              >OPEN THE EDITOR →</a
-            >
+              class="btn btn-primary"
+              >Open the editor</a>
             <a
               href="#how"
               class="inline-flex items-center gap-3 font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
@@ -274,7 +244,7 @@
               font-family="DM Mono, monospace"
               font-size="10"
               letter-spacing="2"
-              fill="#6b6b65"
+              fill="#6f6f84"
               text-anchor="middle"
             >
               <text x="166" y="16">BACK COVER</text>
@@ -286,11 +256,11 @@
             <defs>
               <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#0c2d48" />
-                <stop offset="1" stop-color="#0369a1" />
+                <stop offset="1" stop-color="#fa500f" />
               </linearGradient>
             </defs>
             <rect x="0" y="26" width="660" height="414" fill="url(#sky)" />
-            <circle cx="494" cy="250" r="64" fill="#c2410c" opacity="0.9" />
+            <circle cx="494" cy="250" r="64" fill="#a77201" opacity="0.9" />
             <path
               d="M0 350 C 120 320, 220 380, 330 350 S 540 320, 660 345 L 660 440 L 0 440 Z"
               fill="#0c2d48"
@@ -302,9 +272,9 @@
               x="494"
               y="110"
               text-anchor="middle"
-              font-family="DM Serif Display, Georgia, serif"
+              font-family="Inter, system-ui, sans-serif"
               font-size="34"
-              fill="#f5f3ee"
+              fill="#fbfbf8"
             >
               The Quiet
             </text>
@@ -312,9 +282,9 @@
               x="494"
               y="148"
               text-anchor="middle"
-              font-family="DM Serif Display, Georgia, serif"
+              font-family="Inter, system-ui, sans-serif"
               font-size="34"
-              fill="#f5f3ee"
+              fill="#fbfbf8"
             >
               Harbour
             </text>
@@ -325,7 +295,7 @@
               font-family="DM Mono, monospace"
               font-size="11"
               letter-spacing="3"
-              fill="#f5f3ee"
+              fill="#fbfbf8"
             >
               A. N. AUTHOR
             </text>
@@ -337,13 +307,13 @@
               font-family="DM Mono, monospace"
               font-size="10"
               letter-spacing="3"
-              fill="#f5f3ee"
+              fill="#fbfbf8"
             >
               THE QUIET HARBOUR
             </text>
 
             <!-- Back blurb -->
-            <g fill="#f5f3ee" opacity="0.55">
+            <g fill="#fbfbf8" opacity="0.55">
               <rect x="56" y="80" width="200" height="5" rx="2" />
               <rect x="56" y="94" width="220" height="5" rx="2" />
               <rect x="56" y="108" width="190" height="5" rx="2" />
@@ -354,7 +324,7 @@
             <!-- Barcode -->
             <g>
               <rect x="196" y="316" width="96" height="58" fill="#fff" />
-              <g fill="#1a1a18">
+              <g fill="#151524">
                 <rect x="204" y="322" width="2" height="38" />
                 <rect x="208" y="322" width="1" height="38" />
                 <rect x="212" y="322" width="3" height="38" />
@@ -382,7 +352,7 @@
                 text-anchor="middle"
                 font-family="DM Mono, monospace"
                 font-size="7"
-                fill="#1a1a18"
+                fill="#151524"
               >
                 978-0-000000-00-0
               </text>
@@ -407,7 +377,7 @@
               y1="26"
               x2="312"
               y2="440"
-              stroke="#f5f3ee"
+              stroke="#fbfbf8"
               stroke-width="1"
             />
             <line
@@ -416,7 +386,7 @@
               y1="26"
               x2="348"
               y2="440"
-              stroke="#f5f3ee"
+              stroke="#fbfbf8"
               stroke-width="1"
             />
             <!-- Safe zones (green) -->
@@ -481,16 +451,14 @@
     <section id="why" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / WHY
-          </p>
+          <p class="eyebrow mb-8">Why</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug">
             A cover is not a picture. It's a print file with rules.
           </h2>
         </div>
 
         <div
-          class="fade-in space-y-6 text-muted font-light leading-relaxed"
+          class="fade-in space-y-6 text-muted leading-relaxed"
           style="transition-delay: 0.15s"
         >
           <p>
@@ -515,15 +483,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / WHERE WILL YOU PRINT IT?
-            </p>
+            <p class="eyebrow mb-8">Where will you print IT?</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               One editor, the specs of each printer.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             Pick your printer first. Coverbook sets up the canvas, the guides
@@ -536,16 +502,16 @@
         >
           <div
             class="infra-card bg-warm p-8 fade-in flex flex-col"
-            style="border-top: 2px solid #c2410c"
+            style="border-top: 2px solid #a77201"
           >
             <p class="font-mono text-xs text-muted mb-6">01</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #c2410c"
+              style="color: #a77201"
             >
               Amazon KDP
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Trim sizes, spine, bleed (0.125") and barcode area follow KDP's
               specifications. Choose your paper and page count; the PDF comes
               out with no crop marks, as Amazon requires.
@@ -554,16 +520,16 @@
 
           <div
             class="infra-card bg-warm p-8 fade-in flex flex-col"
-            style="transition-delay: 0.1s; border-top: 2px solid #7c3aed"
+            style="transition-delay: 0.1s; border-top: 2px solid #db6903"
           >
             <p class="font-mono text-xs text-muted mb-6">02</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #7c3aed"
+              style="color: #db6903"
             >
               IngramSpark
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Upload your book's official cover template. Coverbook reads the
               exact spine and your ISBN barcode from it, and exports in CMYK and
               PDF/X-1a, as IngramSpark requires.
@@ -572,16 +538,16 @@
 
           <div
             class="infra-card bg-warm p-8 fade-in flex flex-col"
-            style="transition-delay: 0.2s; border-top: 2px solid #2d5a27"
+            style="transition-delay: 0.2s; border-top: 2px solid #e51300"
           >
             <p class="font-mono text-xs text-muted mb-6">03</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #2d5a27"
+              style="color: #e51300"
             >
               Any other printer
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Standard European sizes or a custom size in millimetres. Add flaps
               — extra width that folds inward to hold the book without glue —
               for a local print shop or a cover for your own library.
@@ -596,15 +562,13 @@
     <!-- How it works -->
     <section id="how" class="py-24 px-6">
       <div class="max-w-5xl mx-auto">
-        <p class="font-mono text-xs tracking-widest text-muted mb-16 fade-in">
-          / HOW IT WORKS
-        </p>
+        <p class="eyebrow mb-16 fade-in">How IT works</p>
 
         <ol class="grid md:grid-cols-4 gap-12 md:gap-8">
           <li class="fade-in">
             <p class="font-mono text-xs text-accent mb-4">STEP 01</p>
             <p class="font-serif text-2xl mb-3">Choose the printer</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               KDP, IngramSpark or any other. That decides the rules the rest of
               the app follows.
             </p>
@@ -612,7 +576,7 @@
           <li class="fade-in" style="transition-delay: 0.1s">
             <p class="font-mono text-xs text-accent mb-4">STEP 02</p>
             <p class="font-serif text-2xl mb-3">Set the book</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Trim size, paper and page count — or upload the IngramSpark
               template and let it fill everything in.
             </p>
@@ -620,7 +584,7 @@
           <li class="fade-in" style="transition-delay: 0.2s">
             <p class="font-mono text-xs text-accent mb-4">STEP 03</p>
             <p class="font-serif text-2xl mb-3">Design</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Add text, images and shapes across back, spine and front. Keep
               text inside the green lines; the red line is the final trim.
             </p>
@@ -628,7 +592,7 @@
           <li class="fade-in" style="transition-delay: 0.3s">
             <p class="font-mono text-xs text-accent mb-4">STEP 04</p>
             <p class="font-serif text-2xl mb-3">Check &amp; download</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               The print check flags problems as you work. When it's clean,
               download the PDF and upload it to your printer.
             </p>
@@ -643,13 +607,11 @@
     <section id="check" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / PRINT CHECK
-          </p>
+          <p class="eyebrow mb-8">Print check</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug mb-6">
             Catch the rejection before the printer does.
           </h2>
-          <p class="text-muted font-light leading-relaxed">
+          <p class="text-muted leading-relaxed">
             Coverbook keeps checking your design against the printer's specs
             while you edit: text leaving the safe zone, text hidden under the
             barcode, spine text on a book too thin to carry it, images too
@@ -699,8 +661,8 @@
               >
             </li>
             <li
-              class="check-row flex gap-3 p-3 text-accent"
-              style="transition-delay: 0.9s; background: rgba(3, 105, 161, 0.08)"
+              class="check-row flex gap-3 p-3 bg-emerald-50 text-emerald-800"
+              style="transition-delay: 0.9s"
             >
               <span class="font-mono">✓</span>
               <span>The barcode is inside the back cover's safe zone.</span>
@@ -715,15 +677,13 @@
     <!-- Details -->
     <section id="details" class="py-24 px-6">
       <div class="max-w-5xl mx-auto">
-        <p class="font-mono text-xs tracking-widest text-muted mb-16 fade-in">
-          / DETAILS
-        </p>
+        <p class="eyebrow mb-16 fade-in">Details</p>
         <div
           class="grid grid-cols-2 md:grid-cols-4 gap-px bg-faint border border-faint"
         >
           <div class="infra-card bg-warm p-8 fade-in">
             <p class="font-serif text-2xl mb-4 infra-title text-accent">Free</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               No account, no watermark, no paywall on the PDF.
             </p>
           </div>
@@ -734,7 +694,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Autosaved
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Your design is saved in the browser as you work. Close the tab
               and pick it up later.
             </p>
@@ -746,7 +706,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Typography
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Playfair Display, Merriweather, Montserrat, Oswald, Bebas Neue
               and Raleway, ready to use.
             </p>
@@ -758,7 +718,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Bilingual
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               The whole editor and every check, in English and Spanish.
             </p>
           </div>
@@ -772,15 +732,13 @@
     <section id="start" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-end">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / START
-          </p>
+          <p class="eyebrow mb-8">Start</p>
           <h2 class="font-serif text-4xl md:text-5xl leading-tight">
             Your book deserves<br />a cover that prints.
           </h2>
         </div>
         <div class="fade-in space-y-8" style="transition-delay: 0.15s">
-          <p class="text-muted font-light leading-relaxed">
+          <p class="text-muted leading-relaxed">
             Open the editor and have a print-ready PDF in minutes. Coverbook is
             built and run by MEPS — if you have ideas or need something
             similar for your organisation,
@@ -792,28 +750,53 @@
           </p>
           <a
             href="https://coverbook.meps.software/editor"
-            class="inline-block font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-            >OPEN THE EDITOR →</a
-          >
+            class="inline-block btn btn-primary"
+            >Open the editor</a>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-faint py-8 px-6">
-      <div
-        class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
-      >
-        <a href="/en/" class="font-mono text-xs text-muted tracking-widest"
-          ><span style="color: #c2410c">M</span
-          ><span style="color: #7c3aed">E</span
-          ><span style="color: #0369a1">P</span
-          ><span style="color: #2d5a27">S</span> · meps.software</a
-        >
-        <span class="font-mono text-xs text-muted"
-          >Amazon KDP and IngramSpark are trademarks of their respective
-          owners.</span
-        >
+    <footer class="site-footer">
+      <div class="footer-cols">
+          <div class="footer-col">
+            <a href="/en/" class="flex items-center gap-2 text-lg font-semibold tracking-tight mb-4"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+            <p class="text-sm text-muted leading-relaxed max-w-xs">Make Everything Possible with Software.</p>
+            <a href="mailto:hello@meps.software" class="inline-block mt-4 text-sm hover:text-accent">hello@meps.software</a>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="/en/ai/">AI-assisted development</a></li>
+              <li><a href="/en/it-department/">IT department</a></li>
+              <li><a href="/en/#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Projects</h4>
+            <ul>
+              <li><a href="/en/bridge-dollar/">Bridge Dollar</a></li>
+              <li><a href="/en/coverbook/">Coverbook</a></li>
+              <li><a href="/en/sshh/">sshh</a></li>
+              <li><a href="/en/instantdb/">instantDB</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>MEPS</h4>
+            <ul>
+              <li><a href="/en/">Home</a></li>
+              <li><a href="/en/privacy/">Privacy</a></li>
+              <li><a href="/coverbook/" hreflang="es">Español</a></li>
+            </ul>
+          </div>
+      </div>
+      <div class="footer-art">
+        <div class="footer-meta">
+          <span>© 2026 MEPS</span>
+          <span>meps.software</span>
+        </div>
+        <svg class="footer-word" viewBox="0 0 200 50" fill="#151524" shape-rendering="crispEdges" role="img" aria-label="MEPS"><rect x="0" y="0" width="10" height="10"/><rect x="40" y="0" width="10" height="10"/><rect x="0" y="10" width="10" height="10"/><rect x="10" y="10" width="10" height="10"/><rect x="30" y="10" width="10" height="10"/><rect x="40" y="10" width="10" height="10"/><rect x="0" y="20" width="10" height="10"/><rect x="20" y="20" width="10" height="10"/><rect x="40" y="20" width="10" height="10"/><rect x="0" y="30" width="10" height="10"/><rect x="40" y="30" width="10" height="10"/><rect x="0" y="40" width="10" height="10"/><rect x="40" y="40" width="10" height="10"/><rect x="60" y="0" width="10" height="10"/><rect x="70" y="0" width="10" height="10"/><rect x="80" y="0" width="10" height="10"/><rect x="90" y="0" width="10" height="10"/><rect x="60" y="10" width="10" height="10"/><rect x="60" y="20" width="10" height="10"/><rect x="70" y="20" width="10" height="10"/><rect x="80" y="20" width="10" height="10"/><rect x="60" y="30" width="10" height="10"/><rect x="60" y="40" width="10" height="10"/><rect x="70" y="40" width="10" height="10"/><rect x="80" y="40" width="10" height="10"/><rect x="90" y="40" width="10" height="10"/><rect x="110" y="0" width="10" height="10"/><rect x="120" y="0" width="10" height="10"/><rect x="130" y="0" width="10" height="10"/><rect x="110" y="10" width="10" height="10"/><rect x="140" y="10" width="10" height="10"/><rect x="110" y="20" width="10" height="10"/><rect x="120" y="20" width="10" height="10"/><rect x="130" y="20" width="10" height="10"/><rect x="110" y="30" width="10" height="10"/><rect x="110" y="40" width="10" height="10"/><rect x="170" y="0" width="10" height="10"/><rect x="180" y="0" width="10" height="10"/><rect x="190" y="0" width="10" height="10"/><rect x="160" y="10" width="10" height="10"/><rect x="170" y="20" width="10" height="10"/><rect x="180" y="20" width="10" height="10"/><rect x="190" y="30" width="10" height="10"/><rect x="160" y="40" width="10" height="10"/><rect x="170" y="40" width="10" height="10"/><rect x="180" y="40" width="10" height="10"/></svg>
+        <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </footer>
 
@@ -867,5 +850,6 @@
       async
       src="//gc.zgo.at/count.js"
     ></script>
+      <script src="/site.js"></script>
   </body>
 </html>

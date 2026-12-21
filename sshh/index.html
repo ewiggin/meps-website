@@ -14,7 +14,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -22,16 +22,16 @@
         theme: {
           extend: {
             fontFamily: {
-              serif: ["DM Serif Display", "Georgia", "serif"],
+              serif: ["Inter", "system-ui", "sans-serif"],
               mono: ["DM Mono", "monospace"],
-              sans: ["DM Sans", "system-ui", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
             },
             colors: {
-              ink: "#1a1a18",
-              muted: "#6b6b65",
-              faint: "#e8e6df",
-              warm: "#f5f3ee",
-              accent: "#7c3aed",
+              ink: "#151524",
+              muted: "#6f6f84",
+              faint: "#e4e3de",
+              warm: "#fbfbf8",
+              accent: "#db6903",
             },
             letterSpacing: {
               widest: "0.2em",
@@ -41,12 +41,6 @@
       };
     </script>
     <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background: #f5f3ee;
-      }
 
       .fade-in {
         opacity: 0;
@@ -60,24 +54,6 @@
         transform: translateY(0);
       }
 
-      hr.ruling {
-        border: none;
-        border-top: 1px solid #c8c5bc;
-      }
-
-      .infra-card {
-        transition:
-          background 0.25s ease,
-          transform 0.25s ease;
-      }
-      .infra-card:hover {
-        background: #fff;
-        transform: translateY(-2px);
-      }
-      .infra-card:hover .infra-title {
-        text-shadow: 0 0 40px currentColor;
-      }
-
       /* Section sub-nav */
       section[id] {
         scroll-margin-top: 100px;
@@ -88,19 +64,10 @@
       .subnav::-webkit-scrollbar {
         display: none;
       }
-      .subnav a.active {
-        color: #7c3aed;
-        border-color: #7c3aed;
-      }
-
-      ::selection {
-        background: #7c3aed;
-        color: #f5f3ee;
-      }
 
       /* Terminal mock-ups */
       .term {
-        background: #1a1a18;
+        background: #151524;
         color: #d6d3c9;
       }
       .tui-box {
@@ -117,7 +84,7 @@
         top: -0.75em;
         left: 0.6em;
         padding: 0 0.35em;
-        background: #1a1a18;
+        background: #151524;
         color: #a8a59b;
         white-space: nowrap;
       }
@@ -127,9 +94,6 @@
       .t-dim {
         color: #7d7b72;
       }
-      .t-on {
-        color: #4ade80;
-      }
       .t-acc {
         color: #c4b5fd;
       }
@@ -138,6 +102,9 @@
       }
       .cursor {
         animation: blink 1s step-end infinite;
+      }
+      .t-on {
+        color: #4ade80;
       }
       @keyframes blink {
         50% {
@@ -158,37 +125,32 @@
         font-family: "DM Mono", monospace;
         font-size: 0.75rem;
         padding: 0.1rem 0.45rem;
-        border: 1px solid #c8c5bc;
+        border: 1px solid #c9c9c4;
         border-bottom-width: 2px;
         border-radius: 4px;
         background: #fff;
         white-space: nowrap;
       }
     </style>
+      <link rel="stylesheet" href="/site.css" />
   </head>
   <body class="font-sans text-ink antialiased">
     <!-- Nav -->
     <nav
-      class="fixed top-0 left-0 right-0 z-50 bg-warm/80 backdrop-blur-sm border-b border-faint"
+      class="site-nav fixed top-0 left-0 right-0 z-50"
     >
-      <div
-        class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between"
-      >
-        <span class="font-mono text-sm tracking-widest font-light">
-          <a href="/"
-            ><span style="color: #c2410c">M</span
-            ><span style="color: #7c3aed">E</span
-            ><span style="color: #0369a1">P</span
-            ><span style="color: #2d5a27">S</span></a
-          ><span class="text-muted"> / </span
-          ><span class="text-accent">SSHH</span>
-        </span>
-        <a
-          href="/en/sshh/"
-          hreflang="en"
-          class="font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
-          >EN</a
-        >
+      <div class="nav-bar">
+        <a href="/" class="nav-logo"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+        <span class="nav-crumb">sshh</span>
+        <div class="nav-links">
+          <a href="/#projects">Proyectos</a>
+          <a href="/ia/">IA</a>
+          <a href="/departamento-it/">Departamento IT</a>
+        </div>
+        <div class="nav-right">
+          <a href="/en/sshh/" hreflang="en" class="nav-cell">EN</a>
+          <a href="/#contact" class="nav-cta">Hablemos</a>
+        </div>
       </div>
       <div class="border-t border-faint">
         <div
@@ -229,15 +191,24 @@
     </nav>
 
     <!-- Hero -->
-    <section class="min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+    <section class="relative min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+      <div class="px-deco inset-0 hidden xl:block" aria-hidden="true">
+        <i class="px-diamond" style="right: 2.25rem; top: 26%; width: 5.25rem; height: 5.25rem; background: var(--orange)"></i>
+        <i style="right: 0; top: 46%; width: 7.5rem; height: 7rem; background: var(--yellow)"></i>
+        <i style="right: 0; top: calc(46% + 7rem); width: 6.5rem; height: 7rem; background: var(--tangerine)"></i>
+        <i class="px-diamond" style="right: 9.5rem; top: calc(46% + 10.5rem); width: 1.9rem; height: 1.9rem; background: var(--red)"></i>
+        <i style="right: 10.5rem; top: 14%; width: 0.9rem; height: 0.9rem; background: var(--yellow)"></i>
+        <i style="right: 10.5rem; top: calc(14% + 0.9rem); width: 0.9rem; height: 0.9rem; background: var(--red)"></i>
+        <i style="left: 0; top: 52%; width: 4.5rem; height: 6rem; background: var(--yellow)"></i>
+        <i style="left: 0; top: calc(52% + 6rem); width: 7.5rem; height: 6rem; background: var(--tangerine)"></i>
+        <i style="left: 4.5rem; top: calc(52% + 3rem); width: 3rem; height: 3rem; background: var(--orange)"></i>
+        <i class="px-diamond" style="left: 3rem; top: 30%; width: 1.5rem; height: 1.5rem; background: var(--red)"></i>
+      </div>
       <div class="max-w-5xl mx-auto w-full">
         <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-end mb-14">
           <div>
-            <p
-              class="font-mono text-xs tracking-widest text-muted mb-8 fade-in"
-            >
-              / PRODUCTO · CÓDIGO ABIERTO · RUST
-            </p>
+            <p class="eyebrow mb-8 fade-in"
+            >Producto · Código abierto · Rust</p>
             <h1
               class="font-serif text-5xl md:text-7xl leading-none fade-in"
               style="transition-delay: 0.1s"
@@ -249,7 +220,7 @@
           </div>
           <div class="fade-in" style="transition-delay: 0.2s">
             <p
-              class="text-base md:text-lg text-muted font-light leading-relaxed"
+              class="text-base md:text-lg text-muted leading-relaxed"
             >
               Un gestor de conexiones SSH para la terminal. Se usa igual que
               <code class="font-mono text-ink">ssh</code>: recuerda tus
@@ -258,17 +229,15 @@
             <div class="mt-8 flex flex-wrap items-center gap-6">
               <a
                 href="#install"
-                class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-                >INSTALAR →</a
-              >
+                class="btn btn-primary"
+                >Instalar</a>
               <a
                 href="https://github.com/ewiggin/sshh"
                 data-goatcounter-click="sshh-github-hero"
                 target="_blank"
                 rel="noopener"
-                class="font-mono text-xs tracking-widest text-accent border border-accent px-5 py-3 hover:bg-accent hover:text-warm transition-colors"
-                >GITHUB ↗</a
-              >
+                class="btn btn-primary btn-external"
+                >GitHub ↗</a>
             </div>
             <p class="mt-6 font-mono text-xs text-muted">
               Linux · MIT / Apache-2.0 · No guarda contraseñas
@@ -397,16 +366,14 @@
     <section id="why" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / POR QUÉ
-          </p>
+          <p class="eyebrow mb-8">Por qué</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug">
             Treinta servidores, un fichero de configuración y una pestaña para cada uno.
           </h2>
         </div>
 
         <div
-          class="fade-in space-y-6 text-muted font-light leading-relaxed"
+          class="fade-in space-y-6 text-muted leading-relaxed"
           style="transition-delay: 0.15s"
         >
           <p>
@@ -436,13 +403,11 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-center mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / IGUAL QUE SSH
-            </p>
+            <p class="eyebrow mb-8">Igual que SSH</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug mb-6">
               Escribe ssh como siempre. Añade una h.
             </h2>
-            <p class="text-muted font-light leading-relaxed">
+            <p class="text-muted leading-relaxed">
               <code class="font-mono text-ink">sshh</code> acepta exactamente los
               mismos argumentos que <code class="font-mono text-ink">ssh</code>.
               La primera vez que te conectas a un sitio nuevo, un pequeño
@@ -483,16 +448,16 @@
         <div class="grid md:grid-cols-3 gap-px bg-faint border border-faint">
           <div
             class="infra-card bg-warm p-8 fade-in flex flex-col"
-            style="border-top: 2px solid #7c3aed"
+            style="border-top: 2px solid #db6903"
           >
             <p class="font-mono text-xs text-muted mb-6">01</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #7c3aed"
+              style="color: #db6903"
             >
               Tus opciones mandan
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Con un alias guardado, sshh solo rellena host, usuario, puerto,
               llave o salto si no los has indicado tú. Lo que no entiende pasa
               a ssh sin tocarlo.
@@ -501,16 +466,16 @@
 
           <div
             class="infra-card bg-warm p-8 fade-in flex flex-col"
-            style="transition-delay: 0.1s; border-top: 2px solid #0369a1"
+            style="transition-delay: 0.1s; border-top: 2px solid #fa500f"
           >
             <p class="font-mono text-xs text-muted mb-6">02</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #0369a1"
+              style="color: #fa500f"
             >
               Nunca estorba
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Si algo suyo falla, sshh avisa y ejecuta ssh con tus argumentos
               originales. El formulario solo aparece en terminales
               interactivas, así que los scripts no se enteran.
@@ -519,16 +484,16 @@
 
           <div
             class="infra-card bg-warm p-8 fade-in flex flex-col"
-            style="transition-delay: 0.2s; border-top: 2px solid #2d5a27"
+            style="transition-delay: 0.2s; border-top: 2px solid #e51300"
           >
             <p class="font-mono text-xs text-muted mb-6">03</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #2d5a27"
+              style="color: #e51300"
             >
               Seguro como alias
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Añade <code class="font-mono text-ink">alias ssh=sshh</code> a tu
               shell y sigue escribiendo lo de siempre. Con
               <code class="font-mono text-ink">sshh ssh-config sync</code>, scp,
@@ -546,15 +511,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / SESIONES
-            </p>
+            <p class="eyebrow mb-8">Sesiones</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               Tus servidores a la izquierda. Sus shells, una al lado de otra.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             Ejecuta <code class="font-mono text-ink">sshh</code> sin argumentos
@@ -569,7 +532,7 @@
           <li class="fade-in">
             <p class="font-mono text-xs text-accent mb-4">BUSCAR</p>
             <p class="font-serif text-2xl mb-3">Búsqueda difusa</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Por alias, nombre, usuario, host, descripción y etiquetas. Filtra
               con <code class="font-mono text-ink">#prod</code> o combina
               <code class="font-mono text-ink">#prod #db</code>.
@@ -578,7 +541,7 @@
           <li class="fade-in" style="transition-delay: 0.1s">
             <p class="font-mono text-xs text-accent mb-4">DIVIDIR</p>
             <p class="font-serif text-2xl mb-3">Columnas y paneles</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Hasta nueve columnas, y paneles apilados dentro como en tmux.
               Reordénalos o pon uno a pantalla completa.
             </p>
@@ -586,7 +549,7 @@
           <li class="fade-in" style="transition-delay: 0.2s">
             <p class="font-mono text-xs text-accent mb-4">SSH DE VERDAD</p>
             <p class="font-serif text-2xl mb-3">Una terminal real</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Cada sesión es ssh en su propia pseudoterminal: contraseñas,
               avisos de host key, vim, htop, el ratón y 5000 líneas de
               historial.
@@ -595,7 +558,7 @@
           <li class="fade-in" style="transition-delay: 0.3s">
             <p class="font-mono text-xs text-accent mb-4">FICHEROS</p>
             <p class="font-serif text-2xl mb-3">sftp al lado</p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Pulsa <kbd>s</kbd> para abrir sftp del mismo servidor en la
               columna de al lado, mientras su sesión ssh sigue abierta.
             </p>
@@ -610,13 +573,11 @@
     <section id="keys" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / TECLADO
-          </p>
+          <p class="eyebrow mb-8">Teclado</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug mb-6">
             Atajos que tus dedos ya conocen.
           </h2>
-          <p class="text-muted font-light leading-relaxed">
+          <p class="text-muted leading-relaxed">
             Siguen las convenciones de vim, less, lazygit y fzf. Cuando una
             sesión tiene el foco, todas las teclas van a ella — solo los atajos
             con <kbd>Alt</kbd> se quedan en sshh. Y todo funciona también con
@@ -630,25 +591,25 @@
         >
           <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
             <dt><kbd>j</kbd> <kbd>k</kbd></dt>
-            <dd class="text-muted font-light">moverse por la lista</dd>
+            <dd class="text-muted">moverse por la lista</dd>
             <dt><kbd>/</kbd></dt>
-            <dd class="text-muted font-light">buscar</dd>
+            <dd class="text-muted">buscar</dd>
             <dt><kbd>Space</kbd></dt>
-            <dd class="text-muted font-light">abrir la sesión en el panel activo</dd>
+            <dd class="text-muted">abrir la sesión en el panel activo</dd>
             <dt><kbd>Alt-v</kbd></dt>
-            <dd class="text-muted font-light">abrirla en una columna nueva</dd>
+            <dd class="text-muted">abrirla en una columna nueva</dd>
             <dt><kbd>Alt-h</kbd> <kbd>Alt-l</kbd></dt>
-            <dd class="text-muted font-light">mover el foco entre columnas</dd>
+            <dd class="text-muted">mover el foco entre columnas</dd>
             <dt><kbd>Alt-f</kbd></dt>
-            <dd class="text-muted font-light">panel a pantalla completa</dd>
+            <dd class="text-muted">panel a pantalla completa</dd>
             <dt><kbd>Alt-s</kbd></dt>
-            <dd class="text-muted font-light">recorrer, buscar y copiar el historial</dd>
+            <dd class="text-muted">recorrer, buscar y copiar el historial</dd>
             <dt><kbd>yy</kbd></dt>
-            <dd class="text-muted font-light">copiar el comando ssh equivalente</dd>
+            <dd class="text-muted">copiar el comando ssh equivalente</dd>
             <dt><kbd>c</kbd></dt>
-            <dd class="text-muted font-light">instalar tu clave pública (ssh-copy-id)</dd>
+            <dd class="text-muted">instalar tu clave pública (ssh-copy-id)</dd>
             <dt><kbd>?</kbd></dt>
-            <dd class="text-muted font-light">todos los atajos</dd>
+            <dd class="text-muted">todos los atajos</dd>
           </dl>
         </div>
       </div>
@@ -659,9 +620,7 @@
     <!-- Details -->
     <section id="details" class="py-24 px-6">
       <div class="max-w-5xl mx-auto">
-        <p class="font-mono text-xs tracking-widest text-muted mb-16 fade-in">
-          / DETALLES
-        </p>
+        <p class="eyebrow mb-16 fade-in">Detalles</p>
         <div
           class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-px bg-faint border border-faint"
         >
@@ -669,7 +628,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Sin secretos
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               sshh nunca guarda contraseñas. Sigue usando tus llaves y tu
               agente como siempre.
             </p>
@@ -681,7 +640,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Importa tu config
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               <code class="font-mono text-ink">sshh import-ssh-config</code>
               convierte tus bloques <code class="font-mono text-ink">Host</code>
               en conexiones, siguiendo los <code class="font-mono text-ink">Include</code>.
@@ -695,7 +654,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Para scripts
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               <code class="font-mono text-ink">ls</code>,
               <code class="font-mono text-ink">add</code>,
               <code class="font-mono text-ink">rm</code>,
@@ -710,7 +669,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Tu tema
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Solo usa la paleta de 16 colores de tu terminal, así que encaja
               con el resto de tu entorno.
             </p>
@@ -725,9 +684,7 @@
     <section id="install" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-end">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / INSTALAR
-          </p>
+          <p class="eyebrow mb-8">Instalar</p>
           <h2 class="font-serif text-4xl md:text-5xl leading-tight">
             Una línea.<br />Sin sudo.
           </h2>
@@ -750,7 +707,7 @@
               COPIAR
             </button>
           </div>
-          <p class="text-muted font-light leading-relaxed">
+          <p class="text-muted leading-relaxed">
             En Linux x86_64 y aarch64 descarga el binario estático, comprueba
             su SHA-256 y lo instala con su página man en
             <code class="font-mono text-ink">~/.local/bin</code>. En otros
@@ -768,27 +725,53 @@
             data-goatcounter-click="sshh-github-cta"
             target="_blank"
             rel="noopener"
-            class="inline-block font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-            >VER EN GITHUB ↗</a
-          >
+            class="inline-block btn btn-primary btn-external"
+            >Ver en GitHub ↗</a>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-faint py-8 px-6">
-      <div
-        class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
-      >
-        <a href="/" class="font-mono text-xs text-muted tracking-widest"
-          ><span style="color: #c2410c">M</span
-          ><span style="color: #7c3aed">E</span
-          ><span style="color: #0369a1">P</span
-          ><span style="color: #2d5a27">S</span> · meps.software</a
-        >
-        <span class="font-mono text-xs text-muted"
-          >sshh es código abierto bajo MIT o Apache-2.0.</span
-        >
+    <footer class="site-footer">
+      <div class="footer-cols">
+          <div class="footer-col">
+            <a href="/" class="flex items-center gap-2 text-lg font-semibold tracking-tight mb-4"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+            <p class="text-sm text-muted leading-relaxed max-w-xs">Hazlo Todo Posible con Software.</p>
+            <a href="mailto:hello@meps.software" class="inline-block mt-4 text-sm hover:text-accent">hello@meps.software</a>
+          </div>
+          <div class="footer-col">
+            <h4>Servicios</h4>
+            <ul>
+              <li><a href="/ia/">Desarrollo con IA</a></li>
+              <li><a href="/departamento-it/">Departamento IT</a></li>
+              <li><a href="/#contact">Contacto</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Proyectos</h4>
+            <ul>
+              <li><a href="/bridge-dollar/">Bridge Dollar</a></li>
+              <li><a href="/coverbook/">Coverbook</a></li>
+              <li><a href="/sshh/">sshh</a></li>
+              <li><a href="/instantdb/">instantDB</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>MEPS</h4>
+            <ul>
+              <li><a href="/">Inicio</a></li>
+              <li><a href="/privacidad/">Privacidad</a></li>
+              <li><a href="/en/sshh/" hreflang="en">English</a></li>
+            </ul>
+          </div>
+      </div>
+      <div class="footer-art">
+        <div class="footer-meta">
+          <span>© 2026 MEPS</span>
+          <span>meps.software</span>
+        </div>
+        <svg class="footer-word" viewBox="0 0 200 50" fill="#151524" shape-rendering="crispEdges" role="img" aria-label="MEPS"><rect x="0" y="0" width="10" height="10"/><rect x="40" y="0" width="10" height="10"/><rect x="0" y="10" width="10" height="10"/><rect x="10" y="10" width="10" height="10"/><rect x="30" y="10" width="10" height="10"/><rect x="40" y="10" width="10" height="10"/><rect x="0" y="20" width="10" height="10"/><rect x="20" y="20" width="10" height="10"/><rect x="40" y="20" width="10" height="10"/><rect x="0" y="30" width="10" height="10"/><rect x="40" y="30" width="10" height="10"/><rect x="0" y="40" width="10" height="10"/><rect x="40" y="40" width="10" height="10"/><rect x="60" y="0" width="10" height="10"/><rect x="70" y="0" width="10" height="10"/><rect x="80" y="0" width="10" height="10"/><rect x="90" y="0" width="10" height="10"/><rect x="60" y="10" width="10" height="10"/><rect x="60" y="20" width="10" height="10"/><rect x="70" y="20" width="10" height="10"/><rect x="80" y="20" width="10" height="10"/><rect x="60" y="30" width="10" height="10"/><rect x="60" y="40" width="10" height="10"/><rect x="70" y="40" width="10" height="10"/><rect x="80" y="40" width="10" height="10"/><rect x="90" y="40" width="10" height="10"/><rect x="110" y="0" width="10" height="10"/><rect x="120" y="0" width="10" height="10"/><rect x="130" y="0" width="10" height="10"/><rect x="110" y="10" width="10" height="10"/><rect x="140" y="10" width="10" height="10"/><rect x="110" y="20" width="10" height="10"/><rect x="120" y="20" width="10" height="10"/><rect x="130" y="20" width="10" height="10"/><rect x="110" y="30" width="10" height="10"/><rect x="110" y="40" width="10" height="10"/><rect x="170" y="0" width="10" height="10"/><rect x="180" y="0" width="10" height="10"/><rect x="190" y="0" width="10" height="10"/><rect x="160" y="10" width="10" height="10"/><rect x="170" y="20" width="10" height="10"/><rect x="180" y="20" width="10" height="10"/><rect x="190" y="30" width="10" height="10"/><rect x="160" y="40" width="10" height="10"/><rect x="170" y="40" width="10" height="10"/><rect x="180" y="40" width="10" height="10"/></svg>
+        <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </footer>
 
@@ -857,5 +840,6 @@
       async
       src="//gc.zgo.at/count.js"
     ></script>
+      <script src="/site.js"></script>
   </body>
 </html>

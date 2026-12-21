@@ -14,7 +14,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -22,16 +22,16 @@
         theme: {
           extend: {
             fontFamily: {
-              serif: ["DM Serif Display", "Georgia", "serif"],
+              serif: ["Inter", "system-ui", "sans-serif"],
               mono: ["DM Mono", "monospace"],
-              sans: ["DM Sans", "system-ui", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
             },
             colors: {
-              ink: "#1a1a18",
-              muted: "#6b6b65",
-              faint: "#e8e6df",
-              warm: "#f5f3ee",
-              accent: "#2d5a27",
+              ink: "#151524",
+              muted: "#6f6f84",
+              faint: "#e4e3de",
+              warm: "#fbfbf8",
+              accent: "#e51300",
             },
             letterSpacing: {
               widest: "0.2em",
@@ -41,12 +41,6 @@
       };
     </script>
     <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background: #f5f3ee;
-      }
 
       .fade-in {
         opacity: 0;
@@ -60,24 +54,6 @@
         transform: translateY(0);
       }
 
-      hr.ruling {
-        border: none;
-        border-top: 1px solid #c8c5bc;
-      }
-
-      .infra-card {
-        transition:
-          background 0.25s ease,
-          transform 0.25s ease;
-      }
-      .infra-card:hover {
-        background: #fff;
-        transform: translateY(-2px);
-      }
-      .infra-card:hover .infra-title {
-        text-shadow: 0 0 40px currentColor;
-      }
-
       /* Section sub-nav */
       section[id] {
         scroll-margin-top: 100px;
@@ -88,40 +64,25 @@
       .subnav::-webkit-scrollbar {
         display: none;
       }
-      .subnav a.active {
-        color: #2d5a27;
-        border-color: #2d5a27;
-      }
-
-      ::selection {
-        background: #2d5a27;
-        color: #f5f3ee;
-      }
     </style>
+      <link rel="stylesheet" href="/site.css" />
   </head>
   <body class="font-sans text-ink antialiased">
     <!-- Nav -->
     <nav
-      class="fixed top-0 left-0 right-0 z-50 bg-warm/80 backdrop-blur-sm border-b border-faint"
+      class="site-nav fixed top-0 left-0 right-0 z-50"
     >
-      <div
-        class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between"
-      >
-        <span class="font-mono text-sm tracking-widest font-light">
-          <a href="/"
-            ><span style="color: #c2410c">M</span
-            ><span style="color: #7c3aed">E</span
-            ><span style="color: #0369a1">P</span
-            ><span style="color: #2d5a27">S</span></a
-          ><span class="text-muted"> / </span
-          ><span class="text-accent">DEPARTAMENTO IT</span>
-        </span>
-        <a
-          href="/en/it-department/"
-          hreflang="en"
-          class="font-mono text-xs tracking-widest text-muted hover:text-accent transition-colors"
-          >EN</a
-        >
+      <div class="nav-bar">
+        <a href="/" class="nav-logo"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+        <div class="nav-links">
+          <a href="/#projects">Proyectos</a>
+          <a href="/ia/">IA</a>
+          <a href="/departamento-it/" class="active" aria-current="page">Departamento IT</a>
+        </div>
+        <div class="nav-right">
+          <a href="/en/it-department/" hreflang="en" class="nav-cell">EN</a>
+          <a href="/#contact" class="nav-cta">Hablemos</a>
+        </div>
       </div>
       <div class="border-t border-faint">
         <div
@@ -169,15 +130,24 @@
     <!-- BORRADOR: el texto es una primera propuesta, pendiente de revisión -->
 
     <!-- Hero -->
-    <section class="min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+    <section class="relative min-h-screen flex flex-col justify-center px-6 pt-32 pb-16">
+      <div class="px-deco inset-0 hidden xl:block" aria-hidden="true">
+        <i class="px-diamond" style="right: 2.25rem; top: 26%; width: 5.25rem; height: 5.25rem; background: var(--orange)"></i>
+        <i style="right: 0; top: 46%; width: 7.5rem; height: 7rem; background: var(--yellow)"></i>
+        <i style="right: 0; top: calc(46% + 7rem); width: 6.5rem; height: 7rem; background: var(--tangerine)"></i>
+        <i class="px-diamond" style="right: 9.5rem; top: calc(46% + 10.5rem); width: 1.9rem; height: 1.9rem; background: var(--red)"></i>
+        <i style="right: 10.5rem; top: 14%; width: 0.9rem; height: 0.9rem; background: var(--yellow)"></i>
+        <i style="right: 10.5rem; top: calc(14% + 0.9rem); width: 0.9rem; height: 0.9rem; background: var(--red)"></i>
+        <i style="left: 0; top: 52%; width: 4.5rem; height: 6rem; background: var(--yellow)"></i>
+        <i style="left: 0; top: calc(52% + 6rem); width: 7.5rem; height: 6rem; background: var(--tangerine)"></i>
+        <i style="left: 4.5rem; top: calc(52% + 3rem); width: 3rem; height: 3rem; background: var(--orange)"></i>
+        <i class="px-diamond" style="left: 3rem; top: 30%; width: 1.5rem; height: 1.5rem; background: var(--red)"></i>
+      </div>
       <div class="max-w-5xl mx-auto w-full">
         <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-end">
           <div>
-            <p
-              class="font-mono text-xs tracking-widest text-muted mb-8 fade-in"
-            >
-              / SERVICIO · DEPARTAMENTO IT IMPULSADO POR IA
-            </p>
+            <p class="eyebrow mb-8 fade-in"
+            >Servicio · Departamento IT impulsado por IA</p>
             <h1
               class="font-serif text-5xl md:text-7xl leading-none fade-in"
               style="transition-delay: 0.1s"
@@ -190,7 +160,7 @@
           </div>
           <div class="fade-in" style="transition-delay: 0.2s">
             <p
-              class="text-base md:text-lg text-muted font-light leading-relaxed"
+              class="text-base md:text-lg text-muted leading-relaxed"
             >
               Te ayudamos a construir un departamento IT con el mínimo de
               personas: los perfiles justos, la IA trabajando a su lado y
@@ -201,9 +171,8 @@
               <a
                 href="/#contact"
                 data-goatcounter-click="it-department-contact-hero"
-                class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-                >HABLEMOS →</a
-              >
+                class="btn btn-primary"
+                >Hablemos</a>
             </div>
           </div>
         </div>
@@ -216,15 +185,13 @@
     <section id="reto" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / EL RETO
-          </p>
+          <p class="eyebrow mb-8">El reto</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug">
             Cada vez más tecnología, el mismo presupuesto.
           </h2>
         </div>
         <div
-          class="fade-in space-y-6 text-muted font-light leading-relaxed"
+          class="fade-in space-y-6 text-muted leading-relaxed"
           style="transition-delay: 0.15s"
         >
           <p>
@@ -250,15 +217,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / EL MODELO
-            </p>
+            <p class="eyebrow mb-8">El modelo</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               Tres capas que trabajan juntas.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             Un departamento IT ligero no es un departamento a medias. Es uno
@@ -272,32 +237,32 @@
         >
           <div
             class="infra-card bg-warm p-8 fade-in"
-            style="border-top: 2px solid #c2410c"
+            style="border-top: 2px solid #a77201"
           >
             <p class="font-mono text-xs text-muted mb-6">01 · TU EQUIPO</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #c2410c"
+              style="color: #a77201"
             >
               Personas
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Un núcleo mínimo que conoce tu organización, fija prioridades y
               toma las decisiones. Lo que no puede delegarse se queda aquí.
             </p>
           </div>
           <div
             class="infra-card bg-warm p-8 fade-in"
-            style="transition-delay: 0.1s; border-top: 2px solid #7c3aed"
+            style="transition-delay: 0.1s; border-top: 2px solid #db6903"
           >
             <p class="font-mono text-xs text-muted mb-6">02 · LA IA</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #7c3aed"
+              style="color: #db6903"
             >
               Multiplicador
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Asistentes y agentes que resuelven lo repetitivo — consultas,
               scripts, documentación, primeras versiones — bajo la supervisión
               de tu equipo.
@@ -305,16 +270,16 @@
           </div>
           <div
             class="infra-card bg-warm p-8 fade-in"
-            style="transition-delay: 0.2s; border-top: 2px solid #2d5a27"
+            style="transition-delay: 0.2s; border-top: 2px solid #e51300"
           >
             <p class="font-mono text-xs text-muted mb-6">03 · MEPS</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #2d5a27"
+              style="color: #e51300"
             >
               Respaldo
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Infraestructura gestionada, desarrollo a medida y ayuda experta
               cuando tu equipo la necesita. Sin contratar a nadie más.
             </p>
@@ -330,15 +295,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / QUÉ CUBRE
-            </p>
+            <p class="eyebrow mb-8">Qué cubre</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               Lo que hace un departamento IT, con menos manos.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             En cada área decidimos contigo qué hace tu equipo, en qué le ayuda
@@ -353,7 +316,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Soporte
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Una base de conocimiento viva y asistentes que responden las
               dudas habituales, para que tu equipo se centre en las
               incidencias que de verdad lo requieren.
@@ -366,7 +329,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Desarrollo
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Automatizaciones, integraciones y pequeñas aplicaciones internas
               construidas con IA y revisadas por personas — o desarrollo a
               medida por nuestra parte cuando el proyecto lo pide.
@@ -379,7 +342,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Operaciones
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Infraestructura en la nube, despliegues, monitorización y copias
               de seguridad gestionadas, para que nada dependa de que alguien
               se acuerde.
@@ -392,7 +355,7 @@
             <p class="font-serif text-2xl mb-4 infra-title text-accent">
               Seguridad y datos
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Accesos, permisos y reglas claras sobre qué datos pueden pasar
               por la IA y cuáles no. Rapidez sin perder el control.
             </p>
@@ -408,15 +371,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / SOFTWARE PROPIO
-            </p>
+            <p class="eyebrow mb-8">Software propio</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               Deja de adaptarte al software. Haz que el software se adapte a ti.
             </h2>
           </div>
           <div
-            class="fade-in space-y-6 text-muted font-light leading-relaxed"
+            class="fade-in space-y-6 text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             <p>
@@ -433,43 +394,43 @@
         >
           <div
             class="infra-card bg-warm p-8 fade-in"
-            style="border-top: 2px solid #c2410c"
+            style="border-top: 2px solid #a77201"
           >
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #c2410c"
+              style="color: #a77201"
             >
               Menos costes
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Sin licencias por usuario que crecen cada año ni funciones que pagas y no usas. A largo plazo, lo propio sale más barato.
             </p>
           </div>
           <div
             class="infra-card bg-warm p-8 fade-in"
-            style="transition-delay: 0.1s; border-top: 2px solid #7c3aed"
+            style="transition-delay: 0.1s; border-top: 2px solid #db6903"
           >
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #7c3aed"
+              style="color: #db6903"
             >
               Más agilidad
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               ¿Cambia un proceso o surge una necesidad nueva? Tu software cambia con ella, sin esperar a que un proveedor lo incluya en su próxima versión.
             </p>
           </div>
           <div
             class="infra-card bg-warm p-8 fade-in"
-            style="transition-delay: 0.2s; border-top: 2px solid #2d5a27"
+            style="transition-delay: 0.2s; border-top: 2px solid #e51300"
           >
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #2d5a27"
+              style="color: #e51300"
             >
               Más competitiva
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Herramientas que encajan exactamente con tu forma de trabajar son una ventaja que tu competencia no puede comprar.
             </p>
           </div>
@@ -484,15 +445,13 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
           <div class="fade-in">
-            <p class="font-mono text-xs tracking-widest text-muted mb-8">
-              / CÓMO LO MONTAMOS
-            </p>
+            <p class="eyebrow mb-8">Cómo lo montamos</p>
             <h2 class="font-serif text-3xl md:text-4xl leading-snug">
               Paso a paso, sobre lo que ya tienes.
             </h2>
           </div>
           <p
-            class="fade-in text-muted font-light leading-relaxed"
+            class="fade-in text-muted leading-relaxed"
             style="transition-delay: 0.15s"
           >
             No empezamos de cero ni lo cambiamos todo a la vez. Partimos de tu
@@ -506,64 +465,64 @@
         >
           <div
             class="infra-card bg-warm p-8 fade-in"
-            style="border-top: 2px solid #c2410c"
+            style="border-top: 2px solid #a77201"
           >
             <p class="font-mono text-xs text-muted mb-6">01</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #c2410c"
+              style="color: #a77201"
             >
               Diagnóstico
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Revisamos tus sistemas, procesos y equipo, y detectamos dónde se
               va el tiempo.
             </p>
           </div>
           <div
             class="infra-card bg-warm p-8 fade-in"
-            style="transition-delay: 0.1s; border-top: 2px solid #7c3aed"
+            style="transition-delay: 0.1s; border-top: 2px solid #db6903"
           >
             <p class="font-mono text-xs text-muted mb-6">02</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #7c3aed"
+              style="color: #db6903"
             >
               Diseño
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Definimos el equipo mínimo, las herramientas y el reparto entre
               personas, IA y MEPS.
             </p>
           </div>
           <div
             class="infra-card bg-warm p-8 fade-in"
-            style="transition-delay: 0.2s; border-top: 2px solid #0369a1"
+            style="transition-delay: 0.2s; border-top: 2px solid #fa500f"
           >
             <p class="font-mono text-xs text-muted mb-6">03</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #0369a1"
+              style="color: #fa500f"
             >
               Puesta en marcha
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Configuramos herramientas e infraestructura y formamos a tu
               equipo sobre casos reales.
             </p>
           </div>
           <div
             class="infra-card bg-warm p-8 fade-in"
-            style="transition-delay: 0.3s; border-top: 2px solid #2d5a27"
+            style="transition-delay: 0.3s; border-top: 2px solid #e51300"
           >
             <p class="font-mono text-xs text-muted mb-6">04</p>
             <p
               class="font-serif text-2xl mb-4 infra-title"
-              style="color: #2d5a27"
+              style="color: #e51300"
             >
               Acompañamiento
             </p>
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-sm text-muted leading-relaxed">
               Seguimos a tu lado, ajustando el flujo hasta que funcione solo.
             </p>
           </div>
@@ -577,15 +536,13 @@
     <section id="por-que" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / POR QUÉ MEPS
-          </p>
+          <p class="eyebrow mb-8">Por qué MEPS</p>
           <h2 class="font-serif text-3xl md:text-4xl leading-snug">
             Trabajamos así cada día.
           </h2>
         </div>
         <div
-          class="fade-in space-y-6 text-muted font-light leading-relaxed"
+          class="fade-in space-y-6 text-muted leading-relaxed"
           style="transition-delay: 0.15s"
         >
           <p>
@@ -601,9 +558,8 @@
           <a
             href="/ia/"
             data-goatcounter-click="it-department-ia"
-            class="inline-block font-mono text-xs tracking-widest text-accent border border-accent px-5 py-3 hover:bg-accent hover:text-warm transition-colors"
-            >CÓMO TRABAJAMOS CON IA →</a
-          >
+            class="inline-block btn btn-primary"
+            >Cómo trabajamos con IA</a>
         </div>
       </div>
     </section>
@@ -614,15 +570,13 @@
     <section id="empezar" class="py-24 px-6">
       <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-end">
         <div class="fade-in">
-          <p class="font-mono text-xs tracking-widest text-muted mb-8">
-            / EMPEZAR
-          </p>
+          <p class="eyebrow mb-8">Empezar</p>
           <h2 class="font-serif text-4xl md:text-5xl leading-tight">
             ¿Diseñamos tu<br />departamento IT?
           </h2>
         </div>
         <div class="fade-in space-y-8" style="transition-delay: 0.15s">
-          <p class="text-muted font-light leading-relaxed">
+          <p class="text-muted leading-relaxed">
             Cuéntanos cómo está organizada hoy la tecnología en tu
             organización y te propondremos un primer paso a medida.
           </p>
@@ -630,28 +584,54 @@
             <a
               href="/#contact"
               data-goatcounter-click="it-department-contact-cta"
-              class="font-mono text-xs tracking-widest text-warm bg-accent border border-accent px-5 py-3 hover:bg-ink hover:border-ink transition-colors"
-              >HABLEMOS →</a
-            >
+              class="btn btn-primary"
+              >Hablemos</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-faint py-8 px-6">
-      <div
-        class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
-      >
-        <a href="/" class="font-mono text-xs text-muted tracking-widest"
-          ><span style="color: #c2410c">M</span
-          ><span style="color: #7c3aed">E</span
-          ><span style="color: #0369a1">P</span
-          ><span style="color: #2d5a27">S</span> · meps.software</a
-        >
-        <span class="font-mono text-xs text-muted"
-          >Hazlo Todo Posible con Software.</span
-        >
+    <footer class="site-footer">
+      <div class="footer-cols">
+          <div class="footer-col">
+            <a href="/" class="flex items-center gap-2 text-lg font-semibold tracking-tight mb-4"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
+            <p class="text-sm text-muted leading-relaxed max-w-xs">Hazlo Todo Posible con Software.</p>
+            <a href="mailto:hello@meps.software" class="inline-block mt-4 text-sm hover:text-accent">hello@meps.software</a>
+          </div>
+          <div class="footer-col">
+            <h4>Servicios</h4>
+            <ul>
+              <li><a href="/ia/">Desarrollo con IA</a></li>
+              <li><a href="/departamento-it/">Departamento IT</a></li>
+              <li><a href="/#contact">Contacto</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Proyectos</h4>
+            <ul>
+              <li><a href="/bridge-dollar/">Bridge Dollar</a></li>
+              <li><a href="/coverbook/">Coverbook</a></li>
+              <li><a href="/sshh/">sshh</a></li>
+              <li><a href="/instantdb/">instantDB</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>MEPS</h4>
+            <ul>
+              <li><a href="/">Inicio</a></li>
+              <li><a href="/privacidad/">Privacidad</a></li>
+              <li><a href="/en/it-department/" hreflang="en">English</a></li>
+            </ul>
+          </div>
+      </div>
+      <div class="footer-art">
+        <div class="footer-meta">
+          <span>© 2026 MEPS</span>
+          <span>meps.software</span>
+        </div>
+        <svg class="footer-word" viewBox="0 0 200 50" fill="#151524" shape-rendering="crispEdges" role="img" aria-label="MEPS"><rect x="0" y="0" width="10" height="10"/><rect x="40" y="0" width="10" height="10"/><rect x="0" y="10" width="10" height="10"/><rect x="10" y="10" width="10" height="10"/><rect x="30" y="10" width="10" height="10"/><rect x="40" y="10" width="10" height="10"/><rect x="0" y="20" width="10" height="10"/><rect x="20" y="20" width="10" height="10"/><rect x="40" y="20" width="10" height="10"/><rect x="0" y="30" width="10" height="10"/><rect x="40" y="30" width="10" height="10"/><rect x="0" y="40" width="10" height="10"/><rect x="40" y="40" width="10" height="10"/><rect x="60" y="0" width="10" height="10"/><rect x="70" y="0" width="10" height="10"/><rect x="80" y="0" width="10" height="10"/><rect x="90" y="0" width="10" height="10"/><rect x="60" y="10" width="10" height="10"/><rect x="60" y="20" width="10" height="10"/><rect x="70" y="20" width="10" height="10"/><rect x="80" y="20" width="10" height="10"/><rect x="60" y="30" width="10" height="10"/><rect x="60" y="40" width="10" height="10"/><rect x="70" y="40" width="10" height="10"/><rect x="80" y="40" width="10" height="10"/><rect x="90" y="40" width="10" height="10"/><rect x="110" y="0" width="10" height="10"/><rect x="120" y="0" width="10" height="10"/><rect x="130" y="0" width="10" height="10"/><rect x="110" y="10" width="10" height="10"/><rect x="140" y="10" width="10" height="10"/><rect x="110" y="20" width="10" height="10"/><rect x="120" y="20" width="10" height="10"/><rect x="130" y="20" width="10" height="10"/><rect x="110" y="30" width="10" height="10"/><rect x="110" y="40" width="10" height="10"/><rect x="170" y="0" width="10" height="10"/><rect x="180" y="0" width="10" height="10"/><rect x="190" y="0" width="10" height="10"/><rect x="160" y="10" width="10" height="10"/><rect x="170" y="20" width="10" height="10"/><rect x="180" y="20" width="10" height="10"/><rect x="190" y="30" width="10" height="10"/><rect x="160" y="40" width="10" height="10"/><rect x="170" y="40" width="10" height="10"/><rect x="180" y="40" width="10" height="10"/></svg>
+        <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </footer>
 
@@ -705,5 +685,6 @@
       async
       src="//gc.zgo.at/count.js"
     ></script>
+      <script src="/site.js"></script>
   </body>
 </html>
