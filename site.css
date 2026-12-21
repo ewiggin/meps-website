@@ -1097,3 +1097,109 @@ h3.font-serif {
     animation: none;
   }
 }
+
+/* ── "No cookies" band above the footer ───────────────────────────────── */
+.cookie-band {
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.cookie-band-in {
+  max-width: var(--frame);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem 1.5rem;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .cookie-band-in {
+    grid-template-columns: auto 1fr auto;
+    padding: 2rem 3rem;
+  }
+}
+.cookie-band .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+@media (min-width: 768px) {
+  .cookie-band .btn {
+    grid-column: auto;
+  }
+}
+.cookie-band-title {
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.cookie-band-text {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.cookie-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.cookie-icon .ck {
+  transform-origin: 50% 50%;
+  animation: ck-wobble 4s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+.cookie-icon .ck-x {
+  animation: ck-strike 4s steps(1, end) infinite;
+}
+@keyframes ck-wobble {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  70% {
+    transform: rotate(-12deg);
+  }
+  80% {
+    transform: rotate(8deg);
+  }
+  90% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes ck-strike {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  64%,
+  68%,
+  72% {
+    opacity: 0;
+  }
+  66%,
+  70% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cookie-icon .ck,
+  .cookie-icon .ck-x {
+    animation: none;
+  }
+}
+
+/* Long-form text links (legal pages) */
+.prose-link {
+  color: var(--ink);
+  border-bottom: 1px solid currentColor;
+  transition: color 0.15s;
+}
+.prose-link:hover {
+  color: var(--red);
+}
+
+/* Owner data still to be filled in (legal pages) */
+mark.todo {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 0 0.25em;
+  border-radius: 2px;
+}

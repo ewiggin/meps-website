@@ -127,4 +127,32 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/proyectos/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/proyectos/" />
   </url>
+  <url>
+    <loc>https://meps.software/en/no-cookies/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/no-cookies/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/sin-cookies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/sin-cookies/" />
+  </url>
+  <url>
+    <loc>https://meps.software/sin-cookies/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/no-cookies/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/sin-cookies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/sin-cookies/" />
+  </url>
+  <url>
+    <loc>https://meps.software/en/legal-notice/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/legal-notice/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/aviso-legal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/aviso-legal/" />
+  </url>
+  <url>
+    <loc>https://meps.software/aviso-legal/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meps.software/en/legal-notice/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://meps.software/aviso-legal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meps.software/aviso-legal/" />
+  </url>
 </urlset>
