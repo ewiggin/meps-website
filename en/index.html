@@ -84,6 +84,14 @@
         display: block;
         height: 100%;
       }
+      .cursor {
+        animation: blink 1.2s step-end infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
     </style>
     <link rel="stylesheet" href="/site.css" />
   </head>
@@ -93,7 +101,7 @@
       <div class="nav-bar">
         <a href="/en/" class="nav-logo"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MEPS</a>
         <div class="nav-links">
-          <a href="/en/#projects">Projects</a>
+          <a href="/en/projects/">Projects</a>
           <a href="/en/ai/">AI</a>
           <a href="/en/it-department/">IT department</a>
         </div>
@@ -123,10 +131,10 @@
           Make Everything <span class="hero-mark"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><br />Possible with Software.
         </h1>
         <p class="max-w-xl mt-10 text-base md:text-lg text-muted leading-relaxed fade-in" style="transition-delay: 0.15s">
-          Every organisation has problems worth solving. We build the software to solve them — web applications, desktop software and internal tools designed around your workflow.
+          We build software for organisations and help other companies build their own: web applications, desktop software and internal tools, built by us or by your own team with our support.
         </p>
-        <a href="/en/it-department/" data-goatcounter-click="landing-pill" class="pill mt-12 fade-in" style="transition-delay: 0.3s">
-          <span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>New · AI-powered IT department</span><span aria-hidden="true">›</span>
+        <a href="#mentoring" data-goatcounter-click="landing-pill" class="pill mt-12 fade-in" style="transition-delay: 0.3s">
+          <span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>New · Mentoring programme for your development team</span><span aria-hidden="true">›</span>
         </a>
       </div>
       <div class="frame w-full">
@@ -140,15 +148,28 @@
       </div>
     </section>
 
-    <!-- Approach -->
-    <section class="py-28 px-6">
-      <div class="max-w-3xl mx-auto text-center fade-in">
+    <!-- Approach: two ways of working -->
+    <section class="pt-28">
+      <div class="max-w-3xl mx-auto text-center px-6 fade-in">
         <p class="eyebrow mb-8">Approach</p>
-        <h2 class="font-serif">The right software changes what's possible.</h2>
-        <div class="mt-10 space-y-5 text-muted leading-relaxed max-w-2xl mx-auto">
-          <p>We build digital tools for organisations with complex workflows — the kind of teams that shouldn't need a full IT department to do meaningful work.</p>
-          <p>Every project starts with understanding the real problem, not the assumed one. The result is software that expands what your organisation can do, without adding complexity you don't need.</p>
+        <h2 class="font-serif">We build your software. Or help you build it.</h2>
+        <div class="mt-8 space-y-5 text-muted leading-relaxed max-w-2xl mx-auto">
+          <p>Every project starts with understanding the real problem, not the assumed one. From there, there are two paths.</p>
         </div>
+      </div>
+      <div class="frame mt-16 grid md:grid-cols-2 gap-px bg-faint border-t border-faint">
+        <a href="/en/projects/" class="infra-card fade-in flex flex-col p-8 lg:p-12 min-h-[20rem]" style="transition-delay: 0.0s">
+          <span class="text-sm font-medium text-muted">01 · We build it</span>
+          <span class="infra-title font-serif mt-6" style="color: #fa500f">Custom software for your organisation.</span>
+          <span class="block text-muted leading-relaxed mt-4 max-w-md">We design it, build it, launch it and keep it running. You focus on your work.</span>
+          <span class="btn btn-ghost mt-auto self-start">See projects</span>
+        </a>
+        <a href="#mentoring" class="infra-card fade-in flex flex-col p-8 lg:p-12 min-h-[20rem]" style="transition-delay: 0.1s">
+          <span class="text-sm font-medium text-muted">02 · Your team builds it</span>
+          <span class="infra-title font-serif mt-6" style="color: #e51300">Your own development team, with our support.</span>
+          <span class="block text-muted leading-relaxed mt-4 max-w-md">We support your team as it builds its own software: tools, an AI-assisted workflow and mentoring from experienced professionals.</span>
+          <span class="btn btn-ghost mt-auto self-start">Mentoring programme</span>
+        </a>
       </div>
     </section>
 
@@ -186,7 +207,7 @@
             <p>We start by understanding the real problem before reaching for a solution. We build with an architecture that can grow, prototype early so you decide on something real, and ship — then keep improving, because the first version is never the last.</p>
             </div>
             <div class="flex flex-wrap gap-3 pt-2">
-              <a href="#projects" class="btn btn-ghost">See projects</a>
+              <a href="/en/projects/" class="btn btn-ghost">See projects</a>
             </div>
           </div>
         </div>
@@ -262,12 +283,74 @@
 
     <hr class="ruling" />
 
+    <!-- Mentoring programme -->
+    <section id="mentoring" class="pt-24" style="background: var(--bg-2); scroll-margin-top: 3rem">
+      <div class="frame px-6 lg:px-10 grid md:grid-cols-2 gap-12 lg:gap-16 items-center pb-20">
+        <div class="fade-in space-y-6">
+          <p class="eyebrow">New · Mentoring programme</p>
+          <h2 class="font-serif">Your own development department, powered by professionals who use AI.</h2>
+          <div class="space-y-4 text-muted leading-relaxed">
+            <p>For small companies and design studios that want to stop depending on third parties to build their software.</p>
+            <p>We support you while you set up your own development team: experienced professionals work side by side with your people, with AI as a daily tool, until your team builds on its own.</p>
+          </div>
+          <a href="#contact" data-goatcounter-click="landing-mentoring" class="btn btn-primary">Tell me more</a>
+        </div>
+        <div class="pixel-panel fade-in" data-tone="red" style="transition-delay: 0.15s">
+          <div class="mock">
+              <div class="mock-head"><span>YOUR DEVELOPMENT TEAM</span><span>●</span></div>
+              <div class="mock-row"><span class="mock-dot" style="background: #a77201"></span><span class="font-medium">Design</span><span class="mock-tag">your studio</span></div>
+              <div class="mock-row"><span class="mock-dot" style="background: #fa500f"></span><span class="font-medium">Development</span><span class="mock-tag">your team + AI</span></div>
+              <div class="mock-row"><span class="mock-dot" style="background: #e51300"></span><span class="font-medium">Mentoring</span><span class="mock-tag">MEPS</span></div>
+            </div>
+        </div>
+      </div>
+      <div class="frame">
+        <p class="text-sm font-medium text-muted px-6 lg:px-10 pb-4">Who it's for</p>
+        <div class="grid md:grid-cols-2 gap-px bg-faint border-y border-faint">
+          <div class="infra-card p-8 fade-in">
+            <p class="infra-title font-serif mb-3" style="color: #fa500f">Small companies</p>
+            <p class="text-sm text-muted leading-relaxed">That need their own tools and don't want to depend on a vendor for every change.</p>
+          </div>
+          <div class="infra-card p-8 fade-in">
+            <p class="infra-title font-serif mb-3" style="color: #fa500f">Design studios</p>
+            <p class="text-sm text-muted leading-relaxed">That already design digital products and want to build them too, without a large team.</p>
+          </div>
+        </div>
+        <p class="text-sm font-medium text-muted px-6 lg:px-10 pt-12 pb-4">How it works</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-faint border-t border-faint">
+          <div class="infra-card p-8 fade-in" style="transition-delay: 0.0s">
+            <p class="font-mono text-xs text-muted mb-6">01</p>
+            <p class="infra-title font-serif mb-3" style="color: #a77201">Diagnosis</p>
+            <p class="text-sm text-muted leading-relaxed">We look at where you are, what you want to build and who you have.</p>
+          </div>
+          <div class="infra-card p-8 fade-in" style="transition-delay: 0.1s">
+            <p class="font-mono text-xs text-muted mb-6">02</p>
+            <p class="infra-title font-serif mb-3" style="color: #db6903">Team and tools</p>
+            <p class="text-sm text-muted leading-relaxed">We define roles, AI tools and a workflow with sensible guardrails.</p>
+          </div>
+          <div class="infra-card p-8 fade-in" style="transition-delay: 0.2s">
+            <p class="font-mono text-xs text-muted mb-6">03</p>
+            <p class="infra-title font-serif mb-3" style="color: #fa500f">Mentoring</p>
+            <p class="text-sm text-muted leading-relaxed">MEPS professionals work with your team on real projects, reviewing and teaching.</p>
+          </div>
+          <div class="infra-card p-8 fade-in" style="transition-delay: 0.30000000000000004s">
+            <p class="font-mono text-xs text-muted mb-6">04</p>
+            <p class="infra-title font-serif mb-3" style="color: #e51300">Autonomy</p>
+            <p class="text-sm text-muted leading-relaxed">We step back gradually, until your team builds on its own.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ruling" />
+
     <!-- Projects -->
     <section id="projects" class="pt-24" style="scroll-margin-top: 3rem">
       <div class="max-w-3xl mx-auto text-center px-6 fade-in">
         <p class="eyebrow mb-8">Projects</p>
         <h2 class="font-serif">What we've built so far.</h2>
         <p class="mt-8 text-muted leading-relaxed max-w-2xl mx-auto">Alongside client work, we build and run our own software — real products in daily use, not demos. We often build for non-profits and small teams that need serious tools without a serious budget.</p>
+        <a href="/en/projects/" class="btn btn-ghost mt-8">See all projects</a>
       </div>
       <div class="frame mt-16">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-faint border-t border-faint">
@@ -300,11 +383,11 @@
               <span class="block text-sm leading-relaxed mt-3 min-h-[2.75rem]" style="color: #b8b8cc">An IT department with as few people as possible, powered by AI.</span>
             </span>
           </a>
-          <a href="#contact">
+          <a href="/en/projects/">
             <span class="deeper-icon" aria-hidden="true"></span>
             <span class="mt-auto block">
-              <span class="block text-2xl font-medium tracking-tight">Contact</span>
-              <span class="block text-sm leading-relaxed mt-3 min-h-[2.75rem]" style="color: #b8b8cc">Tell us about your problem and we'll suggest a first step tailored to you.</span>
+              <span class="block text-2xl font-medium tracking-tight">Projects</span>
+              <span class="block text-sm leading-relaxed mt-3 min-h-[2.75rem]" style="color: #b8b8cc">Our own software in daily use: payments, book covers, SSH connections and instant databases.</span>
             </span>
           </a>
         </div>
@@ -354,6 +437,7 @@
           <div class="footer-col">
             <h4>Projects</h4>
             <ul>
+              <li><a href="/en/projects/">All projects</a></li>
               <li><a href="/en/bridge-dollar/">Bridge Dollar</a></li>
               <li><a href="/en/coverbook/">Coverbook</a></li>
               <li><a href="/en/sshh/">sshh</a></li>
