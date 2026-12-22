@@ -543,6 +543,7 @@
           contactSuccess.hidden = false;
           contactSuccess.querySelector("h3").focus();
         } catch {
+          window.goatcounter?.count({ path: "contact-form-error", title: "Contact form error", event: true });
           contactStatus.textContent =
             "Algo salió mal. Inténtalo de nuevo o escríbenos directamente.";
         } finally {

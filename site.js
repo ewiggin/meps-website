@@ -140,4 +140,40 @@
     addEventListener("scroll", update, { passive: true });
     update();
   });
+
+  // GoatCounter events. No cookies, nothing stored in the browser and nothing
+  // personal sent: only a fixed event name. GoatCounter records the current
+  // page as the event's referrer, so every event can be traced to its page.
+  const track = (path, title) =>
+    window.goatcounter?.count({ path, title: title || path, event: true });
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    // Links that already carry data-goatcounter-click are counted by GoatCounter
+    if (!a || a.closest("[data-goatcounter-click]")) return;
+    const href = a.getAttribute("href");
+    if (href.startsWith("mailto:")) return track("email-click", "Email link clicked");
+    if (a.hasAttribute("hreflang")) {
+      const lang = a.getAttribute("hreflang");
+      return track(`lang-switch-${lang}`, `Language switched to ${lang}`);
+    }
+    let url;
+    try {
+      url = new URL(a.href);
+    } catch {
+      return;
+    }
+    if (/^https?:$/.test(url.protocol) && url.host !== location.host) {
+      const target = (url.host + url.pathname).replace(/\/$/, "");
+      track(`outbound-${target}`, `Outbound: ${target}`);
+    }
+  });
+
+  // Contact form funnel: started (first interaction). "contact-form-sent" and
+  // "contact-form-error" are counted by the form's own script.
+  document
+    .getElementById("contact-form")
+    ?.addEventListener("focusin", () => track("contact-form-start", "Contact form started"), {
+      once: true,
+    });
 })();
